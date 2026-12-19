@@ -26,7 +26,7 @@
       --warning-orange: #fb923c;
       --warning-red: #f43f5e;
       --warning-orange-glow: rgba(251, 146, 60, 0.34);
-      --warning-red-glow: rgba(244, 63, 94, 0.40);
+      --warning-red-glow: rgba(244, 63, 94, 0.42);
 
       /* Biology SVG Pattern */
       --bio-color: #2dd4bf;
@@ -43,60 +43,6 @@
       --clock-size: clamp(3.4rem, 13vw, 9.5rem);
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
       --transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --surface-hover: #212630;
-      --border: #2a303c;
-      --text: #f3f4f6;
-      --text-muted: #9ca3af;
-      --accent: #3b82f6;
-      --accent-contrast: #ffffff;
-      --warning-orange: #f97316;
-      --warning-red: #ef4444;
-      --warning-orange-glow: rgba(249, 115, 22, 0.34);
-      --warning-red-glow: rgba(239, 68, 68, 0.42);
-      --bio-color: #9ca3af;
-      --bio-opacity: 0.06;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-    }
-
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-hover: #f1f5f9;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --accent: #2563eb;
-      --accent-contrast: #ffffff;
-      --warning-orange: #ea580c;
-      --warning-red: #dc2626;
-      --warning-orange-glow: rgba(249, 115, 22, 0.26);
-      --warning-red-glow: rgba(239, 68, 68, 0.30);
-      --bio-color: #334155;
-      --bio-opacity: 0.06;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-    }
-
-    [data-theme="amber"] {
-      --bg: #0a0805;
-      --surface: #14100a;
-      --surface-hover: #1f190f;
-      --border: #3a2b16;
-      --text: #ffb000;
-      --text-muted: #b37b16;
-      --accent: #ffb000;
-      --accent-contrast: #0a0805;
-      --warning-orange: #ff8c00;
-      --warning-red: #ff4500;
-      --warning-orange-glow: rgba(255, 140, 0, 0.32);
-      --warning-red-glow: rgba(255, 69, 0, 0.42);
-      --bio-color: #ffb000;
-      --bio-opacity: 0.07;
-      --shadow: 0 0 40px rgba(255, 176, 0, 0.1);
     }
 
     [data-theme="chalk"] {
@@ -117,8 +63,62 @@
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
     }
 
+    [data-theme="midnight"] {
+      --bg: #0b1120;
+      --surface: #151e32;
+      --surface-hover: #1e2a45;
+      --border: #2a3a5c;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-contrast: #082f49;
+      --warning-orange: #f97316;
+      --warning-red: #ef4444;
+      --warning-orange-glow: rgba(249, 115, 22, 0.34);
+      --warning-red-glow: rgba(239, 68, 68, 0.42);
+      --bio-color: #38bdf8;
+      --bio-opacity: 0.06;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    [data-theme="amber"] {
+      --bg: #0a0805;
+      --surface: #14100a;
+      --surface-hover: #1f190f;
+      --border: #3a2b16;
+      --text: #ffb000;
+      --text-muted: #b37b16;
+      --accent: #ffb000;
+      --accent-contrast: #0a0805;
+      --warning-orange: #ff8c00;
+      --warning-red: #ff4500;
+      --warning-orange-glow: rgba(255, 140, 0, 0.32);
+      --warning-red-glow: rgba(255, 69, 0, 0.42);
+      --bio-color: #ffb000;
+      --bio-opacity: 0.07;
+      --shadow: 0 0 40px rgba(255, 176, 0, 0.1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-contrast: #ffffff;
+      --warning-orange: #ea580c;
+      --warning-red: #dc2626;
+      --warning-orange-glow: rgba(249, 115, 22, 0.26);
+      --warning-red-glow: rgba(239, 68, 68, 0.30);
+      --bio-color: #334155;
+      --bio-opacity: 0.06;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
     /* ==========================================================================
-       Base, Full-Background Radial Warnings & Biology Pattern
+       2. Base, Full-Background Radial Warnings & Biology Pattern
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -222,7 +222,7 @@
     }
 
     /* ==========================================================================
-       Zero-Jitter Fixed-Width Digit Cells
+       3. Zero-Jitter Fixed-Width Digit Cells
        ========================================================================== */
     .digit-cell {
       display: inline-block;
@@ -250,7 +250,7 @@
     }
 
     /* ==========================================================================
-       Clean Running Mode
+       4. Clean Running Mode
        ========================================================================== */
     .setup-controls {
       width: 100%;
@@ -287,7 +287,7 @@
     }
 
     /* ==========================================================================
-       Header & Navigation
+       5. Header & Navigation
        ========================================================================== */
     header {
       width: 100%;
@@ -307,7 +307,7 @@
       gap: 10px;
       font-family: var(--font-brand);
       font-weight: 400;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       letter-spacing: 0.06em;
     }
 
@@ -383,7 +383,7 @@
     }
 
     /* ==========================================================================
-       Main Stage & Views
+       6. Main Stage & Views
        ========================================================================== */
     main {
       flex: 1;
@@ -415,7 +415,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Clean Optional Label Slot (Hidden when empty) */
+    /* Clean Optional Label Slot */
     .label-slot {
       min-height: 36px;
       display: flex;
@@ -460,11 +460,6 @@
     :fullscreen .label-slot.is-empty .label-edit-trigger {
       opacity: 0;
       pointer-events: none;
-    }
-
-    :fullscreen .label-slot.is-empty:hover .label-edit-trigger {
-      opacity: 0.7;
-      pointer-events: auto;
     }
 
     .label-inline-input {
@@ -918,7 +913,7 @@
     }
 
     /* ==========================================================================
-       Time-Up Alert Overlay & Overtime Clock
+       7. Time-Up Alert Overlay & Overtime Clock
        ========================================================================== */
     .alert-overlay {
       display: none;
@@ -1006,7 +1001,7 @@
     }
 
     /* ==========================================================================
-       Settings Drawer & Shortcuts Modal
+       8. Settings Drawer & Shortcuts Modal
        ========================================================================== */
     .drawer-backdrop {
       position: fixed;
@@ -1232,7 +1227,7 @@
     }
 
     /* ==========================================================================
-       Clock Size Slider Pill (Bottom Center)
+       9. Clock Size Slider Pill (Bottom Center)
        ========================================================================== */
     footer {
       width: 100%;
@@ -1376,13 +1371,12 @@
             <line x1="14" y1="42" x2="34" y2="42"/>
             <line x1="20" y1="28" x2="26" y2="38"/>
           </g>
-          <!-- Petri Dish -->
-          <g transform="translate(238,168)" fill="none" stroke="currentColor" stroke-width="2">
-            <ellipse cx="28" cy="30" rx="24" ry="12"/>
-            <path d="M4,30 L4,38 C4,44.6 14.7,50 28,50 C41.3,50 52,44.6 52,38 L52,30"/>
-            <circle cx="18" cy="28" r="3"/>
-            <circle cx="34" cy="26" r="2"/>
-            <circle cx="29" cy="34" r="3.5"/>
+          <!-- Molecule (Benzene ring) -->
+          <g transform="translate(242,174)" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <polygon points="24,0 44,12 44,36 24,48 4,36 4,12"/>
+            <circle cx="24" cy="24" r="11"/>
+            <line x1="44" y1="12" x2="58" y2="4"/>
+            <line x1="4" y1="36" x2="-10" y2="44"/>
           </g>
           <!-- Neuron -->
           <g transform="translate(46,268)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1447,7 +1441,7 @@
 
   <!-- Main Stage -->
   <main>
-    <!-- 1. CLOCK VIEW (Digital time only, NO date, NO timezone) -->
+    <!-- 1. CLOCK VIEW (Digital time only: NO date, NO day, NO timezone) -->
     <section id="view-clock" class="view active" aria-label="Clock">
       <div id="clockDisplay" class="display-time"></div>
     </section>
@@ -1644,6 +1638,7 @@
         <div class="shortcut-row"><span>Reset</span><kbd>R</kbd></div>
         <div class="shortcut-row"><span>Lap (Stopwatch)</span><kbd>L</kbd></div>
         <div class="shortcut-row"><span>Toggle Fullscreen</span><kbd>F</kbd></div>
+        <div class="shortcut-row"><span>Switch Views</span><kbd>1</kbd> – <kbd>5</kbd></div>
         <div class="shortcut-row"><span>Keyboard Shortcuts</span><kbd>?</kbd></div>
         <div class="shortcut-row"><span>Close Drawer / Modal</span><kbd>Esc</kbd></div>
       </div>
@@ -1661,11 +1656,11 @@
     <div class="setting-section">
       <h3>Theme</h3>
       <div class="theme-grid">
-        <button class="theme-btn" data-theme-choice="dark">Minimal Dark</button>
-        <button class="theme-btn" data-theme-choice="light">Clean Light</button>
-        <button class="theme-btn" data-theme-choice="amber">Retro Amber</button>
+        <button class="theme-btn active" data-theme-choice="biolab" style="grid-column: 1 / -1;">Biology Lab (Default)</button>
         <button class="theme-btn" data-theme-choice="chalk">Chalkboard</button>
-        <button class="theme-btn active" data-theme-choice="biolab" style="grid-column: 1 / -1;">Biology Lab</button>
+        <button class="theme-btn" data-theme-choice="midnight">Midnight Blue</button>
+        <button class="theme-btn" data-theme-choice="amber">Warm Amber</button>
+        <button class="theme-btn" data-theme-choice="light">Minimal Light</button>
       </div>
       <div class="setting-row">
         <label for="accentPicker">Accent Color</label>
@@ -1750,11 +1745,13 @@
          ======================================================================== */
       const DEFAULT_TIMER_PRESETS = [
         { label: '1m', seconds: 60 },
+        { label: '3m', seconds: 180 },
         { label: '5m', seconds: 300 },
         { label: '10m', seconds: 600 },
         { label: '15m', seconds: 900 },
-        { label: '25m', seconds: 1500 },
-        { label: '30m', seconds: 1800 }
+        { label: '20m', seconds: 1200 },
+        { label: '30m', seconds: 1800 },
+        { label: '45m', seconds: 2700 }
       ];
 
       const CLOCK_FONTS = {
@@ -1764,6 +1761,8 @@
         spacemono: "'Space Mono', monospace",
         system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
       };
+
+      const VIEW_ORDER = ['clock', 'timer', 'target', 'sequence', 'stopwatch'];
 
       const DEFAULT_SEQUENCE_STEPS = [
         { id: 1, label: 'Intro', minutes: 15 },
@@ -1993,16 +1992,17 @@
       }
 
       /* ========================================================================
-         Formatting & Warnings
+         Smart Hours Formatting & Warnings
          ======================================================================== */
       const pad = (n, z = 2) => String(Math.floor(Math.abs(n))).padStart(z, '0');
 
+      // Smart Hours Display: MM:SS under 1 hour, HH:MM:SS when >= 1 hour
       function formatHMS(totalSeconds) {
         const clamped = Math.max(0, Math.ceil(totalSeconds));
         const h = Math.floor(clamped / 3600);
         const m = Math.floor((clamped % 3600) / 60);
         const s = clamped % 60;
-        return `${pad(h)}:${pad(m)}:${pad(s)}`;
+        return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
       }
 
       function formatStopwatch(ms) {
@@ -2012,7 +2012,8 @@
         const s = totalSec % 60;
         const m = Math.floor(totalSec / 60) % 60;
         const h = Math.floor(totalSec / 3600);
-        return { main: `${pad(h)}:${pad(m)}:${pad(s)}`, cs: pad(cs) };
+        const main = h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+        return { main, cs: pad(cs) };
       }
 
       function setElementWarning(displayEl, progressEl, remSec, active) {
@@ -2180,6 +2181,7 @@
       const views = document.querySelectorAll('.view');
 
       function switchView(viewName) {
+        if (!VIEW_ORDER.includes(viewName)) viewName = 'clock';
         settings.activeView = viewName;
         tabBtns.forEach(btn => {
           const active = btn.dataset.view === viewName;
@@ -2214,7 +2216,7 @@
       }
 
       /* ========================================================================
-         1. Clock View (Time only — NO date, NO timezone)
+         1. Clock View (Time only — NO date, NO day, NO timezone)
          ======================================================================== */
       const clockDisplay = document.getElementById('clockDisplay');
       let lastClockKey = '';
@@ -2411,7 +2413,7 @@
         const targetDate = getTargetDateFromHHMM(hhmm);
         if (!targetDate) {
           targetSummary.textContent = 'Pick a target clock time to calculate remaining duration.';
-          if (!targetState.running) setTargetDisplayText('00:00:00');
+          if (!targetState.running) setTargetDisplayText('00:00');
           return;
         }
         const remMs = Math.max(0, targetDate.getTime() - Date.now());
@@ -2861,12 +2863,12 @@
       function applySettings() {
         document.documentElement.setAttribute('data-theme', settings.theme);
         document.documentElement.style.setProperty('--accent', settings.accent);
-        document.body.classList.toggle('bio-icons-on', Boolean(settings.bioIcons || settings.theme === 'biolab'));
+        document.body.classList.toggle('bio-icons-on', Boolean(settings.bioIcons));
         applyClockFont(settings.clockFont || 'fredoka');
         applyClockScale(settings.clockScale ?? 1);
         themeBtns.forEach(b => b.classList.toggle('active', b.dataset.themeChoice === settings.theme));
         accentPicker.value = settings.accent;
-        toggleBioIcons.checked = Boolean(settings.bioIcons || settings.theme === 'biolab');
+        toggleBioIcons.checked = Boolean(settings.bioIcons);
         toggle24h.checked = settings.use24h;
         toggleSeconds.checked = settings.showSeconds;
         toggleWarnings.checked = settings.colorWarnings;
@@ -2895,9 +2897,9 @@
           settings.theme = theme;
           if (theme === 'amber') settings.accent = '#ffb000';
           else if (theme === 'chalk') settings.accent = '#facc15';
+          else if (theme === 'midnight') settings.accent = '#38bdf8';
           else if (theme === 'biolab') { settings.accent = '#2dd4bf'; settings.bioIcons = true; }
-          else if (theme === 'light') settings.accent = '#2563eb';
-          else settings.accent = '#3b82f6';
+          else settings.accent = '#2563eb';
           applySettings();
           saveSettings();
         });
@@ -2982,6 +2984,8 @@
             if (targetState.running) stopTargetCountdown();
             else startTargetCountdown();
           }
+        } else if (e.key >= '1' && e.key <= '5') {
+          switchView(VIEW_ORDER[parseInt(e.key, 10) - 1]);
         } else if (e.key === 'r' || e.key === 'R') {
           if (settings.activeView === 'timer') resetTimer();
           else if (settings.activeView === 'stopwatch') resetStopwatch();
