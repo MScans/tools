@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qui aura le dernier mot ?</title>
+<style>
+  :root {
+    --green: #00ff88;
+    --green-dark: #00c96a;
+    --yellow: #ffd700;
+    --yellow-dark: #ffb300;
+    --red: #ff6464;
+    --bg1: #121228;
+    --bg2: #1c2a4a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #fff;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Decorative background ---------- */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .bg::before { /* colored glows */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 8% 12%, rgba(0,255,136,0.22), transparent 38%),
+      radial-gradient(circle at 92% 10%, rgba(255,215,0,0.20), transparent 38%),
+      radial-gradient(circle at 15% 95%, rgba(0,255,136,0.12), transparent 40%),
+      radial-gradient(circle at 88% 92%, rgba(255,215,0,0.14), transparent 40%);
+  }
+  .bg::after { /* dot grid */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1.5px, transparent 1.5px);
+    background-size: 34px 34px;
+    -webkit-mask-image: radial-gradient(ellipse at center, transparent 30%, #000 85%);
+            mask-image: radial-gradient(ellipse at center, transparent 30%, #000 85%);
+  }
+  .deco { position: absolute; }
+  .bubble-green { color: var(--green); width: 340px; left: -50px; bottom: 6%; opacity: .10; transform: rotate(-8deg); animation: float 9s ease-in-out infinite; }
+  .bubble-yellow { color: var(--yellow); width: 300px; right: -40px; top: 7%; opacity: .10; transform: scaleX(-1) rotate(-6deg); animation: float 11s ease-in-out infinite reverse; }
+  .bubble-green-sm { color: var(--green); width: 130px; left: 9%; top: 9%; opacity: .12; transform: rotate(10deg); animation: float 7s ease-in-out infinite; }
+  .bubble-yellow-sm { color: var(--yellow); width: 120px; right: 10%; bottom: 8%; opacity: .12; transform: scaleX(-1) rotate(8deg); animation: float 8s ease-in-out infinite reverse; }
+  .ring { border-radius: 50%; border: 3px solid; }
+  .ring-1 { width: 220px; height: 220px; left: 38%; top: -90px; border-color: rgba(0,255,136,.12); }
+  .ring-2 { width: 150px; height: 150px; right: 30%; bottom: -50px; border-color: rgba(255,215,0,.14); }
+  .ring-3 { width: 70px; height: 70px; left: 6%; top: 48%; border-color: rgba(255,215,0,.15); }
+  .ring-4 { width: 90px; height: 90px; right: 5%; top: 55%; border-color: rgba(0,255,136,.15); }
+  .stripes {
+    width: 260px; height: 260px; right: 18%; top: 62%;
+    background: repeating-linear-gradient(45deg, rgba(255,215,0,.09) 0 8px, transparent 8px 22px);
+    border-radius: 24px; transform: rotate(12deg);
+  }
+  .stripes.left {
+    right: auto; left: 20%; top: 8%;
+    background: repeating-linear-gradient(-45deg, rgba(0,255,136,.09) 0 8px, transparent 8px 22px);
+    width: 200px; height: 200px; transform: rotate(-10deg);
+  }
+  .quote { font-family: Georgia, serif; font-weight: 700; line-height: 1; }
+  .quote-g { left: 3%; top: 30%; font-size: 14rem; color: rgba(0,255,136,.08); }
+  .quote-y { right: 3%; bottom: 22%; font-size: 14rem; color: rgba(255,215,0,.08); }
+
+  @keyframes float {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .deco { animation: none !important; } }
+
+  /* ---------- Layout ---------- */
+  .container { width: 100%; max-width: 1200px; position: relative; z-index: 1; }
+
+  .header { text-align: center; margin-bottom: 36px; }
+  .header h1 {
+    font-size: 3.6rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    background: linear-gradient(90deg, var(--green), #7fffd4 40%, var(--yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding-bottom: 6px;
+  }
+
+  .main-display {
+    background: rgba(20, 20, 40, 0.72);
+    border-radius: 22px;
+    padding: 40px;
+    margin-bottom: 30px;
+    border: 2px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+
+  /* ---------- Bar ---------- */
+  .bar-container {
+    width: 100%;
+    height: 80px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 40px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+  .bar-fill { height: 100%; display: flex; border-radius: 38px; overflow: hidden; }
+  .bar-segment {
+    height: 100%;
+    width: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.4rem; color: #000;
+    transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .green-segment  { background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); box-shadow: inset 0 2px 10px rgba(255,255,255,.3); }
+  .yellow-segment { background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-dark) 100%); box-shadow: inset 0 2px 10px rgba(255,255,255,.3); }
+
+  /* ---------- Buttons (right below the bar) ---------- */
+  .controls { display: flex; gap: 40px; margin-top: 22px; }
+  .button-group { flex: 1; display: flex; gap: 10px; }
+  .button-group.mirror { flex-direction: row-reverse; }
+
+  button {
+    flex: 1;
+    padding: 12px 10px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: .5px;
+    transition: all .2s ease;
+    font-family: inherit;
+  }
+  button:hover { transform: translateY(-2px); }
+  button:active { transform: scale(0.94); }
+
+  .green-side .btn-good { background: rgba(0,255,136,.18); color: var(--green); border: 2px solid var(--green); }
+  .green-side .btn-excellent { background: rgba(0,255,136,.32); color: #b9ffe0; border: 2px solid var(--green); }
+  .yellow-side .btn-good { background: rgba(255,215,0,.18); color: var(--yellow); border: 2px solid var(--yellow); }
+  .yellow-side .btn-excellent { background: rgba(255,215,0,.32); color: #fff3b0; border: 2px solid var(--yellow); }
+  .btn-bad { background: rgba(255,100,100,.15); color: var(--red); border: 2px solid var(--red); }
+  .green-side .btn-good:hover, .green-side .btn-excellent:hover { box-shadow: 0 0 20px rgba(0,255,136,.45); }
+  .yellow-side .btn-good:hover, .yellow-side .btn-excellent:hover { box-shadow: 0 0 20px rgba(255,215,0,.45); }
+  .btn-bad:hover { box-shadow: 0 0 20px rgba(255,100,100,.45); background: rgba(255,100,100,.28); }
+
+  /* ---------- Names & scores ---------- */
+  .scores-display { display: flex; gap: 40px; margin-top: 30px; }
+  .team-score { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .team-score.yellow { flex-direction: row-reverse; }
+
+  .team-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .team-score.yellow .team-info { flex-direction: row-reverse; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; flex: 0 0 auto; }
+  .green .dot { background: var(--green); box-shadow: 0 0 14px var(--green); }
+  .yellow .dot { background: var(--yellow); box-shadow: 0 0 14px var(--yellow); }
+
+  .team-label {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px dashed transparent;
+    outline: none;
+    cursor: text;
+    transition: all .2s ease;
+    min-width: 60px;
+  }
+  .team-score.yellow .team-label { text-align: right; }
+  .team-label:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.3); }
+  .team-label:focus { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.6); border-style: solid; }
+  .green .team-label { color: var(--green); }
+  .yellow .team-label { color: var(--yellow); }
+
+  .score-container { display: flex; flex-direction: column; align-items: center; gap: 10px; flex: 0 0 auto; min-width: 130px; }
+  .score-number { font-size: 4rem; font-weight: 900; line-height: 1; letter-spacing: -2px; }
+  .green .score-number { color: var(--green); text-shadow: 0 0 24px rgba(0,255,136,.35); }
+  .yellow .score-number { color: var(--yellow); text-shadow: 0 0 24px rgba(255,215,0,.35); }
+
+  .winner-badge {
+    padding: 6px 16px; border-radius: 20px; font-size: .85rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
+  }
+  .winner-badge.green   { background: rgba(0,255,136,.2); color: var(--green); border: 1px solid var(--green); }
+  .winner-badge.yellow  { background: rgba(255,215,0,.2); color: var(--yellow); border: 1px solid var(--yellow); }
+  .winner-badge.neutral { background: rgba(255,255,255,.1); color: #aaa; border: 1px solid rgba(255,255,255,.2); }
+
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  .score-container.winning .score-number { animation: pulse 1s ease-in-out; }
+
+  /* ---------- Reset & footer ---------- */
+  .reset-section { text-align: center; margin-bottom: 26px; }
+  .reset-btn {
+    flex: none; width: auto; padding: 10px 28px; font-size: .85rem; text-transform: uppercase;
+    background: rgba(100,100,150,.3); color: #bbb; border: 2px solid #888;
+  }
+  .reset-btn:hover { background: rgba(100,100,150,.5); color: #fff; border-color: #fff; }
+
+  .footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12);
+    font-size: .85rem; color: #999;
+  }
+  .footer-credit { display: flex; align-items: center; gap: 10px; }
+  .footer-credit a { display: flex; align-items: center; gap: 4px; text-decoration: none; color: #bbb; }
+  .footer-credit a:hover { color: #fff; }
+  .footer-credit svg { width: 26px; height: 26px; }
+  .footer-signature { font-style: italic; letter-spacing: 1px; color: #bbb; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 800px) {
+    .header h1 { font-size: 2.2rem; }
+    .main-display { padding: 24px 16px; }
+    .bar-container { height: 60px; }
+    .controls { flex-direction: column; gap: 12px; }
+    .button-group.mirror { flex-direction: row; }
+    .scores-display { gap: 14px; }
+    .team-score, .team-score.yellow { flex-direction: column; align-items: center; gap: 10px; }
+    .team-score.yellow .team-info, .team-info { flex-direction: row; }
+    .team-score.yellow .team-label { text-align: left; }
+    .team-label { font-size: 1.05rem; letter-spacing: 1px; }
+    .score-number { font-size: 2.6rem; }
+    .score-container { min-width: 0; }
+    .footer { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Decorative background -->
+<div class="bg" aria-hidden="true">
+  <svg class="deco bubble-green" viewBox="0 0 200 160"><path fill="currentColor" d="M30 10h140a20 20 0 0 1 20 20v70a20 20 0 0 1-20 20H90l-40 30v-30H30a20 20 0 0 1-20-20V30a20 20 0 0 1 20-20z"/></svg>
+  <svg class="deco bubble-yellow" viewBox="0 0 200 160"><path fill="currentColor" d="M30 10h140a20 20 0 0 1 20 20v70a20 20 0 0 1-20 20H90l-40 30v-30H30a20 20 0 0 1-20-20V30a20 20 0 0 1 20-20z"/></svg>
+  <svg class="deco bubble-green-sm" viewBox="0 0 200 160"><path fill="currentColor" d="M30 10h140a20 20 0 0 1 20 20v70a20 20 0 0 1-20 20H90l-40 30v-30H30a20 20 0 0 1-20-20V30a20 20 0 0 1 20-20z"/></svg>
+  <svg class="deco bubble-yellow-sm" viewBox="0 0 200 160"><path fill="currentColor" d="M30 10h140a20 20 0 0 1 20 20v70a20 20 0 0 1-20 20H90l-40 30v-30H30a20 20 0 0 1-20-20V30a20 20 0 0 1 20-20z"/></svg>
+  <div class="deco ring ring-1"></div>
+  <div class="deco ring ring-2"></div>
+  <div class="deco ring ring-3"></div>
+  <div class="deco ring ring-4"></div>
+  <div class="deco stripes"></div>
+  <div class="deco stripes left"></div>
+  <div class="deco quote quote-g">“</div>
+  <div class="deco quote quote-y">”</div>
+</div>
+
+<div class="container">
+  <div class="header">
+    <h1>Qui aura le dernier mot ?</h1>
+  </div>
+
+  <div class="main-display">
+    <!-- Score bar -->
+    <div class="bar-container">
+      <div class="bar-fill">
+        <div class="bar-segment green-segment" id="greenBar">50%</div>
+        <div class="bar-segment yellow-segment" id="yellowBar">50%</div>
+      </div>
+    </div>
+
+    <!-- Buttons right below the bar -->
+    <div class="controls">
+      <div class="button-group green-side">
+        <button class="btn-bad" onclick="addScore('green', -3)">−3</button>
+        <button class="btn-bad" onclick="addScore('green', -1)">−1</button>
+        <button class="btn-good" onclick="addScore('green', 1)">+1</button>
+        <button class="btn-excellent" onclick="addScore('green', 3)">+3</button>
+      </div>
+      <div class="button-group yellow-side mirror">
+        <button class="btn-bad" onclick="addScore('yellow', -3)">−3</button>
+        <button class="btn-bad" onclick="addScore('yellow', -1)">−1</button>
+        <button class="btn-good" onclick="addScore('yellow', 1)">+1</button>
+        <button class="btn-excellent" onclick="addScore('yellow', 3)">+3</button>
+      </div>
+    </div>
+
+    <!-- Names & scores -->
+    <div class="scores-display">
+      <div class="team-score green">
+        <div class="team-info">
+          <span class="dot"></span>
+          <div class="team-label" id="greenLabel" contenteditable="true" spellcheck="false" title="Cliquer pour modifier le nom">Équipe verte</div>
+        </div>
+        <div class="score-container" id="greenTeam">
+          <div class="score-number" id="greenScore">0</div>
+          <div class="winner-badge neutral" id="greenBadge">Égalité</div>
+        </div>
+      </div>
+
+      <div class="team-score yellow">
+        <div class="team-info">
+          <span class="dot"></span>
+          <div class="team-label" id="yellowLabel" contenteditable="true" spellcheck="false" title="Cliquer pour modifier le nom">Équipe jaune</div>
+        </div>
+        <div class="score-container" id="yellowTeam">
+          <div class="score-number" id="yellowScore">0</div>
+          <div class="winner-badge neutral" id="yellowBadge">Égalité</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reset-section">
+    <button class="reset-btn" onclick="resetScores()">Réinitialiser les scores</button>
+  </div>
+
+  <div class="footer">
+    <div class="footer-credit">
+      <span>Licence</span>
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr" target="_blank" rel="noopener" title="Creative Commons Attribution – Pas d’Utilisation Commerciale 4.0">
+        <!-- CC -->
+        <svg viewBox="0 0 32 32" aria-label="Creative Commons"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="16" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="currentColor">cc</text></svg>
+        <!-- BY -->
+        <svg viewBox="0 0 32 32" aria-label="Attribution"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="9.5" r="2.6" fill="currentColor"/><path fill="currentColor" d="M11.5 13.5h9a1 1 0 0 1 1 1V18h-2v6h-6v-6h-2v-3.5a1 1 0 0 1 1-1z"/></svg>
+        <!-- NC -->
+        <svg viewBox="0 0 32 32" aria-label="Pas d’utilisation commerciale"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="16" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="17" fill="currentColor">$</text><line x1="7.5" y1="24.5" x2="24.5" y2="7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <span style="margin-left:6px">CC BY-NC 4.0</span>
+      </a>
+    </div>
+    <div class="footer-signature">M. Scansetti</div>
+  </div>
+</div>
+
+<script>
+  let greenScore = 0;
+  let yellowScore = 0;
+  const defaults = { green: 'Équipe verte', yellow: 'Équipe jaune' };
+
+  function addScore(team, points) {
+    if (team === 'green') greenScore = Math.max(0, greenScore + points);
+    else yellowScore = Math.max(0, yellowScore + points);
+    updateDisplay();
+  }
+
+  function updateDisplay() {
+    document.getElementById('greenScore').textContent = greenScore;
+    document.getElementById('yellowScore').textContent = yellowScore;
+
+    const total = greenScore + yellowScore;
+    const gp = total > 0 ? (greenScore / total) * 100 : 50;
+    const yp = 100 - gp;
+
+    const gBar = document.getElementById('greenBar');
+    const yBar = document.getElementById('yellowBar');
+    gBar.style.width = gp + '%';
+    yBar.style.width = yp + '%';
+    gBar.textContent = gp > 10 ? Math.round(gp) + '%' : '';
+    yBar.textContent = yp > 10 ? Math.round(yp) + '%' : '';
+
+    updateBadges();
+  }
+
+  function setBadge(id, text, cls) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'winner-badge ' + cls;
+  }
+
+  function updateBadges() {
+    const gT = document.getElementById('greenTeam');
+    const yT = document.getElementById('yellowTeam');
+    gT.classList.remove('winning');
+    yT.classList.remove('winning');
+
+    if (greenScore > yellowScore) {
+      setBadge('greenBadge', 'En tête', 'green');
+      setBadge('yellowBadge', '—', 'neutral');
+      void gT.offsetWidth; gT.classList.add('winning');
+    } else if (yellowScore > greenScore) {
+      setBadge('yellowBadge', 'En tête', 'yellow');
+      setBadge('greenBadge', '—', 'neutral');
+      void yT.offsetWidth; yT.classList.add('winning');
+    } else {
+      setBadge('greenBadge', 'Égalité', 'neutral');
+      setBadge('yellowBadge', 'Égalité', 'neutral');
+    }
+  }
+
+  function resetScores() {
+    greenScore = 0;
+    yellowScore = 0;
+    updateDisplay();
+  }
+
+  // Editable team names
+  ['green', 'yellow'].forEach(team => {
+    const label = document.getElementById(team + 'Label');
+    label.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); label.blur(); }
+    });
+    label.addEventListener('paste', e => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, text.replace(/\s+/g, ' '));
+    });
+    label.addEventListener('blur', () => {
+      if (!label.textContent.trim()) label.textContent = defaults[team];
+      else label.textContent = label.textContent.trim();
+    });
+  });
+
+  updateDisplay();
+</script>
+</body>
+</html>
