@@ -1,132 +1,124 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="biology">
+<html lang="en" data-theme="biolab">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mr Scansetti's timer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bangers&family=Fredoka:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bangers&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
        1. COLORS, FONTS & THEME VARIABLES
-       Edit these CSS custom properties to customize the look of the entire app.
        ========================================================================== */
     :root {
+      /* Default Theme: Biology Lab */
       --bg: #07191c;
       --surface: #0d2b30;
-      --surface-2: #133c42;
+      --surface-hover: #14363d;
+      --border: #1e4d56;
       --text: #f0fdfa;
-      --muted: #7cb5b0;
+      --text-muted: #7cb5b0;
       --accent: #2dd4bf;
       --accent-contrast: #062024;
-      --border: #1e4d54;
-      --radius: 16px;
-      --radius-sm: 10px;
 
-      /* Warning colors (<= 10m orange, <= 5m red) */
-      --warn-orange: #fb923c;
-      --warn-red: #f43f5e;
-      --warn-orange-glow: rgba(251, 146, 60, 0.34);
-      --warn-red-glow: rgba(244, 63, 94, 0.42);
+      /* Warning Gradient Colors (<=10 min = Orange, <=5 min = Red) */
+      --warning-orange: #fb923c;
+      --warning-red: #f43f5e;
+      --warning-orange-glow: rgba(251, 146, 60, 0.34);
+      --warning-red-glow: rgba(244, 63, 94, 0.40);
 
       /* Biology SVG Pattern */
       --bio-color: #2dd4bf;
       --bio-opacity: 0.10;
 
-      /* Typography & Clock Scale */
-      --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      /* Typography & Layout */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-brand: 'Bangers', cursive;
-      --clock-font: 'Fredoka', sans-serif;
+      --font-clock: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 16px;
+      --radius-sm: 10px;
       --clock-scale: 1;
-      --clock-base-size: clamp(3.4rem, 13vw, 9.5rem);
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      --clock-size: clamp(3.4rem, 13vw, 9.5rem);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
       --transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    /* Theme: Biology Lab (Default) */
-    [data-theme="biology"] {
-      --bg: #07191c;
-      --surface: #0d2b30;
-      --surface-2: #133c42;
-      --text: #f0fdfa;
-      --muted: #7cb5b0;
-      --accent: #2dd4bf;
-      --accent-contrast: #062024;
-      --border: #1e4d54;
-      --bio-color: #2dd4bf;
-      --bio-opacity: 0.10;
-    }
-
-    /* Theme: Minimal Dark */
     [data-theme="dark"] {
       --bg: #0f1115;
       --surface: #171a21;
-      --surface-2: #212630;
+      --surface-hover: #212630;
+      --border: #2a303c;
       --text: #f3f4f6;
-      --muted: #9ca3af;
+      --text-muted: #9ca3af;
       --accent: #3b82f6;
       --accent-contrast: #ffffff;
-      --border: #2a303c;
+      --warning-orange: #f97316;
+      --warning-red: #ef4444;
+      --warning-orange-glow: rgba(249, 115, 22, 0.34);
+      --warning-red-glow: rgba(239, 68, 68, 0.42);
       --bio-color: #9ca3af;
       --bio-opacity: 0.06;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     }
 
-    /* Theme: Clean Light */
     [data-theme="light"] {
       --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0ea5e9;
-      --accent-contrast: #ffffff;
+      --surface-hover: #f1f5f9;
       --border: #cbd5e1;
-      --warn-orange-glow: rgba(249, 115, 22, 0.26);
-      --warn-red-glow: rgba(239, 68, 68, 0.30);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-contrast: #ffffff;
+      --warning-orange: #ea580c;
+      --warning-red: #dc2626;
+      --warning-orange-glow: rgba(249, 115, 22, 0.26);
+      --warning-red-glow: rgba(239, 68, 68, 0.30);
       --bio-color: #334155;
       --bio-opacity: 0.06;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
     }
 
-    /* Theme: Retro Amber */
     [data-theme="amber"] {
       --bg: #0a0805;
       --surface: #14100a;
-      --surface-2: #1f190f;
+      --surface-hover: #1f190f;
+      --border: #3a2b16;
       --text: #ffb000;
-      --muted: #b37b16;
+      --text-muted: #b37b16;
       --accent: #ffb000;
       --accent-contrast: #0a0805;
-      --border: #3a2b16;
-      --warn-orange: #ff8c00;
-      --warn-red: #ff4500;
-      --warn-orange-glow: rgba(255, 140, 0, 0.32);
-      --warn-red-glow: rgba(255, 69, 0, 0.42);
+      --warning-orange: #ff8c00;
+      --warning-red: #ff4500;
+      --warning-orange-glow: rgba(255, 140, 0, 0.32);
+      --warning-red-glow: rgba(255, 69, 0, 0.42);
       --bio-color: #ffb000;
       --bio-opacity: 0.07;
+      --shadow: 0 0 40px rgba(255, 176, 0, 0.1);
     }
 
-    /* Theme: Chalkboard Green */
     [data-theme="chalk"] {
       --bg: #132a1e;
       --surface: #1a3829;
-      --surface-2: #224734;
+      --surface-hover: #224734;
+      --border: #2f5c45;
       --text: #f1f5f0;
-      --muted: #a8c7b5;
+      --text-muted: #a8c7b5;
       --accent: #facc15;
       --accent-contrast: #132a1e;
-      --border: #2f5c45;
-      --warn-orange: #fb923c;
-      --warn-red: #f87171;
-      --warn-orange-glow: rgba(251, 146, 60, 0.32);
-      --warn-red-glow: rgba(248, 113, 113, 0.38);
+      --warning-orange: #fb923c;
+      --warning-red: #f87171;
+      --warning-orange-glow: rgba(251, 146, 60, 0.32);
+      --warning-red-glow: rgba(248, 113, 113, 0.38);
       --bio-color: #d1fae5;
       --bio-opacity: 0.07;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
     }
 
     /* ==========================================================================
-       Base Layout, Radial Warning Gradient & Biology Pattern Layer
+       Base, Full-Background Radial Warnings & Biology Pattern
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -139,7 +131,7 @@
     }
 
     body {
-      font-family: var(--font-ui);
+      font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
@@ -152,7 +144,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Full-background radial warning glow behind the clock */
+    /* Full-screen radial warning glow centered behind the clock */
     body::before {
       content: "";
       position: fixed;
@@ -168,8 +160,8 @@
       opacity: 1;
       background: radial-gradient(
         circle at 50% 42%,
-        var(--warn-orange-glow) 0%,
-        color-mix(in srgb, var(--warn-orange) 14%, transparent) 42%,
+        var(--warning-orange-glow) 0%,
+        color-mix(in srgb, var(--warning-orange) 14%, transparent) 42%,
         transparent 78%
       );
     }
@@ -178,20 +170,20 @@
       opacity: 1;
       background: radial-gradient(
         circle at 50% 42%,
-        var(--warn-red-glow) 0%,
-        color-mix(in srgb, var(--warn-red) 18%, transparent) 44%,
+        var(--warning-red-glow) 0%,
+        color-mix(in srgb, var(--warning-red) 18%, transparent) 44%,
         transparent 80%
       );
     }
 
-    /* Biology SVG Background Overlay */
+    /* Inline SVG Biology Background Overlay */
     .bio-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.4s ease;
       overflow: hidden;
     }
 
@@ -230,7 +222,72 @@
     }
 
     /* ==========================================================================
-       Header, Tabs & Quiet Corner Utility Rail
+       Zero-Jitter Fixed-Width Digit Cells
+       ========================================================================== */
+    .digit-cell {
+      display: inline-block;
+      width: 0.62em;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .colon-cell {
+      display: inline-block;
+      width: 0.3em;
+      text-align: center;
+    }
+
+    .sign-cell {
+      display: inline-block;
+      width: 0.55em;
+      text-align: center;
+    }
+
+    .dot-cell {
+      display: inline-block;
+      width: 0.28em;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       Clean Running Mode
+       ========================================================================== */
+    .setup-controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    body.is-running .setup-controls {
+      display: none;
+    }
+
+    body.is-running .controls-row {
+      margin-top: 28px;
+    }
+
+    body.is-running .controls-row .btn-lg {
+      padding: 12px 26px;
+      font-size: 0.98rem;
+    }
+
+    .running-controls-trigger {
+      display: none;
+      opacity: 0.65;
+    }
+
+    .running-controls-trigger:hover {
+      opacity: 1;
+    }
+
+    body.is-running .running-controls-trigger {
+      display: inline-flex;
+    }
+
+    /* ==========================================================================
+       Header & Navigation
        ========================================================================== */
     header {
       width: 100%;
@@ -249,9 +306,9 @@
       align-items: center;
       gap: 10px;
       font-family: var(--font-brand);
-      font-size: 1.7rem;
+      font-weight: 400;
+      font-size: 1.65rem;
       letter-spacing: 0.06em;
-      user-select: none;
     }
 
     .brand-dot {
@@ -278,13 +335,13 @@
       border-radius: var(--radius-sm);
       font-size: 0.88rem;
       font-weight: 600;
-      color: var(--muted);
+      color: var(--text-muted);
       white-space: nowrap;
     }
 
     .tab-btn:hover {
       color: var(--text);
-      background: var(--surface-2);
+      background: var(--surface-hover);
     }
 
     .tab-btn.active {
@@ -317,12 +374,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
     .icon-btn:hover {
       color: var(--text);
-      background: var(--surface-2);
+      background: var(--surface-hover);
     }
 
     /* ==========================================================================
@@ -358,81 +415,63 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Clean Running Mode: hide secondary setup controls */
-    .setup-controls {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    body.is-running .setup-controls {
-      display: none;
-    }
-
-    .running-settings-btn {
-      display: none;
-      opacity: 0.65;
-    }
-
-    .running-settings-btn:hover {
-      opacity: 1;
-    }
-
-    body.is-running .running-settings-btn {
-      display: inline-flex;
-    }
-
-    /* Clean Optional Activity Label (hidden when empty) */
+    /* Clean Optional Label Slot (Hidden when empty) */
     .label-slot {
       min-height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       max-width: 90%;
     }
 
     .label-display {
-      font-size: clamp(1.1rem, 3vw, 1.55rem);
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
       font-weight: 700;
       color: var(--accent);
+      letter-spacing: -0.01em;
     }
 
     .label-display:empty {
       display: none;
     }
 
-    .label-edit-btn {
+    .label-edit-trigger {
       width: 28px;
       height: 28px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
-      opacity: 0.3;
+      color: var(--text-muted);
+      opacity: 0.32;
+      transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    .label-slot:hover .label-edit-btn,
-    .label-edit-btn:focus-visible {
+    .label-slot:hover .label-edit-trigger,
+    .label-edit-trigger:focus-visible {
       opacity: 1;
       background: var(--surface);
       color: var(--text);
     }
 
-    body.is-running .label-slot.is-empty .label-edit-btn,
-    :fullscreen .label-slot.is-empty .label-edit-btn {
+    body.is-running .label-slot.is-empty .label-edit-trigger,
+    :fullscreen .label-slot.is-empty .label-edit-trigger {
       opacity: 0;
       pointer-events: none;
+    }
+
+    :fullscreen .label-slot.is-empty:hover .label-edit-trigger {
+      opacity: 0.7;
+      pointer-events: auto;
     }
 
     .label-inline-input {
       display: none;
       width: min(82vw, 380px);
       text-align: center;
-      font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+      font-size: clamp(1.05rem, 2.8vw, 1.35rem);
       font-weight: 600;
       padding: 6px 14px;
       background: var(--surface);
@@ -442,7 +481,7 @@
     }
 
     .label-slot.editing .label-display,
-    .label-slot.editing .label-edit-btn {
+    .label-slot.editing .label-edit-trigger {
       display: none;
     }
 
@@ -450,39 +489,40 @@
       display: inline-block;
     }
 
-    /* Giant Projector Time Readout */
+    /* Giant Projector Display */
     .display-time {
-      font-family: var(--clock-font);
-      font-size: calc(var(--clock-base-size) * var(--clock-scale));
+      font-family: var(--font-clock);
+      font-size: calc(var(--clock-size) * var(--clock-scale));
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: 0;
       line-height: 1.05;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
       margin: 6px 0;
       transition: color 0.3s ease, font-size 0.08s ease-out;
     }
 
     .display-time.state-orange {
-      color: var(--warn-orange);
+      color: var(--warning-orange);
     }
 
     .display-time.state-red {
-      color: var(--warn-red);
+      color: var(--warning-red);
     }
 
     .display-time .ampm {
       font-size: 0.3em;
       font-weight: 600;
-      color: var(--muted);
-      margin-left: 0.2em;
+      color: var(--text-muted);
+      margin-left: 0.25em;
     }
 
     .display-time .ms {
-      font-size: 0.5em;
+      font-size: 0.55em;
       color: var(--accent);
     }
 
-    /* Progress Bars */
+    /* Progress Tracks */
     .progress-track {
       width: min(100%, 660px);
       height: 12px;
@@ -506,21 +546,82 @@
     }
 
     .progress-fill.state-orange {
-      background: var(--warn-orange);
+      background: var(--warning-orange);
     }
 
     .progress-fill.state-red {
-      background: var(--warn-red);
+      background: var(--warning-red);
     }
 
-    /* Buttons & Controls */
+    /* Timer Inputs & Presets */
+    .timer-inputs {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .time-field {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .time-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .time-field input {
+      width: 84px;
+      padding: 10px 8px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+    }
+
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .preset-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .preset-chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    /* Action Buttons */
     .controls-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
       gap: 12px;
-      margin-top: 20px;
+      justify-content: center;
+      align-items: center;
+      margin-top: 22px;
     }
 
     .btn {
@@ -536,13 +637,13 @@
     }
 
     .btn-lg {
-      padding: 13px 28px;
-      font-size: 1.04rem;
+      padding: 14px 32px;
+      font-size: 1.06rem;
     }
 
     .btn-sm {
       padding: 7px 14px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .btn-xs {
@@ -567,78 +668,17 @@
     }
 
     .btn-secondary:hover {
-      background: var(--surface-2);
+      background: var(--surface-hover);
     }
 
-    .btn-danger-outline {
-      color: var(--warn-red);
-      border-color: color-mix(in srgb, var(--warn-red) 45%, var(--border));
-    }
-
-    .btn:disabled {
+    .btn-secondary:disabled {
       opacity: 0.45;
       cursor: not-allowed;
     }
 
-    /* Timer Inputs & Presets */
-    .timer-inputs {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
-
-    .time-field {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .time-field label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .time-field input {
-      width: 90px;
-      padding: 10px 8px;
-      text-align: center;
-      font-family: 'Space Mono', monospace;
-      font-size: 1.35rem;
-      font-weight: 700;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-    }
-
-    .presets-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .preset-chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .preset-chip:hover {
-      color: var(--text);
-      border-color: var(--accent);
-      background: var(--surface-2);
+    .btn-danger-outline:hover:not(:disabled) {
+      border-color: var(--warning-red);
+      color: var(--warning-red);
     }
 
     /* Target Time Card */
@@ -648,7 +688,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
-      margin-top: 14px;
+      margin-top: 10px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -664,29 +704,32 @@
 
     .target-picker-row label {
       font-weight: 600;
-      color: var(--muted);
+      font-size: 0.95rem;
+      color: var(--text-muted);
     }
 
     .target-time-input {
-      font-family: 'Space Mono', monospace;
-      font-size: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
       font-weight: 700;
       padding: 8px 14px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
+      color: var(--text);
     }
 
     .target-summary {
-      font-size: 0.96rem;
-      color: var(--muted);
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .target-summary strong {
       color: var(--text);
     }
 
-    /* Sequence Panel */
+    /* Sequence View */
     .seq-status-row {
       display: flex;
       flex-wrap: wrap;
@@ -694,6 +737,8 @@
       justify-content: center;
       gap: 10px;
       margin-bottom: 4px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
     }
 
     .seq-pill {
@@ -703,7 +748,6 @@
       padding: 4px 12px;
       font-size: 0.85rem;
       font-weight: 600;
-      color: var(--muted);
     }
 
     .seq-panel {
@@ -712,7 +756,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      margin-top: 20px;
+      margin-top: 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -728,18 +772,18 @@
     }
 
     .seq-panel-header h3 {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--muted);
+      color: var(--text-muted);
     }
 
     .seq-steps-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 240px;
+      max-height: 250px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -753,6 +797,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
+      transition: border-color var(--transition);
     }
 
     .seq-step-item.active-step {
@@ -765,10 +810,10 @@
     }
 
     .seq-step-num {
-      font-family: 'Space Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--text-muted);
       width: 22px;
       text-align: center;
     }
@@ -784,7 +829,7 @@
     }
 
     .seq-step-item input[type="number"] {
-      font-family: 'Space Mono', monospace;
+      font-family: var(--font-mono);
       text-align: center;
     }
 
@@ -843,8 +888,8 @@
     .laps-table {
       width: 100%;
       border-collapse: collapse;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
     }
 
     .laps-table th, .laps-table td {
@@ -854,11 +899,11 @@
     }
 
     .laps-table th {
-      font-family: var(--font-ui);
+      font-family: var(--font-sans);
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--muted);
+      color: var(--text-muted);
       position: sticky;
       top: 0;
       background: var(--surface);
@@ -872,13 +917,8 @@
       text-align: right;
     }
 
-    /* Footer spacer */
-    footer {
-      height: 78px;
-    }
-
     /* ==========================================================================
-       Time-Up Alert Overlay with Overtime Clock
+       Time-Up Alert Overlay & Overtime Clock
        ========================================================================== */
     .alert-overlay {
       display: none;
@@ -887,7 +927,7 @@
       z-index: 1200;
       background: radial-gradient(
         circle at 50% 45%,
-        var(--warn-red-glow) 0%,
+        var(--warning-red-glow) 0%,
         color-mix(in srgb, var(--bg) 92%, transparent) 72%
       );
       backdrop-filter: blur(8px);
@@ -902,13 +942,13 @@
     }
 
     @keyframes overlay-pulse {
-      0%, 100% { box-shadow: inset 0 0 90px color-mix(in srgb, var(--warn-red) 35%, transparent); }
-      50% { box-shadow: inset 0 0 25px color-mix(in srgb, var(--warn-red) 12%, transparent); }
+      0%, 100% { box-shadow: inset 0 0 90px color-mix(in srgb, var(--warning-red) 35%, transparent); }
+      50% { box-shadow: inset 0 0 25px color-mix(in srgb, var(--warning-red) 12%, transparent); }
     }
 
     .alert-card {
       background: var(--surface);
-      border: 2px solid var(--warn-red);
+      border: 2px solid var(--warning-red);
       border-radius: 24px;
       padding: 36px 32px;
       width: min(94vw, 540px);
@@ -922,13 +962,13 @@
     .alert-card h2 {
       font-size: clamp(2rem, 6vw, 3rem);
       font-weight: 800;
-      color: var(--warn-red);
+      color: var(--warning-red);
       line-height: 1.1;
     }
 
     .alert-card p {
-      font-size: 1.1rem;
-      color: var(--muted);
+      font-size: 1.15rem;
+      color: var(--text-muted);
     }
 
     .overtime-box {
@@ -943,16 +983,17 @@
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--muted);
+      color: var(--text-muted);
       font-weight: 700;
     }
 
     .overtime-clock {
-      font-family: 'Space Mono', monospace;
-      font-size: clamp(2rem, 7vw, 3.2rem);
+      font-family: var(--font-clock);
+      font-size: clamp(2.1rem, 7vw, 3.4rem);
       font-weight: 700;
-      color: var(--warn-red);
+      color: var(--warning-red);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
       line-height: 1.15;
     }
 
@@ -965,8 +1006,239 @@
     }
 
     /* ==========================================================================
-       Clock Size Slider Pill (Fixed Bottom Center)
+       Settings Drawer & Shortcuts Modal
        ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 900;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(92vw, 375px);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 950;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-header h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .setting-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setting-section h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .theme-btn {
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .theme-btn.active {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: transform var(--transition);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    input[type="color"] {
+      width: 44px;
+      height: 30px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    select {
+      padding: 7px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1050;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      width: min(92vw, 420px);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .shortcuts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       Clock Size Slider Pill (Bottom Center)
+       ========================================================================== */
+    footer {
+      width: 100%;
+      padding: 12px 20px 84px;
+    }
+
     .clock-size-bar {
       position: fixed;
       bottom: 18px;
@@ -978,7 +1250,7 @@
       gap: 10px;
       padding: 8px 16px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
@@ -1025,6 +1297,13 @@
       border: 2px solid var(--bg);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
       cursor: grab;
+      transition: transform 0.15s ease;
+    }
+
+    .clock-size-slider::-webkit-slider-thumb:hover,
+    .clock-size-slider::-webkit-slider-thumb:active {
+      transform: scale(1.15);
+      cursor: grabbing;
     }
 
     .clock-size-slider::-moz-range-thumb {
@@ -1038,221 +1317,20 @@
     }
 
     .clock-size-value {
-      font-family: 'Space Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--text-muted);
       min-width: 42px;
       text-align: right;
       font-variant-numeric: tabular-nums;
       user-select: none;
     }
-
-    /* ==========================================================================
-       Settings Drawer & Keyboard Shortcuts Modal
-       ========================================================================== */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 900;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity var(--transition);
-    }
-
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      height: 100%;
-      width: min(92vw, 370px);
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      z-index: 950;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      overflow-y: auto;
-      transform: translateX(100%);
-      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-header, .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .drawer-header h2, .modal-header h2 {
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-
-    .setting-section {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .setting-section h3 {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.92rem;
-    }
-
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .theme-btn {
-      padding: 10px 8px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .theme-btn.active {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
-    .switch input { opacity: 0; width: 0; height: 0; }
-
-    .slider {
-      position: absolute;
-      inset: 0;
-      background: var(--border);
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background var(--transition);
-    }
-
-    .slider::before {
-      content: "";
-      position: absolute;
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      bottom: 3px;
-      background: #ffffff;
-      border-radius: 50%;
-      transition: transform var(--transition);
-    }
-
-    .switch input:checked + .slider { background: var(--accent); }
-    .switch input:checked + .slider::before { transform: translateX(20px); }
-
-    input[type="color"] {
-      width: 44px;
-      height: 30px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: transparent;
-      cursor: pointer;
-      padding: 2px;
-    }
-
-    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
-
-    select {
-      padding: 7px 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(4px);
-      z-index: 1050;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      width: min(92vw, 420px);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .shortcuts-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .shortcut-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    kbd {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.78rem;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
   </style>
 </head>
 <body class="bio-icons-on">
 
-  <!-- Inline SVG Biology Icons Background -->
+  <!-- Inline SVG Biology Background Overlay -->
   <div class="bio-bg" aria-hidden="true">
     <svg xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -1268,7 +1346,7 @@
             <line x1="0" y1="60" x2="18" y2="60"/>
             <line x1="4" y1="70" x2="14" y2="70"/>
           </g>
-          <!-- Cell / Mitochondria -->
+          <!-- Cell -->
           <g transform="translate(150,42)" fill="none" stroke="currentColor" stroke-width="2">
             <ellipse cx="30" cy="24" rx="28" ry="20"/>
             <circle cx="22" cy="22" r="7"/>
@@ -1322,14 +1400,14 @@
     </svg>
   </div>
 
-  <!-- Time-Up Overlay with Live Overtime Counter -->
+  <!-- Time-Up Visual Alert Overlay with Live Overtime Clock -->
   <div id="alertOverlay" class="alert-overlay" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle">
     <div class="alert-card">
       <h2 id="alertTitle">Time's Up!</h2>
-      <p id="alertSubtitle">Countdown complete.</p>
+      <p id="alertSubtitle">Classroom timer has finished.</p>
       <div class="overtime-box">
         <div class="overtime-label">Overtime</div>
-        <div id="overtimeClock" class="overtime-clock">+00:00</div>
+        <div id="overtimeClock" class="overtime-clock"></div>
       </div>
       <div class="alert-actions">
         <button id="add1MinBtn" class="btn btn-secondary">+1 min</button>
@@ -1355,7 +1433,7 @@
     </nav>
 
     <div class="header-actions">
-      <button id="shortcutsBtn" class="icon-btn" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">
+      <button id="toggleShortcutsBtn" class="icon-btn" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
       </button>
       <button id="fullscreenBtn" class="icon-btn" title="Fullscreen (F)" aria-label="Toggle Fullscreen">
@@ -1369,22 +1447,22 @@
 
   <!-- Main Stage -->
   <main>
-    <!-- 1. CLOCK VIEW (Only time, no date/day, no timezone) -->
+    <!-- 1. CLOCK VIEW (Digital time only, NO date, NO timezone) -->
     <section id="view-clock" class="view active" aria-label="Clock">
-      <div id="clockDisplay" class="display-time">00:00:00</div>
+      <div id="clockDisplay" class="display-time"></div>
     </section>
 
-    <!-- 2. TIMER VIEW -->
+    <!-- 2. DURATION TIMER VIEW -->
     <section id="view-timer" class="view" aria-label="Duration Timer">
       <div class="label-slot is-empty" data-label-key="timerLabel">
         <span class="label-display"></span>
-        <button type="button" class="label-edit-btn" title="Add or edit label" aria-label="Add or edit label">
+        <button type="button" class="label-edit-trigger" title="Add or edit label" aria-label="Add or edit label">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </button>
-        <input type="text" class="label-inline-input" maxlength="60" aria-label="Timer label" />
+        <input type="text" class="label-inline-input" maxlength="60" aria-label="Session label" />
       </div>
 
-      <div id="timerDisplay" class="display-time">00:15:00</div>
+      <div id="timerDisplay" class="display-time"></div>
       <div class="progress-track" aria-hidden="true">
         <div id="timerProgress" class="progress-fill"></div>
       </div>
@@ -1410,23 +1488,23 @@
       <div class="controls-row">
         <button id="timerStartBtn" class="btn btn-primary btn-lg">Start</button>
         <button id="timerResetBtn" class="btn btn-secondary btn-lg">Reset</button>
-        <button type="button" class="icon-btn running-settings-btn" data-open-settings="true" title="Open Settings" aria-label="Open Settings">
+        <button type="button" class="icon-btn running-controls-trigger" data-open-settings="true" title="Open Settings &amp; Controls" aria-label="Open Settings &amp; Controls">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </section>
 
-    <!-- 3. TARGET TIME VIEW ("Ring at...") -->
-    <section id="view-target" class="view" aria-label="Target Time">
+    <!-- 3. TARGET TIME VIEW -->
+    <section id="view-target" class="view" aria-label="Target Time Timer">
       <div class="label-slot is-empty" data-label-key="targetLabel">
         <span class="label-display"></span>
-        <button type="button" class="label-edit-btn" title="Add or edit label" aria-label="Add or edit label">
+        <button type="button" class="label-edit-trigger" title="Add or edit label" aria-label="Add or edit label">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
         </button>
         <input type="text" class="label-inline-input" maxlength="60" aria-label="Target label" />
       </div>
 
-      <div id="targetDisplay" class="display-time">00:00:00</div>
+      <div id="targetDisplay" class="display-time"></div>
       <div class="progress-track" aria-hidden="true">
         <div id="targetProgress" class="progress-fill"></div>
       </div>
@@ -1437,21 +1515,21 @@
             <label for="targetTimeInput">Ring at</label>
             <input type="time" id="targetTimeInput" class="target-time-input" />
           </div>
-          <div id="targetSummary" class="target-summary">Pick a target time to calculate remaining duration.</div>
+          <div id="targetSummary" class="target-summary">Pick a target clock time to calculate remaining duration.</div>
           <div class="presets-row" style="margin-top: 2px;">
             <button type="button" class="preset-chip" data-target-add="5">+5 min</button>
             <button type="button" class="preset-chip" data-target-add="10">+10 min</button>
             <button type="button" class="preset-chip" data-target-add="15">+15 min</button>
-            <button type="button" class="preset-chip" data-target-round="30">Next :30</button>
+            <button type="button" class="preset-chip" data-target-round="30">Next :00 / :30</button>
             <button type="button" class="preset-chip" data-target-round="60">Next :00</button>
           </div>
         </div>
       </div>
 
       <div class="controls-row">
-        <button id="targetStartBtn" class="btn btn-primary btn-lg">Start</button>
-        <button id="targetResetBtn" class="btn btn-secondary btn-lg">Reset</button>
-        <button type="button" class="icon-btn running-settings-btn" data-open-settings="true" title="Open Settings" aria-label="Open Settings">
+        <button id="targetStartBtn" class="btn btn-primary btn-lg">Start Countdown</button>
+        <button id="targetResetBtn" class="btn btn-secondary btn-lg">Stop / Clear</button>
+        <button type="button" class="icon-btn running-controls-trigger" data-open-settings="true" title="Open Settings &amp; Controls" aria-label="Open Settings &amp; Controls">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
@@ -1464,8 +1542,8 @@
         <span id="seqUpNextBadge" class="seq-pill">Up Next: Group Work (30m)</span>
       </div>
 
-      <div id="seqCurrentLabel" class="label-display">Intro</div>
-      <div id="seqDisplay" class="display-time">00:15:00</div>
+      <div id="seqCurrentLabel" class="label-display" style="margin-top: 2px;">Intro</div>
+      <div id="seqDisplay" class="display-time"></div>
 
       <div class="progress-track" aria-hidden="true">
         <div id="seqStepProgress" class="progress-fill"></div>
@@ -1475,10 +1553,10 @@
       </div>
 
       <div class="controls-row">
-        <button id="seqStartBtn" class="btn btn-primary btn-lg">Start</button>
-        <button id="seqSkipBtn" class="btn btn-secondary btn-lg">Skip</button>
+        <button id="seqStartBtn" class="btn btn-primary btn-lg">Start Sequence</button>
+        <button id="seqNextBtn" class="btn btn-secondary btn-lg">Next Step</button>
         <button id="seqResetBtn" class="btn btn-secondary btn-lg">Reset</button>
-        <button type="button" class="icon-btn running-settings-btn" data-open-settings="true" title="Open Settings" aria-label="Open Settings">
+        <button type="button" class="icon-btn running-controls-trigger" data-open-settings="true" title="Open Settings &amp; Controls" aria-label="Open Settings &amp; Controls">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
@@ -1488,23 +1566,23 @@
           <div class="seq-panel-header">
             <h3>Session Queue</h3>
             <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-              <label style="display:flex; align-items:center; gap:6px; font-size:0.84rem; color:var(--muted); cursor:pointer;">
+              <label style="display:flex; align-items:center; gap:6px; font-size:0.84rem; color:var(--text-muted); cursor:pointer;">
                 <input type="checkbox" id="seqAutoAdvance" checked />
                 Auto-advance
               </label>
-              <button id="seqAddStepBtn" type="button" class="btn btn-secondary btn-sm">+ Add Step</button>
+              <button id="seqAddStepBtn" class="btn btn-secondary btn-sm">+ Add Step</button>
             </div>
           </div>
 
           <div id="seqStepsList" class="seq-steps-list"></div>
 
           <div class="seq-saved-row">
-            <input type="text" id="seqPresetName" placeholder="Preset name (e.g., Bio Lab 55m)" />
-            <button id="seqSavePresetBtn" type="button" class="btn btn-secondary btn-sm">Save Preset</button>
+            <input type="text" id="seqPresetName" placeholder="Preset name (e.g., Biology Lab 55m)" />
+            <button id="seqSavePresetBtn" class="btn btn-secondary btn-sm">Save Preset</button>
             <select id="seqLoadPresetSelect" aria-label="Load saved sequence preset">
               <option value="">Load saved...</option>
             </select>
-            <button id="seqDeletePresetBtn" type="button" class="btn btn-secondary btn-sm btn-danger-outline" title="Delete selected preset">Del</button>
+            <button id="seqDeletePresetBtn" class="btn btn-secondary btn-sm btn-danger-outline" title="Delete selected preset">Del</button>
           </div>
         </div>
       </div>
@@ -1512,7 +1590,7 @@
 
     <!-- 5. STOPWATCH VIEW -->
     <section id="view-stopwatch" class="view" aria-label="Stopwatch">
-      <div id="stopwatchDisplay" class="display-time">00:00:00<span class="ms">.00</span></div>
+      <div id="stopwatchDisplay" class="display-time"></div>
 
       <div class="controls-row">
         <button id="swStartBtn" class="btn btn-primary btn-lg">Start</button>
@@ -1540,45 +1618,54 @@
   <!-- Fixed Bottom Clock Size Slider Pill -->
   <div id="clockSizeBar" class="clock-size-bar" title="Adjust clock display size">
     <span class="size-icon small" aria-hidden="true">A-</span>
-    <input type="range" id="clockSizeSlider" class="clock-size-slider" min="0.5" max="1.8" step="0.05" value="1" aria-label="Clock display size" />
+    <input
+      type="range"
+      id="clockSizeSlider"
+      class="clock-size-slider"
+      min="0.5"
+      max="1.8"
+      step="0.05"
+      value="1"
+      aria-label="Clock display size"
+    />
     <span class="size-icon large" aria-hidden="true">A+</span>
     <span id="clockSizeValue" class="clock-size-value">100%</span>
   </div>
 
   <!-- Keyboard Shortcuts Modal -->
-  <div id="shortcutsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+  <div id="shortcutsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="shortcutsTitle">Keyboard Shortcuts</h2>
+        <h2 id="shortcutsModalTitle">Keyboard Shortcuts</h2>
         <button id="closeShortcutsBtn" class="icon-btn" aria-label="Close Shortcuts">&times;</button>
       </div>
       <div class="shortcuts-list">
         <div class="shortcut-row"><span>Start / Pause</span><kbd>Space</kbd></div>
         <div class="shortcut-row"><span>Reset</span><kbd>R</kbd></div>
         <div class="shortcut-row"><span>Lap (Stopwatch)</span><kbd>L</kbd></div>
-        <div class="shortcut-row"><span>Fullscreen</span><kbd>F</kbd></div>
-        <div class="shortcut-row"><span>Shortcuts Modal</span><kbd>?</kbd></div>
+        <div class="shortcut-row"><span>Toggle Fullscreen</span><kbd>F</kbd></div>
+        <div class="shortcut-row"><span>Keyboard Shortcuts</span><kbd>?</kbd></div>
         <div class="shortcut-row"><span>Close Drawer / Modal</span><kbd>Esc</kbd></div>
       </div>
     </div>
   </div>
 
-  <!-- Settings Slide-Out Drawer -->
+  <!-- Settings Drawer -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="settingsDrawer" class="drawer" aria-label="Settings and Customization">
     <div class="drawer-header">
-      <h2>Settings</h2>
+      <h2>Settings &amp; Customize</h2>
       <button id="closeSettingsBtn" class="icon-btn" aria-label="Close Settings">&times;</button>
     </div>
 
     <div class="setting-section">
       <h3>Theme</h3>
       <div class="theme-grid">
-        <button type="button" class="theme-btn" data-theme-choice="biology" style="grid-column: 1 / -1;">Biology Lab</button>
-        <button type="button" class="theme-btn" data-theme-choice="dark">Minimal Dark</button>
-        <button type="button" class="theme-btn" data-theme-choice="light">Clean Light</button>
-        <button type="button" class="theme-btn" data-theme-choice="amber">Retro Amber</button>
-        <button type="button" class="theme-btn" data-theme-choice="chalk">Chalkboard</button>
+        <button class="theme-btn" data-theme-choice="dark">Minimal Dark</button>
+        <button class="theme-btn" data-theme-choice="light">Clean Light</button>
+        <button class="theme-btn" data-theme-choice="amber">Retro Amber</button>
+        <button class="theme-btn" data-theme-choice="chalk">Chalkboard</button>
+        <button class="theme-btn active" data-theme-choice="biolab" style="grid-column: 1 / -1;">Biology Lab</button>
       </div>
       <div class="setting-row">
         <label for="accentPicker">Accent Color</label>
@@ -1594,9 +1681,9 @@
       <div class="setting-row">
         <label for="fontSelect">Clock Font</label>
         <select id="fontSelect">
-          <option value="fredoka">Fredoka</option>
+          <option value="fredoka">Fredoka (Default)</option>
           <option value="baloo">Baloo 2</option>
-          <option value="bangers">Bangers</option>
+          <option value="bangers">Bangers (Komika)</option>
           <option value="spacemono">Space Mono</option>
           <option value="system">System Sans</option>
         </select>
@@ -1604,7 +1691,7 @@
     </div>
 
     <div class="setting-section">
-      <h3>Display</h3>
+      <h3>Classroom Display</h3>
       <div class="setting-row">
         <label for="toggle24h">24-Hour Format</label>
         <label class="switch">
@@ -1620,7 +1707,7 @@
         </label>
       </div>
       <div class="setting-row">
-        <label for="toggleWarnings">Warning Glow (10m / 5m)</label>
+        <label for="toggleWarnings">BG Warnings (10m / 5m)</label>
         <label class="switch">
           <input type="checkbox" id="toggleWarnings" checked />
           <span class="slider"></span>
@@ -1629,7 +1716,7 @@
     </div>
 
     <div class="setting-section">
-      <h3>Alarm Melodies (5–10s)</h3>
+      <h3>Happy Alarm Melodies (5–10s)</h3>
       <div class="setting-row">
         <label for="toggleMute">Mute Audio</label>
         <label class="switch">
@@ -1644,23 +1731,22 @@
       <div class="setting-row">
         <label for="soundSelect">Melody</label>
         <select id="soundSelect">
-          <option value="marimba">Sunny Marimba</option>
-          <option value="chime">Classroom Chime</option>
-          <option value="whistle">Happy Whistle</option>
-          <option value="musicbox">Gentle Music Box</option>
-          <option value="bell">School Bell Cheer</option>
-          <option value="fanfare">Victory Fanfare</option>
+          <option value="marimba">Sunny Marimba (~6s)</option>
+          <option value="chime">Classroom Chime (~6s)</option>
+          <option value="whistle">Happy Whistle (~7s)</option>
+          <option value="musicbox">Gentle Music Box (~8s)</option>
+          <option value="bell">School Bell Cheer (~5.5s)</option>
+          <option value="fanfare">Victory Fanfare (~6s)</option>
         </select>
       </div>
-      <button id="testSoundBtn" type="button" class="btn btn-secondary btn-sm">Test Sound</button>
+      <button id="testSoundBtn" class="btn btn-secondary btn-sm">Test Sound</button>
     </div>
   </aside>
 
   <script>
     (() => {
       /* ========================================================================
-         2. DEFAULT TIMER PRESETS
-         Add, remove, or edit these objects to customize quick-start buttons.
+         Configuration & Defaults
          ======================================================================== */
       const DEFAULT_TIMER_PRESETS = [
         { label: '1m', seconds: 60 },
@@ -1671,35 +1757,24 @@
         { label: '30m', seconds: 1800 }
       ];
 
+      const CLOCK_FONTS = {
+        fredoka: "'Fredoka', sans-serif",
+        baloo: "'Baloo 2', sans-serif",
+        bangers: "'Bangers', cursive",
+        spacemono: "'Space Mono', monospace",
+        system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      };
+
       const DEFAULT_SEQUENCE_STEPS = [
         { id: 1, label: 'Intro', minutes: 15 },
         { id: 2, label: 'Group Work', minutes: 30 },
         { id: 3, label: 'Debrief', minutes: 10 }
       ];
 
-      const CLOCK_FONTS = {
-        fredoka: "'Fredoka', sans-serif",
-        baloo: "'Baloo 2', sans-serif",
-        bangers: "'Bangers', cursive",
-        spacemono: "'Space Mono', monospace",
-        system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
-      };
-
-      const THEME_ACCENTS = {
-        biology: '#2dd4bf',
-        dark: '#3b82f6',
-        light: '#0ea5e9',
-        amber: '#ffb000',
-        chalk: '#facc15'
-      };
-
-      /* ========================================================================
-         State & localStorage Persistence
-         ======================================================================== */
-      const STORAGE_KEY = 'mr_scansetti_timer_v2';
+      const STORAGE_KEY = 'mr_scansetti_timer_state_v1';
 
       const defaultSettings = {
-        theme: 'biology',
+        theme: 'biolab',
         accent: '#2dd4bf',
         bioIcons: true,
         clockFont: 'fredoka',
@@ -1729,25 +1804,44 @@
             if (!Array.isArray(settings.seqSteps) || !settings.seqSteps.length) {
               settings.seqSteps = DEFAULT_SEQUENCE_STEPS.map(s => ({ ...s }));
             }
-            if (!settings.seqPresets || typeof settings.seqPresets !== 'object') {
-              settings.seqPresets = {};
-            }
           }
-        } catch (err) {
-          console.warn('Could not load settings:', err);
+        } catch (e) {
+          console.warn('Could not load settings:', e);
         }
       }
 
       function saveSettings() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-        } catch (err) {
-          console.warn('Could not save settings:', err);
+        } catch (e) {
+          console.warn('Could not save settings:', e);
         }
       }
 
       /* ========================================================================
-         3. ALARM SOUND MELODIES (Web Audio API, finite 5–10s)
+         Zero-Jitter Fixed-Width Digit Rendering Helper
+         ======================================================================== */
+      function renderFixedDigits(str) {
+        let html = '';
+        for (let i = 0; i < str.length; i++) {
+          const ch = str[i];
+          if (ch >= '0' && ch <= '9') {
+            html += `<span class="digit-cell">${ch}</span>`;
+          } else if (ch === ':') {
+            html += `<span class="colon-cell">:</span>`;
+          } else if (ch === '.') {
+            html += `<span class="dot-cell">.</span>`;
+          } else if (ch === '+' || ch === '-') {
+            html += `<span class="sign-cell">${ch}</span>`;
+          } else {
+            html += ch;
+          }
+        }
+        return html;
+      }
+
+      /* ========================================================================
+         Web Audio API — Finite Happy Melodies (5–10s)
          ======================================================================== */
       let audioCtx = null;
       let activeNodes = [];
@@ -1759,16 +1853,14 @@
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           audioCtx = new AudioCtx();
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
         return audioCtx;
       }
 
       function stopAllAudio() {
-        activeNodes.forEach(node => {
-          try { node.stop(); } catch (_) {}
-          try { node.disconnect(); } catch (_) {}
+        activeNodes.forEach(n => {
+          try { n.stop(); } catch (_) {}
+          try { n.disconnect(); } catch (_) {}
         });
         activeNodes = [];
         if (melodyEndTimer) {
@@ -1780,7 +1872,7 @@
         if (testBtn) testBtn.textContent = 'Test Sound';
       }
 
-      function scheduleNote(ctx, now, freq, start, dur, wave, peak, vol) {
+      function scheduleNote(ctx, now, freq, start, dur, wave = 'sine', peak = 0.35, vol = 0.75) {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = wave;
@@ -1800,12 +1892,12 @@
         const ctx = getAudioContext();
         const now = ctx.currentTime;
         const vol = Number(settings.volume ?? 0.75);
-        scheduleNote(ctx, now, 523.25, 0.0, 0.35, 'triangle', 0.28, vol);
-        scheduleNote(ctx, now, 659.25, 0.14, 0.45, 'triangle', 0.28, vol);
-        scheduleNote(ctx, now, 783.99, 0.28, 0.65, 'sine', 0.30, vol);
+        scheduleNote(ctx, now, 523.25, 0.0, 0.35, 'triangle', 0.3, vol);
+        scheduleNote(ctx, now, 659.25, 0.14, 0.45, 'triangle', 0.3, vol);
+        scheduleNote(ctx, now, 783.99, 0.28, 0.65, 'sine', 0.32, vol);
       }
 
-      function playTone(type, isPreview) {
+      function playTone(type = 'marimba', isPreview = false) {
         if (settings.muted) return;
         stopAllAudio();
         const ctx = getAudioContext();
@@ -1815,8 +1907,7 @@
 
         if (isPreview) {
           isPlayingTest = true;
-          const testBtn = document.getElementById('testSoundBtn');
-          if (testBtn) testBtn.textContent = 'Stop Sound';
+          document.getElementById('testSoundBtn').textContent = 'Stop Sound';
         }
 
         if (type === 'marimba') {
@@ -1830,7 +1921,7 @@
           ];
           notes.forEach(([f, t], i) => {
             const d = i === notes.length - 1 ? 1.15 : 0.34;
-            scheduleNote(ctx, now, f, t, d, 'triangle', 0.34, vol);
+            scheduleNote(ctx, now, f, t, d, 'triangle', 0.36, vol);
             scheduleNote(ctx, now, f * 2, t, d * 0.4, 'sine', 0.08, vol);
           });
           durationSec = 6.2;
@@ -1847,14 +1938,14 @@
           });
           durationSec = 6.2;
         } else if (type === 'whistle') {
-          const notes = [
+          const melody = [
             [659.25, 0.0, 0.24], [783.99, 0.26, 0.24], [880.00, 0.52, 0.24], [1046.5, 0.80, 0.45],
             [880.00, 1.35, 0.22], [783.99, 1.60, 0.22], [659.25, 1.86, 0.42],
             [587.33, 2.40, 0.22], [659.25, 2.66, 0.22], [783.99, 2.92, 0.45],
             [659.25, 3.50, 0.22], [783.99, 3.76, 0.22], [880.00, 4.02, 0.22], [1046.5, 4.28, 0.5],
             [1174.66, 4.86, 0.26], [1046.5, 5.18, 0.26], [880.00, 5.50, 0.26], [1046.5, 5.82, 1.05]
           ];
-          notes.forEach(([f, t, d]) => scheduleNote(ctx, now, f, t, d, 'sine', 0.28, vol));
+          melody.forEach(([f, t, d]) => scheduleNote(ctx, now, f, t, d, 'sine', 0.28, vol));
           durationSec = 7.0;
         } else if (type === 'musicbox') {
           const notes = [
@@ -1872,10 +1963,10 @@
         } else if (type === 'bell') {
           for (let ring = 0; ring < 3; ring++) {
             const base = ring * 1.7;
-            scheduleNote(ctx, now, 880, base, 0.95, 'sine', 0.30, vol);
-            scheduleNote(ctx, now, 1760, base, 0.70, 'triangle', 0.14, vol);
-            scheduleNote(ctx, now, 1174.66, base + 0.25, 0.95, 'sine', 0.26, vol);
-            scheduleNote(ctx, now, 1318.5, base + 0.50, 1.0, 'sine', 0.24, vol);
+            scheduleNote(ctx, now, 880, base, 0.95, 'sine', 0.32, vol);
+            scheduleNote(ctx, now, 1760, base, 0.7, 'triangle', 0.14, vol);
+            scheduleNote(ctx, now, 1174.66, base + 0.25, 0.95, 'sine', 0.28, vol);
+            scheduleNote(ctx, now, 1318.5, base + 0.5, 1.0, 'sine', 0.26, vol);
           }
           durationSec = 5.5;
         } else {
@@ -1902,7 +1993,7 @@
       }
 
       /* ========================================================================
-         Helpers
+         Formatting & Warnings
          ======================================================================== */
       const pad = (n, z = 2) => String(Math.floor(Math.abs(n))).padStart(z, '0');
 
@@ -1924,14 +2015,6 @@
         return { main: `${pad(h)}:${pad(m)}:${pad(s)}`, cs: pad(cs) };
       }
 
-      function formatShortDuration(ms) {
-        const totalSec = Math.max(0, Math.ceil(ms / 1000));
-        const h = Math.floor(totalSec / 3600);
-        const m = Math.floor((totalSec % 3600) / 60);
-        const s = totalSec % 60;
-        return h > 0 ? `${h}h ${m}m ${s}s` : `${m}m ${s}s`;
-      }
-
       function setElementWarning(displayEl, progressEl, remSec, active) {
         displayEl.classList.remove('state-orange', 'state-red');
         progressEl.classList.remove('state-orange', 'state-red');
@@ -1945,54 +2028,36 @@
         }
       }
 
+      function updateGlobalBackgroundWarning() {
+        let activeRunning = false;
+        let activeRemSec = Infinity;
+
+        if (settings.activeView === 'timer' && timerState.running && timerState.endTime) {
+          activeRunning = true;
+          activeRemSec = (timerState.endTime - Date.now()) / 1000;
+        } else if (settings.activeView === 'target' && targetState.running && targetState.endTime) {
+          activeRunning = true;
+          activeRemSec = (targetState.endTime - Date.now()) / 1000;
+        } else if (settings.activeView === 'sequence' && seqState.running && seqState.endTime) {
+          activeRunning = true;
+          activeRemSec = (seqState.endTime - Date.now()) / 1000;
+        }
+
+        const anyRunning = timerState.running || targetState.running || seqState.running;
+        document.body.classList.toggle('is-running', anyRunning);
+
+        document.body.classList.remove('bg-warn-orange', 'bg-warn-red');
+        if (!settings.colorWarnings || !activeRunning) return;
+        if (activeRemSec <= 300) {
+          document.body.classList.add('bg-warn-red');
+        } else if (activeRemSec <= 600) {
+          document.body.classList.add('bg-warn-orange');
+        }
+      }
+
       /* ========================================================================
-         DOM References
+         Time-Up Alert Overlay & Live Overtime Counter
          ======================================================================== */
-      const tabBtns = document.querySelectorAll('.tab-btn');
-      const views = document.querySelectorAll('.view');
-
-      const clockDisplay = document.getElementById('clockDisplay');
-
-      const timerDisplay = document.getElementById('timerDisplay');
-      const timerProgress = document.getElementById('timerProgress');
-      const timerHours = document.getElementById('timerHours');
-      const timerMinutes = document.getElementById('timerMinutes');
-      const timerSeconds = document.getElementById('timerSeconds');
-      const timerPresetsEl = document.getElementById('timerPresets');
-      const timerStartBtn = document.getElementById('timerStartBtn');
-      const timerResetBtn = document.getElementById('timerResetBtn');
-
-      const targetDisplay = document.getElementById('targetDisplay');
-      const targetProgress = document.getElementById('targetProgress');
-      const targetTimeInput = document.getElementById('targetTimeInput');
-      const targetSummary = document.getElementById('targetSummary');
-      const targetStartBtn = document.getElementById('targetStartBtn');
-      const targetResetBtn = document.getElementById('targetResetBtn');
-
-      const seqCurrentStepBadge = document.getElementById('seqCurrentStepBadge');
-      const seqUpNextBadge = document.getElementById('seqUpNextBadge');
-      const seqCurrentLabel = document.getElementById('seqCurrentLabel');
-      const seqDisplay = document.getElementById('seqDisplay');
-      const seqStepProgress = document.getElementById('seqStepProgress');
-      const seqTotalProgress = document.getElementById('seqTotalProgress');
-      const seqStartBtn = document.getElementById('seqStartBtn');
-      const seqSkipBtn = document.getElementById('seqSkipBtn');
-      const seqResetBtn = document.getElementById('seqResetBtn');
-      const seqAutoAdvance = document.getElementById('seqAutoAdvance');
-      const seqAddStepBtn = document.getElementById('seqAddStepBtn');
-      const seqStepsList = document.getElementById('seqStepsList');
-      const seqPresetName = document.getElementById('seqPresetName');
-      const seqSavePresetBtn = document.getElementById('seqSavePresetBtn');
-      const seqLoadPresetSelect = document.getElementById('seqLoadPresetSelect');
-      const seqDeletePresetBtn = document.getElementById('seqDeletePresetBtn');
-
-      const stopwatchDisplay = document.getElementById('stopwatchDisplay');
-      const swStartBtn = document.getElementById('swStartBtn');
-      const swLapBtn = document.getElementById('swLapBtn');
-      const swResetBtn = document.getElementById('swResetBtn');
-      const lapsContainer = document.getElementById('lapsContainer');
-      const lapsBody = document.getElementById('lapsBody');
-
       const alertOverlay = document.getElementById('alertOverlay');
       const alertTitle = document.getElementById('alertTitle');
       const alertSubtitle = document.getElementById('alertSubtitle');
@@ -2001,51 +2066,17 @@
       const add5MinBtn = document.getElementById('add5MinBtn');
       const dismissAlertBtn = document.getElementById('dismissAlertBtn');
 
-      const settingsDrawer = document.getElementById('settingsDrawer');
-      const drawerBackdrop = document.getElementById('drawerBackdrop');
-      const openSettingsBtn = document.getElementById('openSettingsBtn');
-      const closeSettingsBtn = document.getElementById('closeSettingsBtn');
-      const themeBtns = document.querySelectorAll('.theme-btn');
-      const accentPicker = document.getElementById('accentPicker');
-      const toggleBioIcons = document.getElementById('toggleBioIcons');
-      const fontSelect = document.getElementById('fontSelect');
-      const toggle24h = document.getElementById('toggle24h');
-      const toggleSeconds = document.getElementById('toggleSeconds');
-      const toggleWarnings = document.getElementById('toggleWarnings');
-      const toggleMute = document.getElementById('toggleMute');
-      const volumeSlider = document.getElementById('volumeSlider');
-      const soundSelect = document.getElementById('soundSelect');
-      const testSoundBtn = document.getElementById('testSoundBtn');
-
-      const fullscreenBtn = document.getElementById('fullscreenBtn');
-      const shortcutsBtn = document.getElementById('shortcutsBtn');
-      const shortcutsModal = document.getElementById('shortcutsModal');
-      const closeShortcutsBtn = document.getElementById('closeShortcutsBtn');
-
-      const clockSizeBar = document.getElementById('clockSizeBar');
-      const clockSizeSlider = document.getElementById('clockSizeSlider');
-      const clockSizeValue = document.getElementById('clockSizeValue');
-
-      /* ========================================================================
-         Runtime State
-         ======================================================================== */
       let lastAlertSource = null;
       let overtimeStartTime = null;
+      let lastOvertimeText = '+00:00';
 
-      const timerState = { totalMs: 900000, remainingMs: 900000, endTime: null, running: false };
-      const targetState = { running: false, endTime: null, totalMs: 0, remainingMs: 0, targetHHMM: '' };
-      const seqState = { index: 0, running: false, endTime: null, totalStepMs: 900000, remainingMs: 900000 };
-      const swState = { running: false, startTime: 0, accumulated: 0, laps: [] };
-
-      /* ========================================================================
-         Alert Overlay & Overtime
-         ======================================================================== */
       function triggerAlert(source, subtitle) {
         lastAlertSource = source;
         overtimeStartTime = Date.now();
+        lastOvertimeText = '+00:00';
         alertTitle.textContent = "Time's Up!";
         alertSubtitle.textContent = subtitle;
-        overtimeClock.textContent = '+00:00';
+        overtimeClock.innerHTML = renderFixedDigits('+00:00');
         alertOverlay.classList.add('active');
         playTone(settings.sound, false);
       }
@@ -2054,6 +2085,7 @@
         stopAllAudio();
         overtimeStartTime = null;
         alertOverlay.classList.remove('active');
+        updateDocumentTitle();
       }
 
       function extendFromAlert(minutes) {
@@ -2064,12 +2096,7 @@
           switchView('target');
           const d = new Date(Date.now() + ms);
           targetTimeInput.value = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-          targetState.endTime = d.getTime();
-          targetState.totalMs = ms;
-          targetState.remainingMs = ms;
-          targetState.targetHHMM = targetTimeInput.value;
-          targetState.running = true;
-          targetStartBtn.textContent = 'Pause';
+          startTargetCountdown();
         } else if (src === 'sequence') {
           switchView('sequence');
           seqState.totalStepMs = ms;
@@ -2077,6 +2104,7 @@
           seqState.endTime = Date.now() + ms;
           seqState.running = true;
           seqStartBtn.textContent = 'Pause';
+          renderSequence();
         } else {
           switchView('timer');
           timerState.totalMs = ms;
@@ -2084,86 +2112,35 @@
           timerState.endTime = Date.now() + ms;
           timerState.running = true;
           timerStartBtn.textContent = 'Pause';
+          renderTimer();
         }
-        updateGlobalState();
-      }
-
-      function updateOvertimeClock() {
-        if (!overtimeStartTime) return;
-        const sec = Math.floor((Date.now() - overtimeStartTime) / 1000);
-        const h = Math.floor(sec / 3600);
-        const m = Math.floor((sec % 3600) / 60);
-        const s = sec % 60;
-        overtimeClock.textContent = h > 0 ? `+${pad(h)}:${pad(m)}:${pad(s)}` : `+${pad(m)}:${pad(s)}`;
       }
 
       dismissAlertBtn.addEventListener('click', dismissAlert);
       add1MinBtn.addEventListener('click', () => extendFromAlert(1));
       add5MinBtn.addEventListener('click', () => extendFromAlert(5));
 
-      /* ========================================================================
-         Global Background Warnings, Running State & Tab Title
-         ======================================================================== */
-      function updateGlobalState() {
-        const anyRunning = timerState.running || targetState.running || seqState.running;
-        document.body.classList.toggle('is-running', anyRunning);
-
-        let activeRemSec = Infinity;
-        let activeCountdown = false;
-        if (settings.activeView === 'timer' && timerState.running && timerState.endTime) {
-          activeCountdown = true;
-          activeRemSec = (timerState.endTime - Date.now()) / 1000;
-        } else if (settings.activeView === 'target' && targetState.running && targetState.endTime) {
-          activeCountdown = true;
-          activeRemSec = (targetState.endTime - Date.now()) / 1000;
-        } else if (settings.activeView === 'sequence' && seqState.running && seqState.endTime) {
-          activeCountdown = true;
-          activeRemSec = (seqState.endTime - Date.now()) / 1000;
-        }
-
-        document.body.classList.remove('bg-warn-orange', 'bg-warn-red');
-        if (settings.colorWarnings && activeCountdown) {
-          if (activeRemSec <= 300) document.body.classList.add('bg-warn-red');
-          else if (activeRemSec <= 600) document.body.classList.add('bg-warn-orange');
-        }
-
-        if (overtimeStartTime) {
-          document.title = `${overtimeClock.textContent} — Time's Up! | Mr Scansetti's timer`;
-        } else if (seqState.running && seqState.endTime) {
-          document.title = `${formatHMS((seqState.endTime - Date.now()) / 1000)} — Sequence | Mr Scansetti's timer`;
-        } else if (targetState.running && targetState.endTime) {
-          document.title = `${formatHMS((targetState.endTime - Date.now()) / 1000)} — Target | Mr Scansetti's timer`;
-        } else if (timerState.running && timerState.endTime) {
-          document.title = `${formatHMS((timerState.endTime - Date.now()) / 1000)} — Mr Scansetti's timer`;
-        } else if (swState.running) {
-          document.title = `${formatStopwatch(getSwElapsed()).main} — Stopwatch | Mr Scansetti's timer`;
-        } else {
-          document.title = "Mr Scansetti's timer";
+      function updateOvertimeClock() {
+        if (!overtimeStartTime) return;
+        const elapsedSec = Math.floor((Date.now() - overtimeStartTime) / 1000);
+        const h = Math.floor(elapsedSec / 3600);
+        const m = Math.floor((elapsedSec % 3600) / 60);
+        const s = elapsedSec % 60;
+        const text = h > 0 ? `+${pad(h)}:${pad(m)}:${pad(s)}` : `+${pad(m)}:${pad(s)}`;
+        if (text !== lastOvertimeText) {
+          lastOvertimeText = text;
+          overtimeClock.innerHTML = renderFixedDigits(text);
         }
       }
 
       /* ========================================================================
-         Navigation & Clean Optional Labels
+         Clean Optional Label Slots
          ======================================================================== */
-      function switchView(viewName) {
-        settings.activeView = viewName;
-        tabBtns.forEach(btn => {
-          const active = btn.dataset.view === viewName;
-          btn.classList.toggle('active', active);
-          btn.setAttribute('aria-selected', String(active));
-        });
-        views.forEach(v => v.classList.toggle('active', v.id === `view-${viewName}`));
-        updateGlobalState();
-        saveSettings();
-      }
-
-      tabBtns.forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
-
       function initLabelSlots() {
         document.querySelectorAll('.label-slot').forEach(slot => {
           const key = slot.dataset.labelKey;
           const display = slot.querySelector('.label-display');
-          const editBtn = slot.querySelector('.label-edit-btn');
+          const editBtn = slot.querySelector('.label-edit-trigger');
           const input = slot.querySelector('.label-inline-input');
 
           const sync = () => {
@@ -2172,7 +2149,7 @@
             slot.classList.toggle('is-empty', !val);
           };
 
-          const finish = () => {
+          const finishEdit = () => {
             settings[key] = input.value.trim();
             saveSettings();
             slot.classList.remove('editing');
@@ -2186,9 +2163,9 @@
             input.select();
           });
 
-          input.addEventListener('blur', finish);
+          input.addEventListener('blur', finishEdit);
           input.addEventListener('keydown', e => {
-            if (e.key === 'Enter') { e.preventDefault(); finish(); }
+            if (e.key === 'Enter') { e.preventDefault(); finishEdit(); }
             if (e.key === 'Escape') { slot.classList.remove('editing'); }
           });
 
@@ -2197,27 +2174,93 @@
       }
 
       /* ========================================================================
-         1. Clock View (Digital time only)
+         Navigation & Document Title
          ======================================================================== */
-      function renderClock() {
-        const now = new Date();
-        let h = now.getHours();
-        const m = now.getMinutes();
-        const s = now.getSeconds();
-        let ampm = '';
-        if (!settings.use24h) {
-          ampm = h >= 12 ? 'PM' : 'AM';
-          h = h % 12 || 12;
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const views = document.querySelectorAll('.view');
+
+      function switchView(viewName) {
+        settings.activeView = viewName;
+        tabBtns.forEach(btn => {
+          const active = btn.dataset.view === viewName;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        views.forEach(v => v.classList.toggle('active', v.id === `view-${viewName}`));
+        updateGlobalBackgroundWarning();
+        saveSettings();
+      }
+
+      tabBtns.forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+
+      function updateDocumentTitle() {
+        if (overtimeStartTime) {
+          document.title = `${lastOvertimeText} — Time's Up!`;
+        } else if (seqState.running && seqState.endTime) {
+          const rem = Math.max(0, (seqState.endTime - Date.now()) / 1000);
+          document.title = `${formatHMS(rem)} — Sequence | Mr Scansetti's timer`;
+        } else if (targetState.running && targetState.endTime) {
+          const rem = Math.max(0, (targetState.endTime - Date.now()) / 1000);
+          document.title = `${formatHMS(rem)} — Target | Mr Scansetti's timer`;
+        } else if (timerState.running && timerState.endTime) {
+          const rem = Math.max(0, (timerState.endTime - Date.now()) / 1000);
+          document.title = `${formatHMS(rem)} — Mr Scansetti's timer`;
+        } else if (swState.running) {
+          const elapsed = swState.accumulated + (performance.now() - swState.startTime);
+          document.title = `${formatStopwatch(elapsed).main} — Stopwatch | Mr Scansetti's timer`;
+        } else {
+          document.title = "Mr Scansetti's timer";
         }
-        const str = settings.showSeconds
-          ? `${pad(h)}:${pad(m)}:${pad(s)}`
-          : `${pad(h)}:${pad(m)}`;
-        clockDisplay.innerHTML = ampm ? `${str}<span class="ampm">${ampm}</span>` : str;
       }
 
       /* ========================================================================
-         2. Timer View
+         1. Clock View (Time only — NO date, NO timezone)
          ======================================================================== */
+      const clockDisplay = document.getElementById('clockDisplay');
+      let lastClockKey = '';
+
+      function tickClock() {
+        const now = new Date();
+        let hours = now.getHours();
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+        let ampm = '';
+        if (!settings.use24h) {
+          ampm = hours >= 12 ? 'PM' : 'AM';
+          hours = hours % 12 || 12;
+        }
+        const timeStr = settings.showSeconds
+          ? `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
+          : `${pad(hours)}:${pad(minutes)}`;
+        const key = timeStr + ampm;
+        if (key !== lastClockKey) {
+          lastClockKey = key;
+          const rendered = renderFixedDigits(timeStr);
+          clockDisplay.innerHTML = ampm ? `${rendered}<span class="ampm">${ampm}</span>` : rendered;
+        }
+      }
+
+      /* ========================================================================
+         2. Duration Timer View
+         ======================================================================== */
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerProgress = document.getElementById('timerProgress');
+      const timerHours = document.getElementById('timerHours');
+      const timerMinutes = document.getElementById('timerMinutes');
+      const timerSeconds = document.getElementById('timerSeconds');
+      const timerPresetsEl = document.getElementById('timerPresets');
+      const timerStartBtn = document.getElementById('timerStartBtn');
+      const timerResetBtn = document.getElementById('timerResetBtn');
+
+      const timerState = {
+        totalMs: 900000,
+        remainingMs: 900000,
+        endTime: null,
+        running: false
+      };
+
+      let lastTimerStr = '';
+
       function getTimerInputMs() {
         const h = Math.max(0, parseInt(timerHours.value, 10) || 0);
         const m = Math.max(0, parseInt(timerMinutes.value, 10) || 0);
@@ -2235,15 +2278,25 @@
         timerMinutes.value = Math.floor((totalSec % 3600) / 60);
         timerSeconds.value = totalSec % 60;
         timerStartBtn.textContent = 'Start';
+        lastTimerStr = '';
         renderTimer();
-        updateGlobalState();
+        updateGlobalBackgroundWarning();
+        updateDocumentTitle();
       }
 
       function renderTimer() {
-        const remMs = timerState.running ? Math.max(0, timerState.endTime - Date.now()) : timerState.remainingMs;
+        const remMs = timerState.running
+          ? Math.max(0, timerState.endTime - Date.now())
+          : timerState.remainingMs;
         const remSec = remMs / 1000;
-        timerDisplay.textContent = formatHMS(remSec);
-        const pct = timerState.totalMs > 0 ? Math.min(100, Math.max(0, ((timerState.totalMs - remMs) / timerState.totalMs) * 100)) : 0;
+        const str = formatHMS(remSec);
+        if (str !== lastTimerStr) {
+          lastTimerStr = str;
+          timerDisplay.innerHTML = renderFixedDigits(str);
+        }
+        const pct = timerState.totalMs > 0
+          ? Math.min(100, Math.max(0, ((timerState.totalMs - remMs) / timerState.totalMs) * 100))
+          : 0;
         timerProgress.style.width = `${pct}%`;
         setElementWarning(timerDisplay, timerProgress, remSec, timerState.running);
 
@@ -2251,7 +2304,8 @@
           timerState.running = false;
           timerState.remainingMs = 0;
           timerStartBtn.textContent = 'Start';
-          updateGlobalState();
+          updateGlobalBackgroundWarning();
+          updateDocumentTitle();
           triggerAlert('timer', (settings.timerLabel || '').trim() || `${formatHMS(timerState.totalMs / 1000)} countdown complete`);
         }
       }
@@ -2274,7 +2328,8 @@
           timerStartBtn.textContent = 'Pause';
         }
         renderTimer();
-        updateGlobalState();
+        updateGlobalBackgroundWarning();
+        updateDocumentTitle();
       }
 
       function resetTimer() {
@@ -2283,12 +2338,14 @@
 
       timerStartBtn.addEventListener('click', toggleTimer);
       timerResetBtn.addEventListener('click', resetTimer);
+
       [timerHours, timerMinutes, timerSeconds].forEach(inp => {
         inp.addEventListener('change', () => {
           if (!timerState.running) {
             const ms = getTimerInputMs();
             timerState.totalMs = ms;
             timerState.remainingMs = ms;
+            lastTimerStr = '';
             renderTimer();
           }
         });
@@ -2296,7 +2353,6 @@
 
       DEFAULT_TIMER_PRESETS.forEach(p => {
         const btn = document.createElement('button');
-        btn.type = 'button';
         btn.className = 'preset-chip';
         btn.textContent = p.label;
         btn.addEventListener('click', () => setTimerDurationMs(p.seconds * 1000));
@@ -2304,8 +2360,24 @@
       });
 
       /* ========================================================================
-         3. Target Time View ("Ring at...")
+         3. Target Time View ("Ring at..." with next-day rollover)
          ======================================================================== */
+      const targetDisplay = document.getElementById('targetDisplay');
+      const targetProgress = document.getElementById('targetProgress');
+      const targetTimeInput = document.getElementById('targetTimeInput');
+      const targetSummary = document.getElementById('targetSummary');
+      const targetStartBtn = document.getElementById('targetStartBtn');
+      const targetResetBtn = document.getElementById('targetResetBtn');
+
+      const targetState = {
+        running: false,
+        endTime: null,
+        totalMs: 0,
+        targetHHMM: ''
+      };
+
+      let lastTargetStr = '';
+
       function getTargetDateFromHHMM(hhmm) {
         if (!hhmm || !hhmm.includes(':')) return null;
         const [h, m] = hhmm.split(':').map(Number);
@@ -2318,69 +2390,75 @@
         return target;
       }
 
+      function formatShortDuration(ms) {
+        const totalSec = Math.max(0, Math.ceil(ms / 1000));
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        if (h > 0) return `${h} hr ${m} min ${s} sec`;
+        return `${m} min ${s} sec`;
+      }
+
+      function setTargetDisplayText(str) {
+        if (str !== lastTargetStr) {
+          lastTargetStr = str;
+          targetDisplay.innerHTML = renderFixedDigits(str);
+        }
+      }
+
       function updateTargetPreview() {
         const hhmm = targetTimeInput.value;
-        const d = getTargetDateFromHHMM(hhmm);
-        if (!d) {
-          targetSummary.textContent = 'Pick a target time to calculate remaining duration.';
-          if (!targetState.running) targetDisplay.textContent = '00:00:00';
+        const targetDate = getTargetDateFromHHMM(hhmm);
+        if (!targetDate) {
+          targetSummary.textContent = 'Pick a target clock time to calculate remaining duration.';
+          if (!targetState.running) setTargetDisplayText('00:00:00');
           return;
         }
-        const remMs = Math.max(0, d.getTime() - Date.now());
-        const isTomorrow = d.getDate() !== new Date().getDate();
-        targetSummary.innerHTML = `Ends at <strong>${hhmm}${isTomorrow ? ' (tomorrow)' : ''}</strong> — ${formatShortDuration(remMs)} left`;
-        if (!targetState.running && targetState.remainingMs === 0) {
-          targetDisplay.textContent = formatHMS(remMs / 1000);
+        const remMs = Math.max(0, targetDate.getTime() - Date.now());
+        const isTomorrow = targetDate.getDate() !== new Date().getDate();
+        const dayTag = isTomorrow ? ' (tomorrow)' : '';
+        targetSummary.innerHTML = `Ends at <strong>${hhmm}${dayTag}</strong> — ${formatShortDuration(remMs)} left`;
+        if (!targetState.running) {
+          setTargetDisplayText(formatHMS(remMs / 1000));
         }
       }
 
-      function toggleTarget() {
-        if (targetState.running) {
-          targetState.remainingMs = Math.max(0, targetState.endTime - Date.now());
-          targetState.running = false;
-          targetStartBtn.textContent = 'Resume';
-        } else {
-          if (targetState.remainingMs > 0) {
-            targetState.endTime = Date.now() + targetState.remainingMs;
-          } else {
-            const d = getTargetDateFromHHMM(targetTimeInput.value);
-            if (!d) return;
-            targetState.endTime = d.getTime();
-            targetState.totalMs = Math.max(1000, targetState.endTime - Date.now());
-            targetState.targetHHMM = targetTimeInput.value;
-          }
-          getAudioContext();
-          targetState.running = true;
-          targetStartBtn.textContent = 'Pause';
-        }
+      function startTargetCountdown() {
+        const targetDate = getTargetDateFromHHMM(targetTimeInput.value);
+        if (!targetDate) return;
+        getAudioContext();
+        targetState.endTime = targetDate.getTime();
+        targetState.totalMs = Math.max(1000, targetState.endTime - Date.now());
+        targetState.targetHHMM = targetTimeInput.value;
+        targetState.running = true;
+        targetStartBtn.textContent = 'Update Target';
+        lastTargetStr = '';
         renderTarget();
-        updateGlobalState();
+        updateGlobalBackgroundWarning();
+        updateDocumentTitle();
       }
 
-      function resetTarget() {
+      function stopTargetCountdown() {
         targetState.running = false;
         targetState.endTime = null;
-        targetState.remainingMs = 0;
         targetProgress.style.width = '0%';
-        targetStartBtn.textContent = 'Start';
+        targetStartBtn.textContent = 'Start Countdown';
         setElementWarning(targetDisplay, targetProgress, 9999, false);
+        lastTargetStr = '';
         updateTargetPreview();
-        updateGlobalState();
+        updateGlobalBackgroundWarning();
+        updateDocumentTitle();
       }
 
       function renderTarget() {
         if (!targetState.running) {
-          if (targetState.remainingMs > 0) {
-            targetDisplay.textContent = formatHMS(targetState.remainingMs / 1000);
-          } else {
-            updateTargetPreview();
-          }
+          updateTargetPreview();
           return;
         }
         const remMs = Math.max(0, targetState.endTime - Date.now());
         const remSec = remMs / 1000;
-        targetDisplay.textContent = formatHMS(remSec);
-        const pct = targetState.totalMs > 0 ? Math.min(100, Math.max(0, ((targetState.totalMs - remMs) / targetState.totalMs) * 100)) : 0;
+        setTargetDisplayText(formatHMS(remSec));
+        const pct = Math.min(100, Math.max(0, ((targetState.totalMs - remMs) / targetState.totalMs) * 100));
         targetProgress.style.width = `${pct}%`;
         targetSummary.innerHTML = `Ringing at <strong>${targetState.targetHHMM}</strong> — ${formatShortDuration(remMs)} left`;
         setElementWarning(targetDisplay, targetProgress, remSec, true);
@@ -2389,26 +2467,22 @@
           const hhmm = targetState.targetHHMM;
           targetState.running = false;
           targetState.endTime = null;
-          targetState.remainingMs = 0;
-          targetStartBtn.textContent = 'Start';
-          updateGlobalState();
+          targetStartBtn.textContent = 'Start Countdown';
+          updateGlobalBackgroundWarning();
+          updateDocumentTitle();
           triggerAlert('target', (settings.targetLabel || '').trim() || `Target time ${hhmm} reached`);
         }
       }
 
-      targetStartBtn.addEventListener('click', toggleTarget);
-      targetResetBtn.addEventListener('click', resetTarget);
-      targetTimeInput.addEventListener('input', () => {
-        targetState.remainingMs = 0;
-        updateTargetPreview();
-      });
+      targetStartBtn.addEventListener('click', startTargetCountdown);
+      targetResetBtn.addEventListener('click', stopTargetCountdown);
+      targetTimeInput.addEventListener('input', updateTargetPreview);
 
       document.querySelectorAll('[data-target-add]').forEach(btn => {
         btn.addEventListener('click', () => {
           const mins = parseInt(btn.dataset.targetAdd, 10);
-          const d = new Date(Date.now() + mins * 60000);
+          const d = new Date(Date.now() + mins * 60 * 1000);
           targetTimeInput.value = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-          targetState.remainingMs = 0;
           updateTargetPreview();
         });
       });
@@ -2417,24 +2491,57 @@
         btn.addEventListener('click', () => {
           const step = parseInt(btn.dataset.targetRound, 10);
           const d = new Date();
-          const next = Math.ceil((d.getMinutes() + 0.01) / step) * step;
-          d.setMinutes(next, 0, 0);
+          const mins = d.getMinutes();
+          const nextStep = Math.ceil((mins + 0.01) / step) * step;
+          d.setMinutes(nextStep, 0, 0);
           targetTimeInput.value = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-          targetState.remainingMs = 0;
           updateTargetPreview();
         });
       });
 
+      (function initDefaultTarget() {
+        const d = new Date(Date.now() + 15 * 60 * 1000);
+        targetTimeInput.value = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      })();
+
       /* ========================================================================
          4. Sequence View
          ======================================================================== */
-      function loadStepAt(idx, autoStart) {
+      const seqCurrentStepBadge = document.getElementById('seqCurrentStepBadge');
+      const seqUpNextBadge = document.getElementById('seqUpNextBadge');
+      const seqCurrentLabel = document.getElementById('seqCurrentLabel');
+      const seqDisplay = document.getElementById('seqDisplay');
+      const seqStepProgress = document.getElementById('seqStepProgress');
+      const seqTotalProgress = document.getElementById('seqTotalProgress');
+      const seqStartBtn = document.getElementById('seqStartBtn');
+      const seqNextBtn = document.getElementById('seqNextBtn');
+      const seqResetBtn = document.getElementById('seqResetBtn');
+      const seqAutoAdvance = document.getElementById('seqAutoAdvance');
+      const seqAddStepBtn = document.getElementById('seqAddStepBtn');
+      const seqStepsList = document.getElementById('seqStepsList');
+      const seqPresetName = document.getElementById('seqPresetName');
+      const seqSavePresetBtn = document.getElementById('seqSavePresetBtn');
+      const seqLoadPresetSelect = document.getElementById('seqLoadPresetSelect');
+      const seqDeletePresetBtn = document.getElementById('seqDeletePresetBtn');
+
+      const seqState = {
+        index: 0,
+        running: false,
+        endTime: null,
+        totalStepMs: 900000,
+        remainingMs: 900000
+      };
+
+      let lastSeqStr = '';
+
+      function loadStepAt(idx, autoStart = false) {
         const steps = settings.seqSteps;
         if (!steps.length) return;
         seqState.index = Math.max(0, Math.min(idx, steps.length - 1));
-        const ms = Math.max(1000, (Number(steps[seqState.index].minutes) || 1) * 60000);
+        const ms = Math.max(1000, (Number(steps[seqState.index].minutes) || 1) * 60 * 1000);
         seqState.totalStepMs = ms;
         seqState.remainingMs = ms;
+        lastSeqStr = '';
         if (autoStart) {
           seqState.endTime = Date.now() + ms;
           seqState.running = true;
@@ -2442,11 +2549,12 @@
         } else {
           seqState.endTime = null;
           seqState.running = false;
-          seqStartBtn.textContent = seqState.index === 0 ? 'Start' : 'Resume';
+          seqStartBtn.textContent = seqState.index === 0 ? 'Start Sequence' : 'Resume';
         }
         renderSequenceSteps();
         renderSequence();
-        updateGlobalState();
+        updateGlobalBackgroundWarning();
+        updateDocumentTitle();
       }
 
       function renderSequenceSteps() {
@@ -2457,43 +2565,33 @@
           if (idx === seqState.index) item.classList.add('active-step');
           if (idx < seqState.index) item.classList.add('done-step');
 
-          const num = document.createElement('span');
-          num.className = 'seq-step-num';
-          num.textContent = String(idx + 1);
+          item.innerHTML = `
+            <span class="seq-step-num">${idx + 1}</span>
+            <input type="text" value="${(step.label || '').replace(/"/g, '&quot;')}" placeholder="Step label" aria-label="Step ${idx + 1} label" />
+            <input type="number" min="1" max="300" value="${step.minutes}" aria-label="Step ${idx + 1} minutes" title="Minutes" />
+            <div class="seq-step-actions">
+              <button type="button" class="btn btn-secondary btn-xs" data-act="up" ${idx === 0 ? 'disabled' : ''} title="Move up">&uarr;</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-act="down" ${idx === settings.seqSteps.length - 1 ? 'disabled' : ''} title="Move down">&darr;</button>
+              <button type="button" class="btn btn-secondary btn-xs btn-danger-outline" data-act="del" ${settings.seqSteps.length <= 1 ? 'disabled' : ''} title="Remove">&times;</button>
+            </div>
+          `;
 
-          const labelInp = document.createElement('input');
-          labelInp.type = 'text';
-          labelInp.value = step.label || '';
-          labelInp.placeholder = 'Step label';
+          const [labelInp, minInp] = item.querySelectorAll('input');
           labelInp.addEventListener('input', e => {
             settings.seqSteps[idx].label = e.target.value;
             saveSettings();
-            renderSequence();
+            if (idx === seqState.index || idx === seqState.index + 1) renderSequence();
           });
-
-          const minInp = document.createElement('input');
-          minInp.type = 'number';
-          minInp.min = '1';
-          minInp.max = '300';
-          minInp.value = String(step.minutes || 1);
           minInp.addEventListener('change', e => {
             const val = Math.max(1, parseInt(e.target.value, 10) || 1);
-            e.target.value = String(val);
+            e.target.value = val;
             settings.seqSteps[idx].minutes = val;
             saveSettings();
             if (idx === seqState.index && !seqState.running) loadStepAt(idx, false);
             else renderSequence();
           });
 
-          const actions = document.createElement('div');
-          actions.className = 'seq-step-actions';
-
-          const upBtn = document.createElement('button');
-          upBtn.type = 'button';
-          upBtn.className = 'btn btn-secondary btn-xs';
-          upBtn.textContent = '\u2191';
-          upBtn.disabled = idx === 0;
-          upBtn.addEventListener('click', () => {
+          item.querySelector('[data-act="up"]').addEventListener('click', () => {
             if (idx === 0) return;
             const tmp = settings.seqSteps[idx - 1];
             settings.seqSteps[idx - 1] = settings.seqSteps[idx];
@@ -2503,12 +2601,7 @@
             renderSequence();
           });
 
-          const downBtn = document.createElement('button');
-          downBtn.type = 'button';
-          downBtn.className = 'btn btn-secondary btn-xs';
-          downBtn.textContent = '\u2193';
-          downBtn.disabled = idx === settings.seqSteps.length - 1;
-          downBtn.addEventListener('click', () => {
+          item.querySelector('[data-act="down"]').addEventListener('click', () => {
             if (idx >= settings.seqSteps.length - 1) return;
             const tmp = settings.seqSteps[idx + 1];
             settings.seqSteps[idx + 1] = settings.seqSteps[idx];
@@ -2518,20 +2611,13 @@
             renderSequence();
           });
 
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'btn btn-secondary btn-xs btn-danger-outline';
-          delBtn.textContent = '\u00d7';
-          delBtn.disabled = settings.seqSteps.length <= 1;
-          delBtn.addEventListener('click', () => {
+          item.querySelector('[data-act="del"]').addEventListener('click', () => {
             if (settings.seqSteps.length <= 1) return;
             settings.seqSteps.splice(idx, 1);
             saveSettings();
             loadStepAt(Math.min(seqState.index, settings.seqSteps.length - 1), false);
           });
 
-          actions.append(upBtn, downBtn, delBtn);
-          item.append(num, labelInp, minInp, actions);
           seqStepsList.appendChild(item);
         });
       }
@@ -2557,20 +2643,30 @@
         const next = steps[seqState.index + 1];
 
         seqCurrentStepBadge.textContent = `Step ${seqState.index + 1} of ${steps.length}`;
-        seqUpNextBadge.textContent = next ? `Up Next: ${next.label || 'Session'} (${next.minutes}m)` : 'Final Step';
+        seqUpNextBadge.textContent = next
+          ? `Up Next: ${next.label || 'Session'} (${next.minutes}m)`
+          : 'Final Step';
         seqCurrentLabel.textContent = curr.label || `Step ${seqState.index + 1}`;
 
-        const remMs = seqState.running ? Math.max(0, seqState.endTime - Date.now()) : seqState.remainingMs;
+        const remMs = seqState.running
+          ? Math.max(0, seqState.endTime - Date.now())
+          : seqState.remainingMs;
         const remSec = remMs / 1000;
-        seqDisplay.textContent = formatHMS(remSec);
+        const str = formatHMS(remSec);
+        if (str !== lastSeqStr) {
+          lastSeqStr = str;
+          seqDisplay.innerHTML = renderFixedDigits(str);
+        }
 
-        const stepPct = seqState.totalStepMs > 0 ? Math.min(100, Math.max(0, ((seqState.totalStepMs - remMs) / seqState.totalStepMs) * 100)) : 0;
+        const stepPct = seqState.totalStepMs > 0
+          ? Math.min(100, Math.max(0, ((seqState.totalStepMs - remMs) / seqState.totalStepMs) * 100))
+          : 0;
         seqStepProgress.style.width = `${stepPct}%`;
         setElementWarning(seqDisplay, seqStepProgress, remSec, seqState.running);
 
         const totalAllMs = steps.reduce((sum, s) => sum + (Number(s.minutes) || 1) * 60000, 0);
-        const beforeMs = steps.slice(0, seqState.index).reduce((sum, s) => sum + (Number(s.minutes) || 1) * 60000, 0);
-        const elapsedTotalMs = beforeMs + (seqState.totalStepMs - remMs);
+        const completedBeforeMs = steps.slice(0, seqState.index).reduce((sum, s) => sum + (Number(s.minutes) || 1) * 60000, 0);
+        const elapsedTotalMs = completedBeforeMs + (seqState.totalStepMs - remMs);
         seqTotalProgress.style.width = `${totalAllMs > 0 ? Math.min(100, (elapsedTotalMs / totalAllMs) * 100) : 0}%`;
 
         if (seqState.running && remMs <= 0) {
@@ -2580,8 +2676,9 @@
           } else {
             seqState.running = false;
             seqState.remainingMs = 0;
-            seqStartBtn.textContent = 'Start';
-            updateGlobalState();
+            seqStartBtn.textContent = 'Restart';
+            updateGlobalBackgroundWarning();
+            updateDocumentTitle();
             triggerAlert('sequence', 'All sessions in the sequence are complete!');
           }
         }
@@ -2603,11 +2700,12 @@
           seqStartBtn.textContent = 'Pause';
         }
         renderSequence();
-        updateGlobalState();
+        updateGlobalBackgroundWarning();
+        updateDocumentTitle();
       }
 
       seqStartBtn.addEventListener('click', toggleSequence);
-      seqSkipBtn.addEventListener('click', () => {
+      seqNextBtn.addEventListener('click', () => {
         if (seqState.index < settings.seqSteps.length - 1) {
           loadStepAt(seqState.index + 1, seqState.running);
         }
@@ -2617,12 +2715,14 @@
         settings.seqAutoAdvance = e.target.checked;
         saveSettings();
       });
+
       seqAddStepBtn.addEventListener('click', () => {
         settings.seqSteps.push({ id: Date.now(), label: `Session ${settings.seqSteps.length + 1}`, minutes: 10 });
         saveSettings();
         renderSequenceSteps();
         renderSequence();
       });
+
       seqSavePresetBtn.addEventListener('click', () => {
         const name = seqPresetName.value.trim();
         if (!name) return;
@@ -2633,6 +2733,7 @@
         seqLoadPresetSelect.value = name;
         seqPresetName.value = '';
       });
+
       seqLoadPresetSelect.addEventListener('change', e => {
         const name = e.target.value;
         if (!name || !settings.seqPresets[name]) return;
@@ -2640,6 +2741,7 @@
         saveSettings();
         loadStepAt(0, false);
       });
+
       seqDeletePresetBtn.addEventListener('click', () => {
         const name = seqLoadPresetSelect.value;
         if (!name || !settings.seqPresets[name]) return;
@@ -2651,13 +2753,22 @@
       /* ========================================================================
          5. Stopwatch View
          ======================================================================== */
+      const stopwatchDisplay = document.getElementById('stopwatchDisplay');
+      const swStartBtn = document.getElementById('swStartBtn');
+      const swLapBtn = document.getElementById('swLapBtn');
+      const swResetBtn = document.getElementById('swResetBtn');
+      const lapsContainer = document.getElementById('lapsContainer');
+      const lapsBody = document.getElementById('lapsBody');
+
+      const swState = { running: false, startTime: 0, accumulated: 0, laps: [] };
+
       function getSwElapsed() {
         return swState.running ? swState.accumulated + (performance.now() - swState.startTime) : swState.accumulated;
       }
 
       function renderStopwatch() {
         const { main, cs } = formatStopwatch(getSwElapsed());
-        stopwatchDisplay.innerHTML = `${main}<span class="ms">.${cs}</span>`;
+        stopwatchDisplay.innerHTML = `${renderFixedDigits(main)}<span class="ms">${renderFixedDigits('.' + cs)}</span>`;
       }
 
       function toggleStopwatch() {
@@ -2673,7 +2784,7 @@
           swLapBtn.disabled = false;
         }
         renderStopwatch();
-        updateGlobalState();
+        updateDocumentTitle();
       }
 
       function recordLap() {
@@ -2701,7 +2812,7 @@
         lapsContainer.classList.remove('has-laps');
         lapsBody.innerHTML = '';
         renderStopwatch();
-        updateGlobalState();
+        updateDocumentTitle();
       }
 
       swStartBtn.addEventListener('click', toggleStopwatch);
@@ -2709,38 +2820,61 @@
       swResetBtn.addEventListener('click', resetStopwatch);
 
       /* ========================================================================
-         Settings, Themes, Fonts, Size Slider, Fullscreen & Shortcuts
+         Settings Drawer, Themes, Fonts, Size Slider & Shortcuts
          ======================================================================== */
+      const settingsDrawer = document.getElementById('settingsDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const openSettingsBtn = document.getElementById('openSettingsBtn');
+      const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+      const themeBtns = document.querySelectorAll('.theme-btn');
+      const accentPicker = document.getElementById('accentPicker');
+      const toggleBioIcons = document.getElementById('toggleBioIcons');
+      const fontSelect = document.getElementById('fontSelect');
+      const toggle24h = document.getElementById('toggle24h');
+      const toggleSeconds = document.getElementById('toggleSeconds');
+      const toggleWarnings = document.getElementById('toggleWarnings');
+      const toggleMute = document.getElementById('toggleMute');
+      const volumeSlider = document.getElementById('volumeSlider');
+      const soundSelect = document.getElementById('soundSelect');
+      const testSoundBtn = document.getElementById('testSoundBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const toggleShortcutsBtn = document.getElementById('toggleShortcutsBtn');
+      const shortcutsModal = document.getElementById('shortcutsModal');
+      const closeShortcutsBtn = document.getElementById('closeShortcutsBtn');
+      const clockSizeBar = document.getElementById('clockSizeBar');
+      const clockSizeSlider = document.getElementById('clockSizeSlider');
+      const clockSizeValue = document.getElementById('clockSizeValue');
+
       function applyClockFont(fontKey) {
         const key = CLOCK_FONTS[fontKey] ? fontKey : 'fredoka';
-        document.documentElement.style.setProperty('--clock-font', CLOCK_FONTS[key]);
-        fontSelect.value = key;
+        document.documentElement.style.setProperty('--font-clock', CLOCK_FONTS[key]);
+        if (fontSelect) fontSelect.value = key;
       }
 
       function applyClockScale(scale) {
         const clamped = Math.min(1.8, Math.max(0.5, Number(scale) || 1));
         document.documentElement.style.setProperty('--clock-scale', String(clamped));
-        clockSizeSlider.value = String(clamped);
-        clockSizeValue.textContent = `${Math.round(clamped * 100)}%`;
+        if (clockSizeSlider) clockSizeSlider.value = String(clamped);
+        if (clockSizeValue) clockSizeValue.textContent = `${Math.round(clamped * 100)}%`;
       }
 
       function applySettings() {
         document.documentElement.setAttribute('data-theme', settings.theme);
         document.documentElement.style.setProperty('--accent', settings.accent);
-        document.body.classList.toggle('bio-icons-on', Boolean(settings.bioIcons));
-        applyClockFont(settings.clockFont);
-        applyClockScale(settings.clockScale);
+        document.body.classList.toggle('bio-icons-on', Boolean(settings.bioIcons || settings.theme === 'biolab'));
+        applyClockFont(settings.clockFont || 'fredoka');
+        applyClockScale(settings.clockScale ?? 1);
         themeBtns.forEach(b => b.classList.toggle('active', b.dataset.themeChoice === settings.theme));
         accentPicker.value = settings.accent;
-        toggleBioIcons.checked = Boolean(settings.bioIcons);
-        toggle24h.checked = Boolean(settings.use24h);
-        toggleSeconds.checked = Boolean(settings.showSeconds);
-        toggleWarnings.checked = Boolean(settings.colorWarnings);
-        toggleMute.checked = Boolean(settings.muted);
-        volumeSlider.value = String(settings.volume);
+        toggleBioIcons.checked = Boolean(settings.bioIcons || settings.theme === 'biolab');
+        toggle24h.checked = settings.use24h;
+        toggleSeconds.checked = settings.showSeconds;
+        toggleWarnings.checked = settings.colorWarnings;
+        toggleMute.checked = settings.muted;
+        volumeSlider.value = settings.volume;
         soundSelect.value = settings.sound;
         seqAutoAdvance.checked = Boolean(settings.seqAutoAdvance);
-        updateGlobalState();
+        updateGlobalBackgroundWarning();
       }
 
       function setDrawerOpen(open) {
@@ -2759,8 +2893,11 @@
         btn.addEventListener('click', () => {
           const theme = btn.dataset.themeChoice;
           settings.theme = theme;
-          settings.accent = THEME_ACCENTS[theme] || '#2dd4bf';
-          if (theme === 'biology') settings.bioIcons = true;
+          if (theme === 'amber') settings.accent = '#ffb000';
+          else if (theme === 'chalk') settings.accent = '#facc15';
+          else if (theme === 'biolab') { settings.accent = '#2dd4bf'; settings.bioIcons = true; }
+          else if (theme === 'light') settings.accent = '#2563eb';
+          else settings.accent = '#3b82f6';
           applySettings();
           saveSettings();
         });
@@ -2784,42 +2921,19 @@
         saveSettings();
       });
 
-      toggle24h.addEventListener('change', e => {
-        settings.use24h = e.target.checked;
-        saveSettings();
-        renderClock();
-      });
-
-      toggleSeconds.addEventListener('change', e => {
-        settings.showSeconds = e.target.checked;
-        saveSettings();
-        renderClock();
-      });
-
+      toggle24h.addEventListener('change', e => { settings.use24h = e.target.checked; saveSettings(); lastClockKey = ''; tickClock(); });
+      toggleSeconds.addEventListener('change', e => { settings.showSeconds = e.target.checked; saveSettings(); lastClockKey = ''; tickClock(); });
       toggleWarnings.addEventListener('change', e => {
         settings.colorWarnings = e.target.checked;
         saveSettings();
         renderTimer();
         renderTarget();
         renderSequence();
-        updateGlobalState();
+        updateGlobalBackgroundWarning();
       });
-
-      toggleMute.addEventListener('change', e => {
-        settings.muted = e.target.checked;
-        if (e.target.checked) stopAllAudio();
-        saveSettings();
-      });
-
-      volumeSlider.addEventListener('input', e => {
-        settings.volume = parseFloat(e.target.value);
-        saveSettings();
-      });
-
-      soundSelect.addEventListener('change', e => {
-        settings.sound = e.target.value;
-        saveSettings();
-      });
+      toggleMute.addEventListener('change', e => { settings.muted = e.target.checked; saveSettings(); if (e.target.checked) stopAllAudio(); });
+      volumeSlider.addEventListener('input', e => { settings.volume = parseFloat(e.target.value); saveSettings(); });
+      soundSelect.addEventListener('change', e => { settings.sound = e.target.value; saveSettings(); });
 
       testSoundBtn.addEventListener('click', () => {
         if (isPlayingTest) stopAllAudio();
@@ -2827,43 +2941,52 @@
       });
 
       function toggleFullscreen() {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.().catch(() => {});
-        } else {
-          document.exitFullscreen?.().catch(() => {});
-        }
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
       }
 
       fullscreenBtn.addEventListener('click', toggleFullscreen);
-      shortcutsBtn.addEventListener('click', () => shortcutsModal.classList.toggle('open'));
+      toggleShortcutsBtn.addEventListener('click', () => shortcutsModal.classList.toggle('open'));
       closeShortcutsBtn.addEventListener('click', () => shortcutsModal.classList.remove('open'));
       shortcutsModal.addEventListener('click', e => {
         if (e.target === shortcutsModal) shortcutsModal.classList.remove('open');
       });
 
       clockSizeSlider.addEventListener('input', e => {
-        settings.clockScale = parseFloat(e.target.value);
-        applyClockScale(settings.clockScale);
+        const val = parseFloat(e.target.value);
+        settings.clockScale = val;
+        applyClockScale(val);
         saveSettings();
       });
-      clockSizeSlider.addEventListener('pointerdown', () => clockSizeBar.classList.add('dragging'));
-      window.addEventListener('pointerup', () => clockSizeBar.classList.remove('dragging'));
 
-      /* Keyboard Shortcuts */
+      ['pointerdown', 'touchstart'].forEach(evt => {
+        clockSizeSlider.addEventListener(evt, () => clockSizeBar.classList.add('dragging'), { passive: true });
+      });
+      ['pointerup', 'touchend', 'pointercancel'].forEach(evt => {
+        window.addEventListener(evt, () => clockSizeBar.classList.remove('dragging'));
+      });
+
+      /* ========================================================================
+         Keyboard Shortcuts
+         ======================================================================== */
       window.addEventListener('keydown', e => {
         const tag = (e.target.tagName || '').toLowerCase();
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
         if (e.code === 'Space') {
           if (settings.activeView === 'timer') { e.preventDefault(); toggleTimer(); }
-          else if (settings.activeView === 'target') { e.preventDefault(); toggleTarget(); }
-          else if (settings.activeView === 'sequence') { e.preventDefault(); toggleSequence(); }
           else if (settings.activeView === 'stopwatch') { e.preventDefault(); toggleStopwatch(); }
+          else if (settings.activeView === 'sequence') { e.preventDefault(); toggleSequence(); }
+          else if (settings.activeView === 'target') {
+            e.preventDefault();
+            if (targetState.running) stopTargetCountdown();
+            else startTargetCountdown();
+          }
         } else if (e.key === 'r' || e.key === 'R') {
           if (settings.activeView === 'timer') resetTimer();
-          else if (settings.activeView === 'target') resetTarget();
-          else if (settings.activeView === 'sequence') loadStepAt(0, false);
           else if (settings.activeView === 'stopwatch') resetStopwatch();
+          else if (settings.activeView === 'target') stopTargetCountdown();
+          else if (settings.activeView === 'sequence') loadStepAt(0, false);
         } else if (e.key === 'l' || e.key === 'L') {
           if (settings.activeView === 'stopwatch') recordLap();
         } else if (e.key === 'f' || e.key === 'F') {
@@ -2877,36 +3000,38 @@
       });
 
       /* ========================================================================
-         Main Loop & Initialization
+         Main Loop & Init
          ======================================================================== */
-      function initDefaultTarget() {
-        const d = new Date(Date.now() + 15 * 60000);
-        targetTimeInput.value = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-      }
+      let lastTitleUpdate = 0;
 
-      function tick() {
-        renderClock();
-        renderTimer();
+      function mainLoop() {
+        tickClock();
+        if (timerState.running) renderTimer();
         renderTarget();
-        renderSequence();
+        if (seqState.running) renderSequence();
         if (swState.running) renderStopwatch();
-        updateOvertimeClock();
-        updateGlobalState();
-        requestAnimationFrame(tick);
+        if (overtimeStartTime) updateOvertimeClock();
+        updateGlobalBackgroundWarning();
+
+        const now = performance.now();
+        if (now - lastTitleUpdate > 250) {
+          lastTitleUpdate = now;
+          updateDocumentTitle();
+        }
+        requestAnimationFrame(mainLoop);
       }
 
       loadSettings();
       applySettings();
       initLabelSlots();
-      initDefaultTarget();
       renderSequencePresetsDropdown();
       loadStepAt(0, false);
-      renderClock();
       renderTimer();
       renderTarget();
       renderStopwatch();
       switchView(settings.activeView || 'clock');
-      requestAnimationFrame(tick);
+      tickClock();
+      requestAnimationFrame(mainLoop);
     })();
   </script>
 </body>
