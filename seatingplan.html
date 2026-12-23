@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioSeat — Teacher Seating Plan Studio</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & BIOLOGY THEME
+       ===================================================================== */
+    :root {
+      --bg-parchment: #f4f7f2;
+      --bg-sage: #e6efe8;
+      --bg-emerald-deep: #183d32;
+      --accent-emerald: #2c7a62;
+      --accent-teal: #1d6f7a;
+      --accent-amber: #b87324;
+      --accent-rose: #b83b44;
+      --text-main: #183d32;
+      --text-muted: #4b6960;
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(24, 61, 50, 0.14);
+      --shadow-soft: 0 8px 28px rgba(24, 61, 50, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-parchment);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(44, 122, 98, 0.11), transparent 42%),
+        radial-gradient(circle at 90% 85%, rgba(29, 111, 122, 0.10), transparent 45%),
+        linear-gradient(145deg, #f6f9f4 0%, #e7f0ea 52%, #f2f7f2 100%);
+    }
+
+    .bio-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.42;
+      overflow: hidden;
+    }
+
+    /* =====================================================================
+       APP SHELL & GLASS PANELS
+       ===================================================================== */
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Top Header (ONLY Import button on top-right) */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--bg-emerald-deep), var(--accent-emerald));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(24, 61, 50, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--bg-emerald-deep);
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Side-by-Side Top Panels: Class List & Room Layout */
+    .top-panels-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .top-panels-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--bg-emerald-deep);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(44, 122, 98, 0.12);
+      color: var(--accent-emerald);
+    }
+
+    .badge.danger {
+      background: rgba(184, 59, 68, 0.14);
+      color: var(--accent-rose);
+    }
+
+    /* Inputs & Buttons */
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(24, 61, 50, 0.2);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent-emerald);
+      box-shadow: 0 0 0 3px rgba(44, 122, 98, 0.15);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.83rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.77rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--bg-emerald-deep), var(--accent-emerald));
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(24, 61, 50, 0.18);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(24, 61, 50, 0.2);
+      color: var(--bg-emerald-deep);
+    }
+    .btn-secondary:hover {
+      background: #fff;
+      border-color: var(--accent-emerald);
+    }
+
+    .btn-danger {
+      background: rgba(184, 59, 68, 0.1);
+      border-color: rgba(184, 59, 68, 0.25);
+      color: var(--accent-rose);
+    }
+    .btn-danger:hover {
+      background: var(--accent-rose);
+      color: #fff;
+    }
+
+    /* Toggle Switch */
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(24, 61, 50, 0.22);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.18s ease;
+      flex-shrink: 0;
+    }
+    .switch-input::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease;
+    }
+    .switch-input:checked {
+      background: var(--accent-emerald);
+    }
+    .switch-input:checked::after {
+      transform: translateX(16px);
+    }
+
+    .hint-text {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* =====================================================================
+       UNASSIGNED STUDENTS TRAY (inside Class List panel)
+       ===================================================================== */
+    .unseated-box {
+      border-top: 1px dashed rgba(24, 61, 50, 0.16);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .unseated-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      background: rgba(24, 61, 50, 0.04);
+      border: 1px dashed rgba(24, 61, 50, 0.16);
+    }
+
+    .unseated-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #fff;
+      border: 1.5px solid rgba(24, 61, 50, 0.2);
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.12s ease;
+    }
+    .unseated-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       EDIT ROOM LAYOUT TOOLBAR & QUICK LAYOUT MAKER
+       ===================================================================== */
+    .layout-editor-section {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px dashed rgba(24, 61, 50, 0.18);
+      padding-top: 10px;
+    }
+    .layout-editor-section.open {
+      display: flex;
+    }
+
+    .tool-chip {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(24, 61, 50, 0.2);
+      background: #fff;
+      color: var(--bg-emerald-deep);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .tool-chip:hover {
+      border-color: var(--accent-emerald);
+      background: rgba(44, 122, 98, 0.08);
+    }
+
+    .quick-layout-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(24, 61, 50, 0.14);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ql-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+      align-items: end;
+    }
+
+    .ql-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ql-field label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* =====================================================================
+       SEATING PLAN CARD, DISPLAY & RULES BAR, MODE TABS
+       ===================================================================== */
+    .canvas-stage {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .room-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .room-title-main {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--bg-emerald-deep);
+    }
+
+    .room-subtitle {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-emerald);
+    }
+
+    .inline-display-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(24, 61, 50, 0.12);
+    }
+
+    .mode-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(24, 61, 50, 0.18);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mode-btn:hover {
+      border-color: var(--accent-emerald);
+    }
+    .mode-btn.active {
+      background: var(--bg-emerald-deep);
+      border-color: var(--bg-emerald-deep);
+      color: #fff;
+    }
+    .mode-btn.avoid-btn.active {
+      background: var(--accent-rose);
+      border-color: var(--accent-rose);
+      color: #fff;
+    }
+    .mode-btn.group-btn.active {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #fff;
+    }
+
+    .inline-controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Contextual Banner (Avoid Mode Groups live INSIDE here) */
+    .status-banner {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .status-banner.show {
+      display: flex;
+    }
+    .status-banner.avoid {
+      background: rgba(184, 59, 68, 0.09);
+      border-color: rgba(184, 59, 68, 0.25);
+      color: #7c1f26;
+    }
+    .status-banner.group {
+      background: rgba(29, 111, 122, 0.09);
+      border-color: rgba(29, 111, 122, 0.25);
+      color: #134a52;
+    }
+
+    .constraint-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .constraint-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(184, 59, 68, 0.28);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #7c1f26;
+    }
+
+    .constraint-del {
+      border: none;
+      background: transparent;
+      color: var(--accent-rose);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       DRAFTING CANVAS VIEWPORT (24px SNAP GRID)
+       ===================================================================== */
+    .canvas-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(24, 61, 50, 0.16);
+      background: #f9fbf8;
+    }
+
+    .canvas-viewport {
+      position: relative;
+      width: 960px;
+      height: 700px;
+      margin: 0 auto;
+      background-color: #fbfdf9;
+      overflow: hidden;
+    }
+
+    .canvas-viewport.show-grid {
+      background-image:
+        linear-gradient(to right, rgba(24, 61, 50, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 61, 50, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .canvas-viewport.layout-editing {
+      box-shadow: inset 0 0 0 3px rgba(44, 122, 98, 0.35);
+    }
+
+    /* Room Elements */
+    .room-element {
+      position: absolute;
+      transform-origin: center center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .canvas-viewport.layout-editing .room-element {
+      cursor: grab;
+    }
+    .canvas-viewport.layout-editing .room-element:active {
+      cursor: grabbing;
+    }
+    .room-element.selected {
+      z-index: 40;
+      outline: 2.5px dashed var(--accent-emerald);
+      outline-offset: 4px;
+      border-radius: 10px;
+    }
+
+    /* Tables */
+    .table-front-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-emerald), var(--accent-teal));
+      margin-bottom: 3px;
+      opacity: 0.78;
+    }
+
+    .table-body {
+      display: grid;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #e7d9c4, #dccab0);
+      border: 2px solid #9f8665;
+      box-shadow: 0 4px 10px rgba(24, 61, 50, 0.14);
+    }
+
+    .table-x1 .table-body { grid-template-columns: 94px; }
+    .table-x2 .table-body { grid-template-columns: repeat(2, 94px); }
+    .table-x3 .table-body { grid-template-columns: repeat(3, 94px); }
+    .table-x4 .table-body { grid-template-columns: repeat(2, 94px); }
+
+    /* =====================================================================
+       SEAT SLOT & STUDENT CARD — SINGLE, CONFLICT-FREE CENTERING RULES
+       ===================================================================== */
+    .seat-slot {
+      position: relative;
+      height: 62px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1.5px dashed rgba(24, 61, 50, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .seat-slot.drag-over {
+      background: rgba(44, 122, 98, 0.22);
+      border-color: var(--accent-emerald);
+      border-style: solid;
+    }
+
+    .student-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      padding: 6px 8px;
+      background: #fff;
+      border: 1.5px solid rgba(24, 61, 50, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 3px;
+      cursor: grab;
+      box-shadow: 0 2px 5px rgba(24, 61, 50, 0.08);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .student-card:hover {
+      box-shadow: 0 4px 10px rgba(24, 61, 50, 0.16);
+    }
+    .student-card.locked {
+      border-width: 2px;
+      border-color: var(--bg-emerald-deep);
+    }
+    .student-card.avoid-selected {
+      box-shadow: 0 0 0 2.5px var(--accent-rose);
+      background: #fdecef;
+    }
+
+    .student-name-main {
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: var(--bg-emerald-deep);
+      line-height: 1.1;
+      width: 100%;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .student-name-sub {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.1;
+      width: 100%;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 5-Color Circular Mini-Palette (Next To Each Other Mode) */
+    .color-palette-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .color-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(24, 61, 50, 0.3);
+      padding: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .color-dot:hover {
+      transform: scale(1.22);
+    }
+    .color-dot.active {
+      border-color: var(--bg-emerald-deep);
+      box-shadow: 0 0 0 1px #fff, 0 0 0 2.5px var(--bg-emerald-deep);
+      transform: scale(1.12);
+    }
+    .dot-1 { background: #e86f68; }
+    .dot-2 { background: #e5a336; }
+    .dot-3 { background: #4a90d9; }
+    .dot-4 { background: #9b6bc9; }
+    .dot-5 { background: #2c9e95; }
+
+    /* Group Tint Backgrounds */
+    .grp-0 { background: #fff; }
+    .grp-1 { background: #fdeae8; border-color: #e86f68; }
+    .grp-2 { background: #fef4df; border-color: #e5a336; }
+    .grp-3 { background: #e6f1fc; border-color: #4a90d9; }
+    .grp-4 { background: #f3eafb; border-color: #9b6bc9; }
+    .grp-5 { background: #e3f6f4; border-color: #2c9e95; }
+
+    /* Corner-Pinned Badges (never shift centered name/palette) */
+    .card-lock-btn {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: rgba(24, 61, 50, 0.35);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      z-index: 2;
+    }
+    .card-lock-btn:hover {
+      color: var(--bg-emerald-deep);
+      background: rgba(24, 61, 50, 0.08);
+    }
+    .card-lock-btn.is-locked {
+      color: var(--bg-emerald-deep);
+    }
+
+    .card-avoid-badge {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-rose);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+
+    /* Architectural SVG/CSS Elements */
+    .arch-window {
+      width: 144px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #b8e4f5, #e6f7fd);
+      border: 2px solid #498199;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.65);
+      position: relative;
+    }
+    .arch-window::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #498199;
+      transform: translateX(-50%);
+    }
+
+    .arch-wall {
+      width: 168px;
+      height: 18px;
+      border-radius: 3px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #4e5d56,
+        #4e5d56 6px,
+        #667870 6px,
+        #667870 12px
+      );
+      border: 2px solid #35423c;
+    }
+
+    /* Floating Action Pill when editing layout */
+    .el-action-pill {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: var(--bg-emerald-deep);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      z-index: 50;
+    }
+    .el-action-pill button {
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .el-action-pill button:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .el-action-pill button.del-btn:hover {
+      background: var(--accent-rose);
+    }
+
+    /* Bottom Footer Buttons Bar inside Seating Plan Card */
+    .canvas-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(24, 61, 50, 0.12);
+    }
+
+    /* =====================================================================
+       OUTPUT / PRINT VIEW
+       ===================================================================== */
+    .output-floating-bar {
+      display: none;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      gap: 8px;
+      z-index: 200;
+    }
+
+    body.output-mode .output-floating-bar {
+      display: flex;
+    }
+
+    body.output-mode .topbar,
+    body.output-mode .top-panels-grid,
+    body.output-mode .inline-display-bar,
+    body.output-mode .status-banner,
+    body.output-mode .canvas-footer-bar,
+    body.output-mode .card-lock-btn,
+    body.output-mode .color-palette-row,
+    body.output-mode .el-action-pill {
+      display: none !important;
+    }
+
+    body.output-mode .canvas-stage {
+      border: none;
+      box-shadow: none;
+      background: #fff;
+    }
+
+    body.output-mode .canvas-scroll-wrap {
+      border: none;
+      overflow: visible;
+    }
+
+    @media print {
+      .topbar, .top-panels-grid, .inline-display-bar, .status-banner,
+      .canvas-footer-bar, .output-floating-bar, .card-lock-btn,
+      .color-palette-row, .el-action-pill, .bio-bg-layer {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+      }
+      .canvas-stage, .canvas-scroll-wrap {
+        border: none !important;
+        box-shadow: none !important;
+        background: #fff !important;
+      }
+    }
+
+    /* =====================================================================
+       MODALS & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(18, 41, 34, 0.45);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(18, 41, 34, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(24, 61, 50, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid rgba(24, 61, 50, 0.12);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .import-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(24, 61, 50, 0.06);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+    .import-tab {
+      flex: 1;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .import-tab.active {
+      background: #fff;
+      color: var(--bg-emerald-deep);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--bg-emerald-deep);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 400;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Subtle Credit & License Footer */
+    .app-footer {
+      text-align: center;
+      padding: 6px 12px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      opacity: 0.82;
+    }
+
+    body.output-mode .app-footer {
+      color: var(--text-muted);
+      opacity: 0.7;
+      padding-top: 10px;
+    }
+
+    @media print {
+      .app-footer {
+        display: block !important;
+        color: #4b6960 !important;
+        opacity: 0.85 !important;
+        padding-top: 10px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Biology SVG Background Layer (Leaves, Cellular Hexagons, DNA Helix) -->
+  <div class="bio-bg-layer" aria-hidden="true">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="bioHex" width="90" height="78" patternUnits="userSpaceOnUse">
+          <path d="M45 0 L90 22.5 L90 55.5 L45 78 L0 55.5 L0 22.5 Z" fill="none" stroke="#2c7a62" stroke-width="0.9" opacity="0.22"/>
+          <circle cx="45" cy="39" r="3" fill="#2c7a62" opacity="0.16"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#bioHex)" />
+      <g transform="translate(30, 80) rotate(-18)" opacity="0.18" fill="none" stroke="#183d32" stroke-width="2">
+        <path d="M0,180 C20,80 90,20 180,0 C160,100 100,160 0,180 Z"/>
+        <path d="M0,180 L165,15"/>
+        <path d="M40,140 L35,90 M75,105 L65,55 M110,70 L100,30 M40,140 L90,145 M75,105 L125,112 M110,70 L152,75"/>
+      </g>
+      <g transform="translate(1220, 40) scale(0.95)" opacity="0.18" fill="none" stroke="#1d6f7a" stroke-width="2.5">
+        <path d="M30,0 C90,50 -30,100 30,150 C90,200 -30,250 30,300 C90,350 -30,400 30,450"/>
+        <path d="M90,0 C30,50 150,100 90,150 C30,200 150,250 90,300 C30,350 150,400 90,450"/>
+        <line x1="42" y1="25" x2="78" y2="25"/>
+        <line x1="20" y1="75" x2="100" y2="75"/>
+        <line x1="42" y1="125" x2="78" y2="125"/>
+        <line x1="42" y1="175" x2="78" y2="175"/>
+        <line x1="20" y1="225" x2="100" y2="225"/>
+        <line x1="42" y1="275" x2="78" y2="275"/>
+        <line x1="42" y1="325" x2="78" y2="325"/>
+        <line x1="20" y1="375" x2="100" y2="375"/>
+        <line x1="42" y1="425" x2="78" y2="425"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Floating Bar for Output View -->
+  <div class="output-floating-bar">
+    <button class="btn btn-primary" id="btnPrintFloating">Print</button>
+    <button class="btn btn-secondary" id="btnExitOutput">Exit Output View</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- 1. MAIN HEADER (ONLY Import button on the top right) -->
+    <header class="glass-panel topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">BioSeat — Teacher Seating Plan Studio</h1>
+          <div class="brand-sub">Smart Classroom Layout &amp; Biology-Themed Seating Planner</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnOpenImportModal">Import</button>
+    </header>
+
+    <!-- 2. SIDE-BY-SIDE PANELS: Class List & Room Layout -->
+    <div class="top-panels-grid">
+      <!-- CLASS LIST PANEL -->
+      <section class="glass-panel panel-card">
+        <div class="panel-title">
+          <span>Class List</span>
+          <span class="badge" id="studentCountBadge">0 students</span>
+        </div>
+        <select id="classSelect" aria-label="Select class"></select>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" id="btnQuickPaste">Paste Import</button>
+          <button class="btn btn-secondary btn-sm" id="btnNewClass">New</button>
+          <button class="btn btn-secondary btn-sm" id="btnRenameClass">Rename</button>
+          <button class="btn btn-danger btn-sm" id="btnDeleteClass">Delete</button>
+        </div>
+
+        <div class="unseated-box">
+          <div class="panel-title" style="font-size:0.8rem;">
+            <span>Unassigned Students</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="badge" id="unseatedCountBadge">0</span>
+              <button class="btn btn-secondary btn-sm" id="btnSeatAll">Seat All</button>
+            </div>
+          </div>
+          <div class="unseated-tray" id="unseatedTray"></div>
+        </div>
+      </section>
+
+      <!-- ROOM LAYOUT PANEL -->
+      <section class="glass-panel panel-card">
+        <div class="panel-title">
+          <span>Room Layout</span>
+          <span class="badge" id="seatCountBadge">0 seats</span>
+        </div>
+        <select id="roomSelect" aria-label="Select room layout"></select>
+        <div class="btn-row">
+          <button class="btn btn-secondary btn-sm" id="btnNewRoom">New</button>
+          <button class="btn btn-secondary btn-sm" id="btnRenameRoom">Rename</button>
+          <button class="btn btn-danger btn-sm" id="btnDeleteRoom">Delete</button>
+          <label class="switch-label" style="margin-left:auto;">
+            <span>Edit Room Layout</span>
+            <input type="checkbox" class="switch-input" id="toggleEditLayout" />
+          </label>
+        </div>
+
+        <!-- Expandable Room Layout Editor & Quick Layout Maker -->
+        <div class="layout-editor-section" id="layoutEditorSection">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <label class="switch-label">
+              <span>Snap to Grid (24px)</span>
+              <input type="checkbox" class="switch-input" id="toggleSnapGrid" checked />
+            </label>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-sm" id="btnPresetPairs">36 Pairs</button>
+              <button class="btn btn-secondary btn-sm" id="btnPresetTriples">36 Triples</button>
+              <button class="btn btn-secondary btn-sm" id="btnPresetIlots">36 Îlots</button>
+              <button class="btn btn-danger btn-sm" id="btnClearRoom">Clear</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="tool-chip" data-add="table-x1">+ x1 Desk</button>
+            <button class="tool-chip" data-add="table-x2">+ x2 Pair</button>
+            <button class="tool-chip" data-add="table-x3">+ x3 Triple</button>
+            <button class="tool-chip" data-add="table-x4">+ x4 Îlot</button>
+            <button class="tool-chip" data-add="teacher">+ Teacher Bench</button>
+            <button class="tool-chip" data-add="whiteboard">+ Whiteboard</button>
+            <button class="tool-chip" data-add="window">+ Window</button>
+            <button class="tool-chip" data-add="wall">+ Wall</button>
+            <button class="tool-chip" data-add="door">+ Door</button>
+          </div>
+
+          <!-- QUICK LAYOUT MAKER -->
+          <div class="quick-layout-box">
+            <div class="panel-title" style="font-size:0.8rem;">
+              <span>Quick Layout Maker</span>
+              <span class="badge">Auto-Generator</span>
+            </div>
+            <div class="ql-grid">
+              <div class="ql-field">
+                <label for="qlRows">Rows</label>
+                <input type="number" id="qlRows" min="1" max="12" value="6" />
+              </div>
+              <div class="ql-field">
+                <label for="qlCols">Columns</label>
+                <input type="number" id="qlCols" min="1" max="8" value="3" />
+              </div>
+              <div class="ql-field">
+                <label for="qlDisposition">Table Disposition</label>
+                <input type="text" id="qlDisposition" value="2-2-2" placeholder="e.g. 2-3-2" />
+              </div>
+              <div class="ql-field">
+                <label for="qlBenchPos">Teacher Bench</label>
+                <select id="qlBenchPos">
+                  <option value="top" selected>Top</option>
+                  <option value="bottom">Bottom</option>
+                </select>
+              </div>
+              <div class="ql-field">
+                <label for="qlDoorSide">Door Location</label>
+                <select id="qlDoorSide">
+                  <option value="left">Left of bench</option>
+                  <option value="right" selected>Right of bench</option>
+                </select>
+              </div>
+              <div class="ql-field">
+                <button class="btn btn-primary btn-sm" id="btnGenerateQuickLayout" style="width:100%;height:34px;">Generate Layout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. SEATING PLAN CARD -->
+    <main class="glass-panel canvas-stage">
+      <div class="room-header">
+        <h2 class="room-title-main" id="roomTitleDisplay">Bio Lab 101</h2>
+        <div class="room-subtitle" id="classSubtitleDisplay">Biology 10A</div>
+      </div>
+
+      <!-- Display & Rules Toolbar (directly under room title, above map) -->
+      <div class="inline-display-bar">
+        <div class="btn-row">
+          <button class="mode-btn active" id="modeSeating">Seating</button>
+          <button class="mode-btn avoid-btn" id="modeAvoid">Avoid Mode</button>
+          <button class="mode-btn group-btn" id="modeGroup">Next To Each Other Mode</button>
+        </div>
+        <div class="inline-controls-group">
+          <label class="switch-label">
+            <span>Show Surname</span>
+            <input type="checkbox" class="switch-input" id="toggleShowSurname" />
+          </label>
+          <button class="btn btn-secondary btn-sm" id="btnUnlockAll">Unlock All</button>
+          <button class="btn btn-secondary btn-sm" id="btnClearColors">Clear Colors</button>
+        </div>
+      </div>
+
+      <!-- Contextual Banner (Avoid Groups list ONLY appears inside Avoid Mode) -->
+      <div class="status-banner" id="statusBanner">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span id="statusBannerText"></span>
+          <div class="btn-row" id="statusBannerActions"></div>
+        </div>
+        <div id="avoidModePanel" style="display:none;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+            <strong style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.04em;">Active Avoid Groups</strong>
+            <span class="badge danger" id="avoidCountBadge">0</span>
+          </div>
+          <div class="constraint-list" id="avoidListContainer"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Canvas Grid Map -->
+      <div class="canvas-scroll-wrap">
+        <div class="canvas-viewport show-grid" id="roomCanvas"></div>
+      </div>
+
+      <!-- BOTTOM FOOTER BAR -->
+      <div class="canvas-footer-bar">
+        <button class="btn btn-primary" id="btnRandomise">Randomise</button>
+        <button class="btn btn-secondary" id="btnOutputView">Output View</button>
+        <button class="btn btn-secondary" id="btnPrintMain">Print</button>
+        <button class="btn btn-secondary" id="btnExportBackup">Export Backup</button>
+        <button class="btn btn-danger" id="btnClearSeats">Clear Seats</button>
+      </div>
+    </main>
+
+    <!-- Credit & License Footer -->
+    <footer class="app-footer">M. Scansetti — CC BY-NC</footer>
+  </div>
+
+  <!-- IMPORT MODAL (Copy-Paste Class List OR Restore .json Backup) -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Import</h3>
+        <button class="constraint-del" id="btnCloseImportModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="import-tabs">
+          <button class="import-tab active" id="tabPasteImport">Paste Class List</button>
+          <button class="import-tab" id="tabJsonImport">Restore .json Backup</button>
+        </div>
+
+        <div id="pasteImportPane" style="display:flex;flex-direction:column;gap:10px;">
+          <p class="hint-text">One student per line. Words in <strong>ALLCAPS</strong> are automatically detected as surnames (e.g., <em>DUPONT Jean</em>, <em>Marie CURIE</em>, <em>DE LA FONTAINE Jean</em>).</p>
+          <textarea id="pasteTextarea" rows="8" placeholder="DUPONT Jean&#10;Marie CURIE&#10;DE LA FONTAINE Jean"></textarea>
+          <label class="switch-label">
+            <span>Replace current class list</span>
+            <input type="checkbox" class="switch-input" id="pasteReplaceCheckbox" checked />
+          </label>
+        </div>
+
+        <div id="jsonImportPane" style="display:none;flex-direction:column;gap:10px;">
+          <p class="hint-text">Select a previously exported <strong>.json</strong> backup file to restore all saved classes, room layouts, seating assignments, locks, avoid groups, and color groups.</p>
+          <input type="file" id="importFileInput" accept=".json" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCancelImportModal">Cancel</button>
+        <button class="btn btn-primary" id="btnConfirmPaste">Import Students</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAME PROMPT MODAL -->
+  <div class="modal-backdrop" id="nameModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="nameModalTitle">Rename</h3>
+        <button class="constraint-del" id="btnCloseNameModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="nameModalInput" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCancelNameModal">Cancel</button>
+        <button class="btn btn-primary" id="btnConfirmNameModal">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "bioseat_studio_v4";
+      const GROUP_COLOR_COUNT = 5;
+      const GRID_SIZE = 24;
+      const SEAT_COUNTS = { "table-x1": 1, "table-x2": 2, "table-x3": 3, "table-x4": 4 };
+
+      function isTableType(type) {
+        return Boolean(SEAT_COUNTS[type]);
+      }
+
+      function uid(prefix) {
+        return (prefix || "id") + "_" + Math.random().toString(36).slice(2, 9);
+      }
+
+      function snap(val) {
+        return Math.round(val / GRID_SIZE) * GRID_SIZE;
+      }
+
+      /* =====================================================================
+         ALLCAPS SURNAME PARSER
+         ===================================================================== */
+      function isAllCapsWord(word) {
+        const letters = word.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "");
+        if (!letters) return false;
+        return letters === letters.toUpperCase() && letters !== letters.toLowerCase();
+      }
+
+      function parseStudentLine(line) {
+        const cleaned = String(line || "").trim().replace(/\s+/g, " ");
+        if (!cleaned) return { firstName: "", surname: "" };
+        const tokens = cleaned.split(" ");
+        const surnameParts = [];
+        const firstParts = [];
+        tokens.forEach(tok => {
+          if (isAllCapsWord(tok)) surnameParts.push(tok);
+          else firstParts.push(tok);
+        });
+        let surname = surnameParts.join(" ");
+        let firstName = firstParts.join(" ");
+        if (!firstName && surname) {
+          firstName = surname;
+          surname = "";
+        }
+        return { firstName: firstName, surname: surname };
+      }
+
+      /* =====================================================================
+         DEFAULT ROOMS, PRESETS & CLASS
+         ===================================================================== */
+      function buildPresetElements(presetType) {
+        const elements = [
+          { id: uid("el"), type: "whiteboard", x: 336, y: 12, rotation: 0 },
+          { id: uid("el"), type: "teacher", x: 384, y: 48, rotation: 0 },
+          { id: uid("el"), type: "window", x: -48, y: 216, rotation: 90 },
+          { id: uid("el"), type: "window", x: -48, y: 384, rotation: 90 },
+          { id: uid("el"), type: "window", x: -48, y: 552, rotation: 90 },
+          { id: uid("el"), type: "door", x: 864, y: 96, rotation: 0 },
+          { id: uid("el"), type: "wall", x: 24, y: 12, rotation: 0 },
+          { id: uid("el"), type: "wall", x: 768, y: 12, rotation: 0 }
+        ];
+
+        if (presetType === "pairs") {
+          const colX = [120, 384, 648];
+          for (let r = 0; r < 6; r++) {
+            const y = 168 + r * 84;
+            for (let c = 0; c < 3; c++) {
+              elements.push({ id: uid("el"), type: "table-x2", x: colX[c], y: y, rotation: 0 });
+            }
+          }
+        } else if (presetType === "triples") {
+          const colX = [144, 528];
+          for (let r = 0; r < 6; r++) {
+            const y = 168 + r * 84;
+            for (let c = 0; c < 2; c++) {
+              elements.push({ id: uid("el"), type: "table-x3", x: colX[c], y: y, rotation: 0 });
+            }
+          }
+        } else if (presetType === "ilots") {
+          const colX = [120, 384, 648];
+          const rowY = [168, 336, 504];
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+              elements.push({ id: uid("el"), type: "table-x4", x: colX[c], y: rowY[r], rotation: 0 });
+            }
+          }
+        }
+        return elements;
+      }
+
+      function getAllSeatKeys(room) {
+        const keys = [];
+        (room.elements || []).forEach(el => {
+          const count = SEAT_COUNTS[el.type] || 0;
+          for (let i = 0; i < count; i++) keys.push(el.id + ":" + i);
+        });
+        return keys;
+      }
+
+      function getSeatCoordsMap(room) {
+        const map = {};
+        (room.elements || []).forEach(el => {
+          const count = SEAT_COUNTS[el.type] || 0;
+          if (!count) return;
+          for (let i = 0; i < count; i++) {
+            let ox = 52;
+            let oy = 38;
+            if (el.type === "table-x2" || el.type === "table-x3") {
+              ox = i * 100 + 52;
+              oy = 38;
+            } else if (el.type === "table-x4") {
+              ox = (i % 2) * 100 + 52;
+              oy = Math.floor(i / 2) * 68 + 38;
+            }
+            map[el.id + ":" + i] = { x: el.x + ox, y: el.y + oy, tableId: el.id };
+          }
+        });
+        return map;
+      }
+
+      function createDefaultState() {
+        const room = {
+          id: "room_bio_101",
+          name: "Bio Lab 101",
+          snapToGrid: true,
+          elements: buildPresetElements("pairs")
+        };
+        const rawNames = [
+          "PASTEUR Louis", "CURIE Marie", "DARWIN Charles", "FRANKLIN Rosalind",
+          "MENDEL Gregor", "GOODALL Jane", "FLEMING Alexander", "CARSON Rachel",
+          "LAMARCK Jean-Baptiste", "MCCLINTOCK Barbara", "LINNAEUS Carl", "JEMISON Mae",
+          "HOOKE Robert", "BLACKBURN Elizabeth", "WATSON James", "LOVELACE Ada",
+          "HUXLEY Julian", "DUDLEY Alice", "DUPONT Lucas", "MARTIN Chloé",
+          "BERNARD Hugo", "THOMAS Léa", "PETIT Nathan", "ROBERT Camille",
+          "MOREAU Emma", "SIMON Gabriel", "LAURENT Manon", "LEFEBVRE Raphaël",
+          "MICHEL Jade", "GARCIA Jules", "DAVID Louise", "BERTRAND Arthur",
+          "ROUX Alice", "VINCENT Adam", "FOURNIER Lina", "MOREL Léo"
+        ];
+        const students = rawNames.map((line, i) => {
+          const parsed = parseStudentLine(line);
+          return {
+            id: "stu_" + (i + 1),
+            firstName: parsed.firstName,
+            surname: parsed.surname,
+            colorGroup: 0,
+            locked: false
+          };
+        });
+        const assignments = {};
+        const seatKeys = getAllSeatKeys(room);
+        students.forEach((s, i) => {
+          if (seatKeys[i]) assignments[seatKeys[i]] = s.id;
+        });
+        const cls = {
+          id: "cls_bio_10a",
+          name: "Biology 10A",
+          students: students,
+          assignments: assignments,
+          avoidGroups: []
+        };
+        return {
+          activeRoomId: room.id,
+          activeClassId: cls.id,
+          showSurname: false,
+          rooms: [room],
+          classes: [cls]
+        };
+      }
+
+      /* =====================================================================
+         STATE & PERSISTENCE
+         ===================================================================== */
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.rooms) || !parsed.rooms.length || !Array.isArray(parsed.classes) || !parsed.classes.length) {
+            return createDefaultState();
+          }
+          return parsed;
+        } catch (err) {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let currentMode = "seating"; // "seating" | "avoid" | "group"
+      let editLayoutMode = false;
+      let selectedElementId = null;
+      let pendingAvoidSelection = new Set();
+      let draggedStudentId = null;
+      let draggedFromKey = null;
+      let draggingElement = null;
+      let nameModalCallback = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) { /* ignore quota errors */ }
+      }
+
+      function getActiveRoom() {
+        return state.rooms.find(r => r.id === state.activeRoomId) || state.rooms[0];
+      }
+
+      function getActiveClass() {
+        return state.classes.find(c => c.id === state.activeClassId) || state.classes[0];
+      }
+
+      function getStudentById(cls, id) {
+        return cls.students.find(s => s.id === id) || null;
+      }
+
+      function formatStudentShort(s) {
+        if (!s) return "";
+        if (state.showSurname && s.surname) return s.firstName + " " + s.surname;
+        return s.firstName || s.surname || "Student";
+      }
+
+      /* =====================================================================
+         TOAST & MODALS
+         ===================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function openNameModal(title, initialValue, onConfirm) {
+        document.getElementById("nameModalTitle").textContent = title;
+        const input = document.getElementById("nameModalInput");
+        input.value = initialValue || "";
+        nameModalCallback = onConfirm;
+        document.getElementById("nameModal").classList.add("open");
+        setTimeout(() => input.focus(), 40);
+      }
+
+      function closeNameModal() {
+        document.getElementById("nameModal").classList.remove("open");
+        nameModalCallback = null;
+      }
+
+      function openImportModal(tab) {
+        document.getElementById("importModal").classList.add("open");
+        switchImportTab(tab || "paste");
+      }
+
+      function closeImportModal() {
+        document.getElementById("importModal").classList.remove("open");
+      }
+
+      function switchImportTab(tab) {
+        const isPaste = tab === "paste";
+        document.getElementById("tabPasteImport").classList.toggle("active", isPaste);
+        document.getElementById("tabJsonImport").classList.toggle("active", !isPaste);
+        document.getElementById("pasteImportPane").style.display = isPaste ? "flex" : "none";
+        document.getElementById("jsonImportPane").style.display = isPaste ? "none" : "flex";
+        document.getElementById("btnConfirmPaste").style.display = isPaste ? "inline-flex" : "none";
+      }
+
+      /* =====================================================================
+         QUICK LAYOUT MAKER
+         ===================================================================== */
+      function generateQuickLayout() {
+        const room = getActiveRoom();
+        const rows = Math.max(1, Math.min(12, parseInt(document.getElementById("qlRows").value, 10) || 6));
+        const colsInput = Math.max(1, Math.min(8, parseInt(document.getElementById("qlCols").value, 10) || 3));
+        const dispRaw = (document.getElementById("qlDisposition").value || "2-2-2")
+          .split("-")
+          .map(x => parseInt(x.trim(), 10))
+          .filter(n => !isNaN(n) && n >= 1 && n <= 4);
+        const disposition = dispRaw.length ? dispRaw : Array(colsInput).fill(2);
+        const benchPos = document.getElementById("qlBenchPos").value;
+        const doorSide = document.getElementById("qlDoorSide").value;
+
+        const canvasW = 960;
+        const canvasH = 700;
+        const elements = [];
+
+        if (benchPos === "top") {
+          elements.push({ id: uid("el"), type: "whiteboard", x: snap((canvasW - 288) / 2), y: 12, rotation: 0 });
+          elements.push({ id: uid("el"), type: "teacher", x: snap((canvasW - 204) / 2), y: 48, rotation: 0 });
+        } else {
+          elements.push({ id: uid("el"), type: "whiteboard", x: snap((canvasW - 288) / 2), y: canvasH - 42, rotation: 180 });
+          elements.push({ id: uid("el"), type: "teacher", x: snap((canvasW - 204) / 2), y: canvasH - 126, rotation: 180 });
+        }
+
+        const doorY = benchPos === "top" ? 96 : canvasH - 168;
+        if (doorSide === "left") {
+          elements.push({ id: uid("el"), type: "door", x: 18, y: doorY, rotation: 0 });
+          [192, 360, 528].forEach(wy => elements.push({ id: uid("el"), type: "window", x: 864, y: wy, rotation: 90 }));
+        } else {
+          elements.push({ id: uid("el"), type: "door", x: 864, y: doorY, rotation: 0 });
+          [192, 360, 528].forEach(wy => elements.push({ id: uid("el"), type: "window", x: -48, y: wy, rotation: 90 }));
+        }
+
+        const colWidths = disposition.map(size => size === 4 ? 208 : (size * 100 + 12));
+        const gapX = 32;
+        const totalRowWidth = colWidths.reduce((a, b) => a + b, 0) + gapX * (colWidths.length - 1);
+        const startX = Math.max(72, snap((canvasW - totalRowWidth) / 2));
+
+        const startY = benchPos === "top" ? 168 : 48;
+        const stepY = 82;
+        const tableRot = benchPos === "top" ? 0 : 180;
+
+        for (let r = 0; r < rows; r++) {
+          let curX = startX;
+          const y = snap(startY + r * stepY);
+          disposition.forEach((size, idx) => {
+            elements.push({
+              id: uid("el"),
+              type: "table-x" + size,
+              x: snap(curX),
+              y: y,
+              rotation: tableRot
+            });
+            curX += colWidths[idx] + gapX;
+          });
+        }
+
+        room.elements = elements;
+        selectedElementId = null;
+        saveState();
+        renderAll();
+        showToast("Quick layout generated!");
+      }
+
+      /* =====================================================================
+         COORDINATE-AWARE RANDOMISER (1,200 ITERATIONS + OVERFLOW CLUSTERING)
+         ===================================================================== */
+      function scoreLayout(arrangement, seatCoords, studentMap, avoidPairs) {
+        let score = 0;
+        const pos = {};
+        Object.keys(arrangement).forEach(key => {
+          const stuId = arrangement[key];
+          if (stuId && seatCoords[key]) pos[stuId] = seatCoords[key];
+        });
+
+        for (let i = 0; i < avoidPairs.length; i++) {
+          const a = pos[avoidPairs[i][0]];
+          const b = pos[avoidPairs[i][1]];
+          if (a && b) {
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (a.tableId === b.tableId) score -= 500;
+            else if (dist < 170) score -= 200;
+            else score += dist * 0.35;
+          }
+        }
+
+        const groups = {};
+        Object.keys(pos).forEach(stuId => {
+          const s = studentMap[stuId];
+          if (s && s.colorGroup > 0) {
+            if (!groups[s.colorGroup]) groups[s.colorGroup] = [];
+            groups[s.colorGroup].push(pos[stuId]);
+          }
+        });
+
+        Object.keys(groups).forEach(gid => {
+          const coords = groups[gid];
+          for (let i = 0; i < coords.length; i++) {
+            for (let j = i + 1; j < coords.length; j++) {
+              const dx = Math.abs(coords[i].x - coords[j].x);
+              const dy = Math.abs(coords[i].y - coords[j].y);
+              const dist = Math.hypot(dx, dy);
+              if (coords[i].tableId === coords[j].tableId) {
+                score += 180;
+              } else if (dist <= 135) {
+                score += 115;
+              } else if (dist <= 230) {
+                score += 70;
+              } else {
+                score -= (dx + dy) * 0.18;
+              }
+            }
+          }
+        });
+
+        return score;
+      }
+
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      function randomiseSeating() {
+        const room = getActiveRoom();
+        const cls = getActiveClass();
+        const seatKeys = getAllSeatKeys(room);
+        const seatCoords = getSeatCoordsMap(room);
+        const studentMap = {};
+        cls.students.forEach(s => { studentMap[s.id] = s; });
+
+        const avoidPairs = [];
+        (cls.avoidGroups || []).forEach(g => {
+          const ids = g.studentIds || [];
+          for (let i = 0; i < ids.length; i++) {
+            for (let j = i + 1; j < ids.length; j++) {
+              avoidPairs.push([ids[i], ids[j]]);
+            }
+          }
+        });
+
+        const fixedAssignments = {};
+        const lockedIds = new Set();
+        Object.keys(cls.assignments).forEach(key => {
+          const sid = cls.assignments[key];
+          const s = studentMap[sid];
+          if (s && s.locked && seatCoords[key]) {
+            fixedAssignments[key] = sid;
+            lockedIds.add(sid);
+          }
+        });
+
+        const freeSeats = seatKeys.filter(k => !fixedAssignments[k]);
+        const freeStudents = cls.students.filter(s => !lockedIds.has(s.id)).map(s => s.id);
+
+        let bestLayout = null;
+        let bestScore = -Infinity;
+        const iterations = 1200;
+
+        for (let iter = 0; iter < iterations; iter++) {
+          const candidate = Object.assign({}, fixedAssignments);
+          const shuffledSeats = shuffleArray(freeSeats);
+          const shuffledStudents = shuffleArray(freeStudents);
+          for (let i = 0; i < shuffledSeats.length && i < shuffledStudents.length; i++) {
+            candidate[shuffledSeats[i]] = shuffledStudents[i];
+          }
+          const sc = scoreLayout(candidate, seatCoords, studentMap, avoidPairs);
+          if (sc > bestScore) {
+            bestScore = sc;
+            bestLayout = candidate;
+          }
+        }
+
+        if (bestLayout) {
+          cls.assignments = bestLayout;
+          saveState();
+          renderAll();
+          showToast("Seating randomised!");
+        }
+      }
+
+      /* =====================================================================
+         SVG ARCHITECTURAL MARKUP (NO "TEACHER BENCH" TEXT LABEL)
+         ===================================================================== */
+      function getArchMarkup(type) {
+        if (type === "window") {
+          return '<div class="arch-window" title="Double-Pane Window"></div>';
+        }
+        if (type === "wall") {
+          return '<div class="arch-wall" title="Wall"></div>';
+        }
+        if (type === "whiteboard") {
+          return (
+            '<div title="Whiteboard">' +
+              '<svg width="288" height="28" viewBox="0 0 288 28" xmlns="http://www.w3.org/2000/svg">' +
+                '<rect x="2" y="2" width="284" height="20" rx="4" fill="#ffffff" stroke="#365c4e" stroke-width="2.5"/>' +
+                '<line x1="20" y1="12" x2="88" y2="12" stroke="#2c7a62" stroke-width="2" stroke-linecap="round" opacity="0.5"/>' +
+                '<line x1="106" y1="12" x2="152" y2="12" stroke="#1d6f7a" stroke-width="2" stroke-linecap="round" opacity="0.45"/>' +
+                '<circle cx="182" cy="12" r="4" fill="none" stroke="#b87324" stroke-width="1.6" opacity="0.55"/>' +
+                '<rect x="86" y="21" width="116" height="5" rx="2" fill="#6f877b"/>' +
+                '<rect x="104" y="20" width="18" height="3" rx="1" fill="#2c7a62"/>' +
+                '<rect x="128" y="20" width="18" height="3" rx="1" fill="#b83b44"/>' +
+                '<rect x="156" y="19" width="24" height="4" rx="1" fill="#2b3d35"/>' +
+              '</svg>' +
+            '</div>'
+          );
+        }
+        if (type === "teacher") {
+          return (
+            '<div title="Teacher Bench">' +
+              '<svg width="204" height="76" viewBox="0 0 204 76" xmlns="http://www.w3.org/2000/svg">' +
+                '<circle cx="102" cy="14" r="10" fill="#dbe6df" stroke="#235747" stroke-width="2"/>' +
+                '<rect x="6" y="26" width="192" height="46" rx="8" fill="#1e4b3d" stroke="#133329" stroke-width="2.5"/>' +
+                '<rect x="14" y="33" width="176" height="32" rx="4" fill="#2b6452" opacity="0.65"/>' +
+                '<path d="M40 41 L40 53 L34 61 L52 61 L46 53 L46 41 Z" fill="#cdebf5" stroke="#ffffff" stroke-width="1.4"/>' +
+                '<rect x="144" y="42" width="32" height="18" rx="2" fill="#f4f7f2" stroke="#133329" stroke-width="1.2"/>' +
+                '<line x1="150" y1="47" x2="170" y2="47" stroke="#235747" stroke-width="1.5"/>' +
+                '<line x1="150" y1="52" x2="166" y2="52" stroke="#235747" stroke-width="1.5"/>' +
+              '</svg>' +
+            '</div>'
+          );
+        }
+        if (type === "door") {
+          return (
+            '<div title="Door">' +
+              '<svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">' +
+                '<rect x="0" y="6" width="10" height="8" rx="1" fill="#4b5d53"/>' +
+                '<rect x="0" y="58" width="10" height="8" rx="1" fill="#4b5d53"/>' +
+                '<path d="M 10 10 A 52 52 0 0 1 62 62" fill="rgba(195,147,92,0.12)" stroke="#8c6232" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+                '<line x1="10" y1="62" x2="62" y2="62" stroke="#8c6232" stroke-width="5" stroke-linecap="round"/>' +
+              '</svg>' +
+            '</div>'
+          );
+        }
+        return "";
+      }
+
+      /* =====================================================================
+         RENDERING
+         ===================================================================== */
+      function renderAll() {
+        const room = getActiveRoom();
+        const cls = getActiveClass();
+
+        const classSelect = document.getElementById("classSelect");
+        classSelect.innerHTML = "";
+        state.classes.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = c.name;
+          if (c.id === cls.id) opt.selected = true;
+          classSelect.appendChild(opt);
+        });
+
+        const roomSelect = document.getElementById("roomSelect");
+        roomSelect.innerHTML = "";
+        state.rooms.forEach(r => {
+          const opt = document.createElement("option");
+          opt.value = r.id;
+          opt.textContent = r.name;
+          if (r.id === room.id) opt.selected = true;
+          roomSelect.appendChild(opt);
+        });
+
+        document.getElementById("roomTitleDisplay").textContent = room.name;
+        document.getElementById("classSubtitleDisplay").textContent = cls.name;
+        document.getElementById("studentCountBadge").textContent = cls.students.length + " students";
+        document.getElementById("seatCountBadge").textContent = getAllSeatKeys(room).length + " seats";
+
+        document.getElementById("toggleShowSurname").checked = Boolean(state.showSurname);
+        document.getElementById("toggleEditLayout").checked = editLayoutMode;
+        document.getElementById("toggleSnapGrid").checked = room.snapToGrid !== false;
+        document.getElementById("layoutEditorSection").classList.toggle("open", editLayoutMode);
+
+        document.getElementById("modeSeating").classList.toggle("active", currentMode === "seating");
+        document.getElementById("modeAvoid").classList.toggle("active", currentMode === "avoid");
+        document.getElementById("modeGroup").classList.toggle("active", currentMode === "group");
+
+        renderStatusBanner(cls);
+        renderAvoidList(cls);
+        renderRoomCanvas(room, cls);
+        renderUnseatedTray(room, cls);
+      }
+
+      function renderStatusBanner(cls) {
+        const banner = document.getElementById("statusBanner");
+        const text = document.getElementById("statusBannerText");
+        const actions = document.getElementById("statusBannerActions");
+        const avoidPanel = document.getElementById("avoidModePanel");
+        banner.className = "status-banner";
+        actions.innerHTML = "";
+        avoidPanel.style.display = "none";
+
+        if (currentMode === "avoid") {
+          banner.classList.add("show", "avoid");
+          avoidPanel.style.display = "block";
+          text.textContent = pendingAvoidSelection.size > 0
+            ? "Avoid Mode: " + pendingAvoidSelection.size + " student(s) selected. Click \"Save Avoid Group\" to keep them far apart."
+            : "Avoid Mode: Click 2 or more students who must NOT sit close to each other.";
+          if (pendingAvoidSelection.size >= 2) {
+            const btnSave = document.createElement("button");
+            btnSave.className = "btn btn-primary btn-sm";
+            btnSave.style.background = "var(--accent-rose)";
+            btnSave.textContent = "Save Avoid Group";
+            btnSave.addEventListener("click", () => {
+              if (!cls.avoidGroups) cls.avoidGroups = [];
+              cls.avoidGroups.push({ id: uid("avoid"), studentIds: Array.from(pendingAvoidSelection) });
+              pendingAvoidSelection.clear();
+              saveState();
+              renderAll();
+              showToast("Avoid group saved!");
+            });
+            actions.appendChild(btnSave);
+          }
+          if (pendingAvoidSelection.size > 0) {
+            const btnClr = document.createElement("button");
+            btnClr.className = "btn btn-secondary btn-sm";
+            btnClr.textContent = "Clear Selection";
+            btnClr.addEventListener("click", () => { pendingAvoidSelection.clear(); renderAll(); });
+            actions.appendChild(btnClr);
+          }
+        } else if (currentMode === "group") {
+          banner.classList.add("show", "group");
+          text.textContent = "Next To Each Other Mode: Click one of the 5 color circles directly below a student's name (click the active color again to clear).";
+        }
+      }
+
+      function renderAvoidList(cls) {
+        const container = document.getElementById("avoidListContainer");
+        const groups = cls.avoidGroups || [];
+        document.getElementById("avoidCountBadge").textContent = String(groups.length);
+        if (!groups.length) {
+          container.innerHTML = '<span class="hint-text">No avoid rules yet. Select students above to create one.</span>';
+          return;
+        }
+        container.innerHTML = "";
+        groups.forEach((grp, idx) => {
+          const item = document.createElement("div");
+          item.className = "constraint-item";
+          const names = (grp.studentIds || []).map(id => formatStudentShort(getStudentById(cls, id))).filter(Boolean).join(" ↔ ");
+          const span = document.createElement("span");
+          span.textContent = names;
+          const del = document.createElement("button");
+          del.className = "constraint-del";
+          del.textContent = "×";
+          del.addEventListener("click", () => {
+            cls.avoidGroups.splice(idx, 1);
+            saveState();
+            renderAll();
+          });
+          item.appendChild(span);
+          item.appendChild(del);
+          container.appendChild(item);
+        });
+      }
+
+      function getAvoidStudentSet(cls) {
+        const set = new Set();
+        (cls.avoidGroups || []).forEach(g => (g.studentIds || []).forEach(id => set.add(id)));
+        return set;
+      }
+
+      function renderFloatingPillOnly(wrap, room, cls, el) {
+        const canvas = wrap.closest("#roomCanvas");
+        if (canvas) canvas.querySelectorAll(".el-action-pill").forEach(p => p.remove());
+        const pill = document.createElement("div");
+        pill.className = "el-action-pill";
+        if (el.rotation) pill.style.transform = "translateX(-50%) rotate(" + (-el.rotation) + "deg)";
+
+        const rotBtn = document.createElement("button");
+        rotBtn.title = "Rotate 90°";
+        rotBtn.textContent = "↻";
+        rotBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          el.rotation = ((el.rotation || 0) + 90) % 360;
+          saveState();
+          renderRoomCanvas(room, cls);
+        });
+
+        const dupBtn = document.createElement("button");
+        dupBtn.title = "Duplicate";
+        dupBtn.textContent = "⧉";
+        dupBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const copy = Object.assign({}, el, { id: uid("el"), x: el.x + 24, y: el.y + 24 });
+          room.elements.push(copy);
+          selectedElementId = copy.id;
+          saveState();
+          renderAll();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "del-btn";
+        delBtn.title = "Delete";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          room.elements = room.elements.filter(item => item.id !== el.id);
+          Object.keys(cls.assignments).forEach(k => {
+            if (k.indexOf(el.id + ":") === 0) delete cls.assignments[k];
+          });
+          selectedElementId = null;
+          saveState();
+          renderAll();
+        });
+
+        pill.appendChild(rotBtn);
+        pill.appendChild(dupBtn);
+        pill.appendChild(delBtn);
+        wrap.appendChild(pill);
+      }
+
+      function renderRoomCanvas(room, cls) {
+        const canvas = document.getElementById("roomCanvas");
+        canvas.innerHTML = "";
+        canvas.classList.toggle("layout-editing", editLayoutMode);
+        canvas.classList.toggle("show-grid", room.snapToGrid !== false);
+
+        canvas.onclick = (e) => {
+          if (e.target === canvas && selectedElementId) {
+            selectedElementId = null;
+            renderRoomCanvas(room, cls);
+          }
+        };
+
+        const avoidSet = getAvoidStudentSet(cls);
+
+        (room.elements || []).forEach(el => {
+          const wrap = document.createElement("div");
+          wrap.className = "room-element " + el.type;
+          wrap.style.left = el.x + "px";
+          wrap.style.top = el.y + "px";
+          wrap.style.transform = "rotate(" + (el.rotation || 0) + "deg)";
+          if (editLayoutMode && selectedElementId === el.id) wrap.classList.add("selected");
+
+          if (isTableType(el.type)) {
+            const frontBar = document.createElement("div");
+            frontBar.className = "table-front-bar";
+            wrap.appendChild(frontBar);
+
+            const body = document.createElement("div");
+            body.className = "table-body";
+            const seatCount = SEAT_COUNTS[el.type];
+
+            for (let i = 0; i < seatCount; i++) {
+              const seatKey = el.id + ":" + i;
+              const slot = document.createElement("div");
+              slot.className = "seat-slot";
+
+              const studentId = cls.assignments[seatKey];
+              const student = studentId ? getStudentById(cls, studentId) : null;
+
+              if (student) {
+                const card = document.createElement("div");
+                card.className = "student-card grp-" + (student.colorGroup || 0) +
+                  (student.locked ? " locked" : "") +
+                  (pendingAvoidSelection.has(student.id) ? " avoid-selected" : "");
+                if (el.rotation) card.style.transform = "rotate(" + (-el.rotation) + "deg)";
+                card.draggable = !editLayoutMode && currentMode === "seating";
+
+                const mainName = document.createElement("div");
+                mainName.className = "student-name-main";
+                mainName.textContent = student.firstName || student.surname || "Student";
+                card.appendChild(mainName);
+
+                if (state.showSurname && student.surname) {
+                  const subName = document.createElement("div");
+                  subName.className = "student-name-sub";
+                  subName.textContent = student.surname;
+                  card.appendChild(subName);
+                }
+
+                // 5-Color Circular Mini-Palette in Next To Each Other Mode
+                if (currentMode === "group") {
+                  const paletteRow = document.createElement("div");
+                  paletteRow.className = "color-palette-row";
+                  for (let cIdx = 1; cIdx <= GROUP_COLOR_COUNT; cIdx++) {
+                    const dot = document.createElement("button");
+                    dot.type = "button";
+                    dot.className = "color-dot dot-" + cIdx + (student.colorGroup === cIdx ? " active" : "");
+                    dot.title = "Color group " + cIdx;
+                    dot.addEventListener("click", (e) => {
+                      e.stopPropagation();
+                      student.colorGroup = (student.colorGroup === cIdx) ? 0 : cIdx;
+                      saveState();
+                      renderAll();
+                    });
+                    paletteRow.appendChild(dot);
+                  }
+                  card.appendChild(paletteRow);
+                }
+
+                const lockBtn = document.createElement("button");
+                lockBtn.type = "button";
+                lockBtn.className = "card-lock-btn" + (student.locked ? " is-locked" : "");
+                lockBtn.title = student.locked ? "Unlock student" : "Lock student";
+                lockBtn.innerHTML = student.locked
+                  ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+                  : '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
+                lockBtn.addEventListener("click", (e) => {
+                  e.stopPropagation();
+                  student.locked = !student.locked;
+                  saveState();
+                  renderAll();
+                });
+                card.appendChild(lockBtn);
+
+                if (avoidSet.has(student.id)) {
+                  const badge = document.createElement("div");
+                  badge.className = "card-avoid-badge";
+                  badge.textContent = "!";
+                  card.appendChild(badge);
+                }
+
+                card.addEventListener("click", (e) => {
+                  if (currentMode === "avoid" && !editLayoutMode) {
+                    e.stopPropagation();
+                    if (pendingAvoidSelection.has(student.id)) pendingAvoidSelection.delete(student.id);
+                    else pendingAvoidSelection.add(student.id);
+                    renderAll();
+                  }
+                });
+
+                card.addEventListener("dragstart", (e) => {
+                  if (editLayoutMode || currentMode !== "seating") { e.preventDefault(); return; }
+                  draggedStudentId = student.id;
+                  draggedFromKey = seatKey;
+                  if (e.dataTransfer) e.dataTransfer.setData("text/plain", student.id);
+                });
+
+                slot.appendChild(card);
+              }
+
+              slot.addEventListener("dragover", (e) => {
+                if (editLayoutMode || currentMode !== "seating") return;
+                e.preventDefault();
+                slot.classList.add("drag-over");
+              });
+              slot.addEventListener("dragleave", () => slot.classList.remove("drag-over"));
+              slot.addEventListener("drop", (e) => {
+                if (editLayoutMode || currentMode !== "seating") return;
+                e.preventDefault();
+                slot.classList.remove("drag-over");
+                if (!draggedStudentId) return;
+                const targetId = cls.assignments[seatKey];
+                if (draggedFromKey && draggedFromKey !== seatKey) {
+                  if (targetId) cls.assignments[draggedFromKey] = targetId;
+                  else delete cls.assignments[draggedFromKey];
+                }
+                cls.assignments[seatKey] = draggedStudentId;
+                draggedStudentId = null;
+                draggedFromKey = null;
+                saveState();
+                renderAll();
+              });
+
+              body.appendChild(slot);
+            }
+            wrap.appendChild(body);
+          } else {
+            wrap.innerHTML = getArchMarkup(el.type);
+          }
+
+          if (editLayoutMode) {
+            wrap.addEventListener("pointerdown", (e) => {
+              if (e.target.closest(".el-action-pill")) return;
+              e.stopPropagation();
+              selectedElementId = el.id;
+              draggingElement = { el: el, startX: e.clientX, startY: e.clientY, origX: el.x, origY: el.y };
+              try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+              canvas.querySelectorAll(".room-element").forEach(n => n.classList.remove("selected"));
+              wrap.classList.add("selected");
+              renderFloatingPillOnly(wrap, room, cls, el);
+            });
+
+            wrap.addEventListener("pointermove", (e) => {
+              if (!draggingElement || draggingElement.el.id !== el.id) return;
+              let nx = draggingElement.origX + (e.clientX - draggingElement.startX);
+              let ny = draggingElement.origY + (e.clientY - draggingElement.startY);
+              if (room.snapToGrid !== false) {
+                nx = snap(nx);
+                ny = snap(ny);
+              }
+              el.x = nx;
+              el.y = ny;
+              wrap.style.left = nx + "px";
+              wrap.style.top = ny + "px";
+            });
+
+            wrap.addEventListener("pointerup", () => {
+              if (!draggingElement) return;
+              draggingElement = null;
+              saveState();
+            });
+            wrap.addEventListener("pointercancel", () => { draggingElement = null; });
+
+            if (selectedElementId === el.id) renderFloatingPillOnly(wrap, room, cls, el);
+          }
+
+          canvas.appendChild(wrap);
+        });
+      }
+
+      function renderUnseatedTray(room, cls) {
+        const tray = document.getElementById("unseatedTray");
+        tray.innerHTML = "";
+        const seatSet = new Set(getAllSeatKeys(room));
+        const seatedIds = new Set();
+        Object.keys(cls.assignments).forEach(key => {
+          const sid = cls.assignments[key];
+          if (seatSet.has(key) && sid) seatedIds.add(sid);
+        });
+        const unseated = cls.students.filter(s => !seatedIds.has(s.id));
+        document.getElementById("unseatedCountBadge").textContent = String(unseated.length);
+
+        if (!unseated.length) {
+          tray.innerHTML = '<span class="hint-text">All students are seated!</span>';
+        } else {
+          unseated.forEach(s => {
+            const pill = document.createElement("div");
+            pill.className = "unseated-pill grp-" + (s.colorGroup || 0);
+            pill.textContent = formatStudentShort(s);
+            pill.draggable = true;
+            pill.addEventListener("dragstart", (e) => {
+              draggedStudentId = s.id;
+              draggedFromKey = null;
+              if (e.dataTransfer) e.dataTransfer.setData("text/plain", s.id);
+            });
+            tray.appendChild(pill);
+          });
+        }
+
+        tray.ondragover = (e) => e.preventDefault();
+        tray.ondrop = (e) => {
+          e.preventDefault();
+          if (draggedFromKey) {
+            delete cls.assignments[draggedFromKey];
+            draggedStudentId = null;
+            draggedFromKey = null;
+            saveState();
+            renderAll();
+          }
+        };
+      }
+
+      /* =====================================================================
+         EVENT WIRING
+         ===================================================================== */
+      document.getElementById("btnOpenImportModal").addEventListener("click", () => openImportModal("paste"));
+      document.getElementById("btnQuickPaste").addEventListener("click", () => openImportModal("paste"));
+      document.getElementById("btnCloseImportModal").addEventListener("click", closeImportModal);
+      document.getElementById("btnCancelImportModal").addEventListener("click", closeImportModal);
+      document.getElementById("tabPasteImport").addEventListener("click", () => switchImportTab("paste"));
+      document.getElementById("tabJsonImport").addEventListener("click", () => switchImportTab("json"));
+
+      document.getElementById("btnConfirmPaste").addEventListener("click", () => {
+        const text = document.getElementById("pasteTextarea").value;
+        const replace = document.getElementById("pasteReplaceCheckbox").checked;
+        const lines = text.split(/[\r\n]+/).map(l => l.trim()).filter(Boolean);
+        if (!lines.length) return;
+        const cls = getActiveClass();
+        const newStudents = lines.map(line => {
+          const parsed = parseStudentLine(line);
+          return { id: uid("stu"), firstName: parsed.firstName, surname: parsed.surname, colorGroup: 0, locked: false };
+        });
+        if (replace) {
+          cls.students = newStudents;
+          cls.assignments = {};
+          cls.avoidGroups = [];
+          const seatKeys = getAllSeatKeys(getActiveRoom());
+          newStudents.forEach((s, i) => { if (seatKeys[i]) cls.assignments[seatKeys[i]] = s.id; });
+        } else {
+          cls.students = cls.students.concat(newStudents);
+        }
+        document.getElementById("pasteTextarea").value = "";
+        closeImportModal();
+        saveState();
+        renderAll();
+        showToast("Imported " + newStudents.length + " students!");
+      });
+
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (parsed && Array.isArray(parsed.rooms) && Array.isArray(parsed.classes)) {
+              state = parsed;
+              saveState();
+              closeImportModal();
+              renderAll();
+              showToast("Backup restored!");
+            } else {
+              showToast("Invalid backup file.");
+            }
+          } catch (err) {
+            showToast("Could not read JSON file.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btnCloseNameModal").addEventListener("click", closeNameModal);
+      document.getElementById("btnCancelNameModal").addEventListener("click", closeNameModal);
+      document.getElementById("btnConfirmNameModal").addEventListener("click", () => {
+        const val = document.getElementById("nameModalInput").value.trim();
+        if (val && nameModalCallback) nameModalCallback(val);
+        closeNameModal();
+      });
+
+      document.getElementById("classSelect").addEventListener("change", (e) => {
+        state.activeClassId = e.target.value;
+        pendingAvoidSelection.clear();
+        saveState();
+        renderAll();
+      });
+      document.getElementById("btnNewClass").addEventListener("click", () => {
+        openNameModal("New Class", "Biology 11B", (name) => {
+          const cls = { id: uid("cls"), name: name, students: [], assignments: {}, avoidGroups: [] };
+          state.classes.push(cls);
+          state.activeClassId = cls.id;
+          saveState();
+          renderAll();
+          showToast("Created class " + name);
+        });
+      });
+      document.getElementById("btnRenameClass").addEventListener("click", () => {
+        const cls = getActiveClass();
+        openNameModal("Rename Class", cls.name, (name) => {
+          cls.name = name;
+          saveState();
+          renderAll();
+        });
+      });
+      document.getElementById("btnDeleteClass").addEventListener("click", () => {
+        if (state.classes.length <= 1) { showToast("Keep at least one class."); return; }
+        state.classes = state.classes.filter(c => c.id !== state.activeClassId);
+        state.activeClassId = state.classes[0].id;
+        saveState();
+        renderAll();
+        showToast("Class deleted.");
+      });
+      document.getElementById("btnSeatAll").addEventListener("click", () => {
+        const room = getActiveRoom();
+        const cls = getActiveClass();
+        const seatKeys = getAllSeatKeys(room);
+        const seatedIds = new Set(Object.values(cls.assignments));
+        const unseated = cls.students.filter(s => !seatedIds.has(s.id));
+        const emptyKeys = seatKeys.filter(k => !cls.assignments[k]);
+        unseated.forEach((s, i) => { if (emptyKeys[i]) cls.assignments[emptyKeys[i]] = s.id; });
+        saveState();
+        renderAll();
+        showToast("Seated unassigned students.");
+      });
+
+      document.getElementById("roomSelect").addEventListener("change", (e) => {
+        state.activeRoomId = e.target.value;
+        selectedElementId = null;
+        saveState();
+        renderAll();
+      });
+      document.getElementById("btnNewRoom").addEventListener("click", () => {
+        openNameModal("New Room Layout", "Lab 202", (name) => {
+          const room = { id: uid("room"), name: name, snapToGrid: true, elements: buildPresetElements("pairs") };
+          state.rooms.push(room);
+          state.activeRoomId = room.id;
+          saveState();
+          renderAll();
+          showToast("Created room " + name);
+        });
+      });
+      document.getElementById("btnRenameRoom").addEventListener("click", () => {
+        const room = getActiveRoom();
+        openNameModal("Rename Room", room.name, (name) => {
+          room.name = name;
+          saveState();
+          renderAll();
+        });
+      });
+      document.getElementById("btnDeleteRoom").addEventListener("click", () => {
+        if (state.rooms.length <= 1) { showToast("Keep at least one room."); return; }
+        state.rooms = state.rooms.filter(r => r.id !== state.activeRoomId);
+        state.activeRoomId = state.rooms[0].id;
+        saveState();
+        renderAll();
+        showToast("Room deleted.");
+      });
+      document.getElementById("toggleEditLayout").addEventListener("change", (e) => {
+        editLayoutMode = e.target.checked;
+        if (!editLayoutMode) selectedElementId = null;
+        renderAll();
+      });
+      document.getElementById("toggleSnapGrid").addEventListener("change", (e) => {
+        getActiveRoom().snapToGrid = e.target.checked;
+        saveState();
+        renderAll();
+      });
+
+      document.querySelectorAll(".tool-chip[data-add]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const type = btn.getAttribute("data-add");
+          const room = getActiveRoom();
+          const el = { id: uid("el"), type: type, x: 384, y: 288, rotation: 0 };
+          room.elements.push(el);
+          selectedElementId = el.id;
+          saveState();
+          renderAll();
+        });
+      });
+
+      document.getElementById("btnPresetPairs").addEventListener("click", () => {
+        getActiveRoom().elements = buildPresetElements("pairs");
+        selectedElementId = null;
+        saveState();
+        renderAll();
+        showToast("Loaded 36-seat Pairs preset.");
+      });
+      document.getElementById("btnPresetTriples").addEventListener("click", () => {
+        getActiveRoom().elements = buildPresetElements("triples");
+        selectedElementId = null;
+        saveState();
+        renderAll();
+        showToast("Loaded 36-seat Triples preset.");
+      });
+      document.getElementById("btnPresetIlots").addEventListener("click", () => {
+        getActiveRoom().elements = buildPresetElements("ilots");
+        selectedElementId = null;
+        saveState();
+        renderAll();
+        showToast("Loaded 36-seat Îlots preset.");
+      });
+      document.getElementById("btnClearRoom").addEventListener("click", () => {
+        getActiveRoom().elements = [];
+        selectedElementId = null;
+        saveState();
+        renderAll();
+        showToast("Room cleared.");
+      });
+      document.getElementById("btnGenerateQuickLayout").addEventListener("click", generateQuickLayout);
+
+      document.getElementById("modeSeating").addEventListener("click", () => { currentMode = "seating"; pendingAvoidSelection.clear(); renderAll(); });
+      document.getElementById("modeAvoid").addEventListener("click", () => { currentMode = "avoid"; renderAll(); });
+      document.getElementById("modeGroup").addEventListener("click", () => { currentMode = "group"; pendingAvoidSelection.clear(); renderAll(); });
+      document.getElementById("toggleShowSurname").addEventListener("change", (e) => {
+        state.showSurname = e.target.checked;
+        saveState();
+        renderAll();
+      });
+      document.getElementById("btnUnlockAll").addEventListener("click", () => {
+        getActiveClass().students.forEach(s => { s.locked = false; });
+        saveState();
+        renderAll();
+        showToast("All students unlocked.");
+      });
+      document.getElementById("btnClearColors").addEventListener("click", () => {
+        getActiveClass().students.forEach(s => { s.colorGroup = 0; });
+        saveState();
+        renderAll();
+        showToast("All color groups cleared.");
+      });
+
+      document.getElementById("btnRandomise").addEventListener("click", randomiseSeating);
+      document.getElementById("btnOutputView").addEventListener("click", () => document.body.classList.add("output-mode"));
+      document.getElementById("btnExitOutput").addEventListener("click", () => document.body.classList.remove("output-mode"));
+      document.getElementById("btnPrintMain").addEventListener("click", () => window.print());
+      document.getElementById("btnPrintFloating").addEventListener("click", () => window.print());
+      document.getElementById("btnExportBackup").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "bioseat-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup exported!");
+      });
+      document.getElementById("btnClearSeats").addEventListener("click", () => {
+        getActiveClass().assignments = {};
+        saveState();
+        renderAll();
+        showToast("All seats cleared.");
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
