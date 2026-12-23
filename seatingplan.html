@@ -18,7 +18,7 @@
       --accent-rose: #b83b44;
       --text-main: #183d32;
       --text-muted: #4b6960;
-      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-bg: rgba(255, 255, 255, 0.84);
       --glass-border: rgba(24, 61, 50, 0.14);
       --shadow-soft: 0 8px 28px rgba(24, 61, 50, 0.08);
       --radius-lg: 18px;
@@ -124,7 +124,7 @@
       font-weight: 600;
     }
 
-    /* Side-by-Side Top Panels: Class List & Room Layout */
+    /* Side-by-Side 2-Column Top Panels: Class List & Room Layout */
     .top-panels-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -177,7 +177,7 @@
       padding: 8px 11px;
       border-radius: var(--radius-sm);
       border: 1px solid rgba(24, 61, 50, 0.2);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--text-main);
       font-size: 0.85rem;
       font-family: inherit;
@@ -229,7 +229,7 @@
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border-color: rgba(24, 61, 50, 0.2);
       color: var(--bg-emerald-deep);
     }
@@ -298,9 +298,7 @@
       line-height: 1.4;
     }
 
-    /* =====================================================================
-       UNASSIGNED STUDENTS TRAY (inside Class List panel)
-       ===================================================================== */
+    /* Unassigned Students Tray */
     .unseated-box {
       border-top: 1px dashed rgba(24, 61, 50, 0.16);
       padding-top: 10px;
@@ -338,9 +336,7 @@
       transform: translateY(-1px);
     }
 
-    /* =====================================================================
-       EDIT ROOM LAYOUT TOOLBAR & QUICK LAYOUT MAKER
-       ===================================================================== */
+    /* Room Layout Editor & Quick Layout Maker */
     .layout-editor-section {
       display: none;
       flex-direction: column;
@@ -369,7 +365,7 @@
     }
 
     .quick-layout-box {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.75);
       border: 1px solid rgba(24, 61, 50, 0.14);
       border-radius: var(--radius-md);
       padding: 10px 12px;
@@ -480,7 +476,7 @@
       gap: 10px;
     }
 
-    /* Contextual Banner (Avoid Mode Groups live INSIDE here) */
+    /* Contextual Banner (Avoid Mode Groups live ONLY inside here) */
     .status-banner {
       display: none;
       flex-direction: column;
@@ -517,7 +513,7 @@
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(184, 59, 68, 0.28);
       font-size: 0.76rem;
       font-weight: 700;
@@ -593,7 +589,7 @@
       border-radius: 999px;
       background: linear-gradient(90deg, var(--accent-emerald), var(--accent-teal));
       margin-bottom: 3px;
-      opacity: 0.78;
+      opacity: 0.85;
     }
 
     .table-body {
@@ -688,7 +684,7 @@
       white-space: nowrap;
     }
 
-    /* 5-Color Circular Mini-Palette (Next To Each Other Mode) */
+    /* 5-Color Circular Mini-Palette (Coral, Amber, Sky Blue, Violet, Teal) */
     .color-palette-row {
       display: flex;
       align-items: center;
@@ -730,7 +726,7 @@
     .grp-4 { background: #f3eafb; border-color: #9b6bc9; }
     .grp-5 { background: #e3f6f4; border-color: #2c9e95; }
 
-    /* Corner-Pinned Badges (never shift centered name/palette) */
+    /* Corner-Pinned Badges (never shift centered name or palette) */
     .card-lock-btn {
       position: absolute;
       top: 3px;
@@ -778,7 +774,7 @@
       border-radius: 4px;
       background: linear-gradient(180deg, #b8e4f5, #e6f7fd);
       border: 2px solid #498199;
-      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.65);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65);
       position: relative;
     }
     .arch-window::after {
@@ -907,7 +903,7 @@
     }
 
     /* =====================================================================
-       MODALS & TOAST
+       MODALS, TOAST & CREDIT FOOTER
        ===================================================================== */
     .modal-backdrop {
       display: none;
@@ -1005,7 +1001,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Subtle Credit & License Footer */
     .app-footer {
       text-align: center;
       padding: 6px 12px 10px;
@@ -1017,7 +1012,6 @@
     }
 
     body.output-mode .app-footer {
-      color: var(--text-muted);
       opacity: 0.7;
       padding-top: 10px;
     }
@@ -1088,7 +1082,7 @@
       <button class="btn btn-primary" id="btnOpenImportModal">Import</button>
     </header>
 
-    <!-- 2. SIDE-BY-SIDE PANELS: Class List & Room Layout -->
+    <!-- 2. SIDE-BY-SIDE 2-COLUMN PANELS: Class List & Room Layout -->
     <div class="top-panels-grid">
       <!-- CLASS LIST PANEL -->
       <section class="glass-panel panel-card">
@@ -1212,7 +1206,7 @@
       <!-- Display & Rules Toolbar (directly under room title, above map) -->
       <div class="inline-display-bar">
         <div class="btn-row">
-          <button class="mode-btn active" id="modeSeating">Seating</button>
+          <button class="mode-btn active" id="modeSeating">Arrange</button>
           <button class="mode-btn avoid-btn" id="modeAvoid">Avoid Mode</button>
           <button class="mode-btn group-btn" id="modeGroup">Next To Each Other Mode</button>
         </div>
@@ -1246,7 +1240,7 @@
         <div class="canvas-viewport show-grid" id="roomCanvas"></div>
       </div>
 
-      <!-- BOTTOM FOOTER BAR -->
+      <!-- BOTTOM FOOTER ACTION BAR -->
       <div class="canvas-footer-bar">
         <button class="btn btn-primary" id="btnRandomise">Randomise</button>
         <button class="btn btn-secondary" id="btnOutputView">Output View</button>
@@ -1317,10 +1311,14 @@
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "bioseat_studio_v4";
+      const STORAGE_KEY = "bioseat_studio_v6";
       const GROUP_COLOR_COUNT = 5;
       const GRID_SIZE = 24;
       const SEAT_COUNTS = { "table-x1": 1, "table-x2": 2, "table-x3": 3, "table-x4": 4 };
+      const TABLE_WIDTHS = { "table-x1": 110, "table-x2": 210, "table-x3": 310, "table-x4": 210 };
+      const TABLE_HEIGHTS = { "table-x1": 86, "table-x2": 86, "table-x3": 86, "table-x4": 154 };
+      // Minimum Euclidean center-to-center distance (px) between avoided students (~1 buffer seat/row)
+      const AVOID_MIN_DISTANCE = 220;
 
       function isTableType(type) {
         return Boolean(SEAT_COUNTS[type]);
@@ -1335,239 +1333,18 @@
       }
 
       /* =====================================================================
-         ALLCAPS SURNAME PARSER
-         ===================================================================== */
-      function isAllCapsWord(word) {
-        const letters = word.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "");
-        if (!letters) return false;
-        return letters === letters.toUpperCase() && letters !== letters.toLowerCase();
-      }
-
-      function parseStudentLine(line) {
-        const cleaned = String(line || "").trim().replace(/\s+/g, " ");
-        if (!cleaned) return { firstName: "", surname: "" };
-        const tokens = cleaned.split(" ");
-        const surnameParts = [];
-        const firstParts = [];
-        tokens.forEach(tok => {
-          if (isAllCapsWord(tok)) surnameParts.push(tok);
-          else firstParts.push(tok);
-        });
-        let surname = surnameParts.join(" ");
-        let firstName = firstParts.join(" ");
-        if (!firstName && surname) {
-          firstName = surname;
-          surname = "";
-        }
-        return { firstName: firstName, surname: surname };
-      }
-
-      /* =====================================================================
-         DEFAULT ROOMS, PRESETS & CLASS
-         ===================================================================== */
-      function buildPresetElements(presetType) {
-        const elements = [
-          { id: uid("el"), type: "whiteboard", x: 336, y: 12, rotation: 0 },
-          { id: uid("el"), type: "teacher", x: 384, y: 48, rotation: 0 },
-          { id: uid("el"), type: "window", x: -48, y: 216, rotation: 90 },
-          { id: uid("el"), type: "window", x: -48, y: 384, rotation: 90 },
-          { id: uid("el"), type: "window", x: -48, y: 552, rotation: 90 },
-          { id: uid("el"), type: "door", x: 864, y: 96, rotation: 0 },
-          { id: uid("el"), type: "wall", x: 24, y: 12, rotation: 0 },
-          { id: uid("el"), type: "wall", x: 768, y: 12, rotation: 0 }
-        ];
-
-        if (presetType === "pairs") {
-          const colX = [120, 384, 648];
-          for (let r = 0; r < 6; r++) {
-            const y = 168 + r * 84;
-            for (let c = 0; c < 3; c++) {
-              elements.push({ id: uid("el"), type: "table-x2", x: colX[c], y: y, rotation: 0 });
-            }
-          }
-        } else if (presetType === "triples") {
-          const colX = [144, 528];
-          for (let r = 0; r < 6; r++) {
-            const y = 168 + r * 84;
-            for (let c = 0; c < 2; c++) {
-              elements.push({ id: uid("el"), type: "table-x3", x: colX[c], y: y, rotation: 0 });
-            }
-          }
-        } else if (presetType === "ilots") {
-          const colX = [120, 384, 648];
-          const rowY = [168, 336, 504];
-          for (let r = 0; r < 3; r++) {
-            for (let c = 0; c < 3; c++) {
-              elements.push({ id: uid("el"), type: "table-x4", x: colX[c], y: rowY[r], rotation: 0 });
-            }
-          }
-        }
-        return elements;
-      }
-
-      function getAllSeatKeys(room) {
-        const keys = [];
-        (room.elements || []).forEach(el => {
-          const count = SEAT_COUNTS[el.type] || 0;
-          for (let i = 0; i < count; i++) keys.push(el.id + ":" + i);
-        });
-        return keys;
-      }
-
-      function getSeatCoordsMap(room) {
-        const map = {};
-        (room.elements || []).forEach(el => {
-          const count = SEAT_COUNTS[el.type] || 0;
-          if (!count) return;
-          for (let i = 0; i < count; i++) {
-            let ox = 52;
-            let oy = 38;
-            if (el.type === "table-x2" || el.type === "table-x3") {
-              ox = i * 100 + 52;
-              oy = 38;
-            } else if (el.type === "table-x4") {
-              ox = (i % 2) * 100 + 52;
-              oy = Math.floor(i / 2) * 68 + 38;
-            }
-            map[el.id + ":" + i] = { x: el.x + ox, y: el.y + oy, tableId: el.id };
-          }
-        });
-        return map;
-      }
-
-      function createDefaultState() {
-        const room = {
-          id: "room_bio_101",
-          name: "Bio Lab 101",
-          snapToGrid: true,
-          elements: buildPresetElements("pairs")
-        };
-        const rawNames = [
-          "PASTEUR Louis", "CURIE Marie", "DARWIN Charles", "FRANKLIN Rosalind",
-          "MENDEL Gregor", "GOODALL Jane", "FLEMING Alexander", "CARSON Rachel",
-          "LAMARCK Jean-Baptiste", "MCCLINTOCK Barbara", "LINNAEUS Carl", "JEMISON Mae",
-          "HOOKE Robert", "BLACKBURN Elizabeth", "WATSON James", "LOVELACE Ada",
-          "HUXLEY Julian", "DUDLEY Alice", "DUPONT Lucas", "MARTIN Chloé",
-          "BERNARD Hugo", "THOMAS Léa", "PETIT Nathan", "ROBERT Camille",
-          "MOREAU Emma", "SIMON Gabriel", "LAURENT Manon", "LEFEBVRE Raphaël",
-          "MICHEL Jade", "GARCIA Jules", "DAVID Louise", "BERTRAND Arthur",
-          "ROUX Alice", "VINCENT Adam", "FOURNIER Lina", "MOREL Léo"
-        ];
-        const students = rawNames.map((line, i) => {
-          const parsed = parseStudentLine(line);
-          return {
-            id: "stu_" + (i + 1),
-            firstName: parsed.firstName,
-            surname: parsed.surname,
-            colorGroup: 0,
-            locked: false
-          };
-        });
-        const assignments = {};
-        const seatKeys = getAllSeatKeys(room);
-        students.forEach((s, i) => {
-          if (seatKeys[i]) assignments[seatKeys[i]] = s.id;
-        });
-        const cls = {
-          id: "cls_bio_10a",
-          name: "Biology 10A",
-          students: students,
-          assignments: assignments,
-          avoidGroups: []
-        };
-        return {
-          activeRoomId: room.id,
-          activeClassId: cls.id,
-          showSurname: false,
-          rooms: [room],
-          classes: [cls]
-        };
-      }
-
-      /* =====================================================================
-         STATE & PERSISTENCE
-         ===================================================================== */
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createDefaultState();
-          const parsed = JSON.parse(raw);
-          if (!parsed || !Array.isArray(parsed.rooms) || !parsed.rooms.length || !Array.isArray(parsed.classes) || !parsed.classes.length) {
-            return createDefaultState();
-          }
-          return parsed;
-        } catch (err) {
-          return createDefaultState();
-        }
-      }
-
-      let state = loadState();
-      let currentMode = "seating"; // "seating" | "avoid" | "group"
-      let editLayoutMode = false;
-      let selectedElementId = null;
-      let pendingAvoidSelection = new Set();
-      let draggedStudentId = null;
-      let draggedFromKey = null;
-      let draggingElement = null;
-      let nameModalCallback = null;
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) { /* ignore quota errors */ }
-      }
-
-      function getActiveRoom() {
-        return state.rooms.find(r => r.id === state.activeRoomId) || state.rooms[0];
-      }
-
-      function getActiveClass() {
-        return state.classes.find(c => c.id === state.activeClassId) || state.classes[0];
-      }
-
-      function getStudentById(cls, id) {
-        return cls.students.find(s => s.id === id) || null;
-      }
-
-      function formatStudentShort(s) {
-        if (!s) return "";
-        if (state.showSurname && s.surname) return s.firstName + " " + s.surname;
-        return s.firstName || s.surname || "Student";
-      }
-
-      /* =====================================================================
          TOAST & MODALS
          ===================================================================== */
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById("toast");
+        if (!el) return;
         el.textContent = msg;
         el.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-      }
-
-      function openNameModal(title, initialValue, onConfirm) {
-        document.getElementById("nameModalTitle").textContent = title;
-        const input = document.getElementById("nameModalInput");
-        input.value = initialValue || "";
-        nameModalCallback = onConfirm;
-        document.getElementById("nameModal").classList.add("open");
-        setTimeout(() => input.focus(), 40);
-      }
-
-      function closeNameModal() {
-        document.getElementById("nameModal").classList.remove("open");
-        nameModalCallback = null;
-      }
-
-      function openImportModal(tab) {
-        document.getElementById("importModal").classList.add("open");
-        switchImportTab(tab || "paste");
-      }
-
-      function closeImportModal() {
-        document.getElementById("importModal").classList.remove("open");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2600);
       }
 
       function switchImportTab(tab) {
@@ -1579,132 +1356,426 @@
         document.getElementById("btnConfirmPaste").style.display = isPaste ? "inline-flex" : "none";
       }
 
-      /* =====================================================================
-         QUICK LAYOUT MAKER
-         ===================================================================== */
-      function generateQuickLayout() {
-        const room = getActiveRoom();
-        const rows = Math.max(1, Math.min(12, parseInt(document.getElementById("qlRows").value, 10) || 6));
-        const colsInput = Math.max(1, Math.min(8, parseInt(document.getElementById("qlCols").value, 10) || 3));
-        const dispRaw = (document.getElementById("qlDisposition").value || "2-2-2")
-          .split("-")
-          .map(x => parseInt(x.trim(), 10))
-          .filter(n => !isNaN(n) && n >= 1 && n <= 4);
-        const disposition = dispRaw.length ? dispRaw : Array(colsInput).fill(2);
-        const benchPos = document.getElementById("qlBenchPos").value;
-        const doorSide = document.getElementById("qlDoorSide").value;
+      function openImportModal(tab) {
+        switchImportTab(tab || "paste");
+        document.getElementById("importModal").classList.add("open");
+      }
 
-        const canvasW = 960;
-        const canvasH = 700;
-        const elements = [];
+      function closeImportModal() {
+        document.getElementById("importModal").classList.remove("open");
+      }
 
-        if (benchPos === "top") {
-          elements.push({ id: uid("el"), type: "whiteboard", x: snap((canvasW - 288) / 2), y: 12, rotation: 0 });
-          elements.push({ id: uid("el"), type: "teacher", x: snap((canvasW - 204) / 2), y: 48, rotation: 0 });
-        } else {
-          elements.push({ id: uid("el"), type: "whiteboard", x: snap((canvasW - 288) / 2), y: canvasH - 42, rotation: 180 });
-          elements.push({ id: uid("el"), type: "teacher", x: snap((canvasW - 204) / 2), y: canvasH - 126, rotation: 180 });
-        }
+      let nameModalCallback = null;
+      function openNameModal(title, initialValue, onConfirm) {
+        document.getElementById("nameModalTitle").textContent = title;
+        const input = document.getElementById("nameModalInput");
+        input.value = initialValue || "";
+        nameModalCallback = onConfirm;
+        document.getElementById("nameModal").classList.add("open");
+        setTimeout(function () { input.focus(); }, 50);
+      }
 
-        const doorY = benchPos === "top" ? 96 : canvasH - 168;
-        if (doorSide === "left") {
-          elements.push({ id: uid("el"), type: "door", x: 18, y: doorY, rotation: 0 });
-          [192, 360, 528].forEach(wy => elements.push({ id: uid("el"), type: "window", x: 864, y: wy, rotation: 90 }));
-        } else {
-          elements.push({ id: uid("el"), type: "door", x: 864, y: doorY, rotation: 0 });
-          [192, 360, 528].forEach(wy => elements.push({ id: uid("el"), type: "window", x: -48, y: wy, rotation: 90 }));
-        }
-
-        const colWidths = disposition.map(size => size === 4 ? 208 : (size * 100 + 12));
-        const gapX = 32;
-        const totalRowWidth = colWidths.reduce((a, b) => a + b, 0) + gapX * (colWidths.length - 1);
-        const startX = Math.max(72, snap((canvasW - totalRowWidth) / 2));
-
-        const startY = benchPos === "top" ? 168 : 48;
-        const stepY = 82;
-        const tableRot = benchPos === "top" ? 0 : 180;
-
-        for (let r = 0; r < rows; r++) {
-          let curX = startX;
-          const y = snap(startY + r * stepY);
-          disposition.forEach((size, idx) => {
-            elements.push({
-              id: uid("el"),
-              type: "table-x" + size,
-              x: snap(curX),
-              y: y,
-              rotation: tableRot
-            });
-            curX += colWidths[idx] + gapX;
-          });
-        }
-
-        room.elements = elements;
-        selectedElementId = null;
-        saveState();
-        renderAll();
-        showToast("Quick layout generated!");
+      function closeNameModal() {
+        document.getElementById("nameModal").classList.remove("open");
+        nameModalCallback = null;
       }
 
       /* =====================================================================
-         COORDINATE-AWARE RANDOMISER (1,200 ITERATIONS + OVERFLOW CLUSTERING)
+         ALLCAPS SURNAME PARSER
          ===================================================================== */
-      function scoreLayout(arrangement, seatCoords, studentMap, avoidPairs) {
-        let score = 0;
-        const pos = {};
-        Object.keys(arrangement).forEach(key => {
-          const stuId = arrangement[key];
-          if (stuId && seatCoords[key]) pos[stuId] = seatCoords[key];
+      function isAllCapsWord(word) {
+        const clean = word.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ-]/g, "");
+        if (!clean || clean.length < 2) return false;
+        return clean === clean.toUpperCase() && clean !== clean.toLowerCase();
+      }
+
+      function parseStudentLine(line) {
+        const tokens = line.trim().split(/\s+/).filter(Boolean);
+        const surnameParts = [];
+        const firstParts = [];
+        tokens.forEach(function (tok) {
+          if (isAllCapsWord(tok)) surnameParts.push(tok);
+          else firstParts.push(tok);
+        });
+        if (!surnameParts.length && tokens.length > 1) {
+          return { firstName: tokens[0], surname: tokens.slice(1).join(" ") };
+        }
+        return {
+          firstName: firstParts.join(" ") || surnameParts.join(" "),
+          surname: firstParts.length ? surnameParts.join(" ") : ""
+        };
+      }
+
+      /* =====================================================================
+         DEFAULT PRESETS & QUICK LAYOUT MAKER
+         ===================================================================== */
+      function buildPresetElements(kind) {
+        const els = [];
+        els.push({ id: uid("el"), type: "whiteboard", x: 336, y: 24, rotation: 0 });
+        els.push({ id: uid("el"), type: "teacher", x: 384, y: 48, rotation: 0 });
+        els.push({ id: uid("el"), type: "door", x: 888, y: 120, rotation: 180 });
+        els.push({ id: uid("el"), type: "window", x: 0, y: 216, rotation: 90 });
+        els.push({ id: uid("el"), type: "window", x: 0, y: 408, rotation: 90 });
+
+        if (kind === "pairs") {
+          const cols = [96, 360, 624];
+          for (let r = 0; r < 6; r++) {
+            const y = 144 + r * 96;
+            for (let c = 0; c < cols.length; c++) {
+              els.push({ id: uid("el"), type: "table-x2", x: cols[c], y: y, rotation: 0 });
+            }
+          }
+        } else if (kind === "triples") {
+          const cols = [144, 528];
+          for (let r = 0; r < 6; r++) {
+            const y = 144 + r * 96;
+            for (let c = 0; c < cols.length; c++) {
+              els.push({ id: uid("el"), type: "table-x3", x: cols[c], y: y, rotation: 0 });
+            }
+          }
+        } else if (kind === "ilots") {
+          const cols = [96, 360, 624];
+          for (let r = 0; r < 3; r++) {
+            const y = 168 + r * 192;
+            for (let c = 0; c < cols.length; c++) {
+              els.push({ id: uid("el"), type: "table-x4", x: cols[c], y: y, rotation: 0 });
+            }
+          }
+        }
+        return els;
+      }
+
+      function generateQuickLayout() {
+        const rows = Math.max(1, Math.min(12, parseInt(document.getElementById("qlRows").value, 10) || 6));
+        const colsInput = Math.max(1, Math.min(8, parseInt(document.getElementById("qlCols").value, 10) || 3));
+        const dispRaw = document.getElementById("qlDisposition").value.trim();
+        const benchPos = document.getElementById("qlBenchPos").value;
+        const doorSide = document.getElementById("qlDoorSide").value;
+
+        let pattern = dispRaw.split(/[-,\s]+/).map(function (n) { return parseInt(n, 10); }).filter(function (n) { return n >= 1 && n <= 4; });
+        if (!pattern.length) pattern = Array(colsInput).fill(2);
+
+        const colGap = 48;
+        const rowGap = 36;
+        const rowTypes = pattern.map(function (n) { return "table-x" + n; });
+        const totalRowWidth = rowTypes.reduce(function (sum, t) { return sum + TABLE_WIDTHS[t]; }, 0) + colGap * (rowTypes.length - 1);
+        const canvasW = Math.max(960, totalRowWidth + 168);
+
+        const maxTableH = Math.max.apply(null, rowTypes.map(function (t) { return TABLE_HEIGHTS[t]; }));
+        const totalGridHeight = rows * maxTableH + (rows - 1) * rowGap;
+        const canvasH = Math.max(700, totalGridHeight + 240);
+
+        const canvasEl = document.getElementById("roomCanvas");
+        canvasEl.style.width = canvasW + "px";
+        canvasEl.style.height = canvasH + "px";
+
+        const els = [];
+        const tableRotation = benchPos === "bottom" ? 180 : 0;
+        const startX = Math.max(72, Math.round((canvasW - totalRowWidth) / 2));
+
+        if (benchPos === "top") {
+          els.push({ id: uid("el"), type: "whiteboard", x: snap((canvasW - 288) / 2), y: 12, rotation: 0 });
+          els.push({ id: uid("el"), type: "teacher", x: snap((canvasW - 204) / 2), y: 40, rotation: 0 });
+        } else {
+          els.push({ id: uid("el"), type: "teacher", x: snap((canvasW - 204) / 2), y: snap(canvasH - 116), rotation: 180 });
+          els.push({ id: uid("el"), type: "whiteboard", x: snap((canvasW - 288) / 2), y: snap(canvasH - 36), rotation: 180 });
+        }
+
+        const doorX = doorSide === "right" ? canvasW - 76 : 4;
+        const winX = doorSide === "right" ? -48 : canvasW - 96;
+        els.push({
+          id: uid("el"),
+          type: "door",
+          x: snap(doorX),
+          y: benchPos === "top" ? 96 : snap(canvasH - 168),
+          rotation: doorSide === "right" ? 180 : 0
         });
 
-        for (let i = 0; i < avoidPairs.length; i++) {
-          const a = pos[avoidPairs[i][0]];
-          const b = pos[avoidPairs[i][1]];
-          if (a && b) {
-            const dist = Math.hypot(a.x - b.x, a.y - b.y);
-            if (a.tableId === b.tableId) score -= 500;
-            else if (dist < 170) score -= 200;
-            else score += dist * 0.35;
+        const winCount = Math.max(2, Math.min(4, Math.floor(totalGridHeight / 190)));
+        for (let w = 0; w < winCount; w++) {
+          const wy = 168 + w * Math.round((canvasH - 336) / Math.max(1, winCount - 1 || 1));
+          els.push({ id: uid("el"), type: "window", x: winX, y: snap(wy), rotation: 90 });
+        }
+
+        const startY = benchPos === "top" ? 144 : 72;
+        for (let r = 0; r < rows; r++) {
+          let curX = startX;
+          const curY = snap(startY + r * (maxTableH + rowGap));
+          for (let c = 0; c < rowTypes.length; c++) {
+            const tType = rowTypes[c];
+            els.push({
+              id: uid("el"),
+              type: tType,
+              x: snap(curX),
+              y: curY,
+              rotation: tableRotation
+            });
+            curX += TABLE_WIDTHS[tType] + colGap;
           }
         }
 
+        const room = getActiveRoom();
+        room.elements = els;
+        selectedElementId = null;
+        saveState();
+        renderAll();
+        showToast("Generated " + rows + "×" + rowTypes.length + " layout (" + pattern.join("-") + ").");
+      }
+
+      /* =====================================================================
+         DEFAULT STATE (36 STUDENTS) & LOCALSTORAGE PERSISTENCE
+         ===================================================================== */
+      function createDefaultState() {
+        const roomId = uid("room");
+        const classId = uid("cls");
+        const demoStudents = [
+          "DUPONT Lucas", "MARTIN Chloé", "BERNARD Hugo", "THOMAS Léa",
+          "PETIT Gabriel", "ROBERT Manon", "RICHARD Raphaël", "DURAND Jade",
+          "DUBOIS Louis", "MOREAU Louise", "LAURENT Arthur", "SIMON Emma",
+          "MICHEL Jules", "LEFEBVRE Alice", "LEROY Adam", "ROUX Ambre",
+          "DAVID Maël", "BERTRAND Lina", "MOREL Léo", "FOURNIER Rose",
+          "GIRARD Noah", "BONNET Anna", "DUPUIS Ethan", "LAMBERT Mila",
+          "FONTAINE Théo", "ROUSSEAU Inès", "VINCENT Nathan", "MULLER Eva",
+          "LEFEVRE Tom", "FAURE Zoé", "ANDRE Paul", "MERCIER Lola",
+          "BLANC Victor", "GUERIN Camille", "BOYER Sacha", "GARNIER Sarah"
+        ].map(function (line) {
+          const p = parseStudentLine(line);
+          return { id: uid("stu"), firstName: p.firstName, surname: p.surname, colorGroup: 0, locked: false };
+        });
+
+        const elements = buildPresetElements("pairs");
+        const assignments = {};
+        const seatKeys = [];
+        elements.forEach(function (el) {
+          if (isTableType(el.type)) {
+            for (let i = 0; i < SEAT_COUNTS[el.type]; i++) seatKeys.push(el.id + ":" + i);
+          }
+        });
+        demoStudents.forEach(function (s, idx) {
+          if (seatKeys[idx]) assignments[seatKeys[idx]] = s.id;
+        });
+
+        return {
+          showSurname: false,
+          activeRoomId: roomId,
+          activeClassId: classId,
+          rooms: [{ id: roomId, name: "Bio Lab 101", snapToGrid: true, elements: elements }],
+          classes: [{ id: classId, name: "Biology 10A", students: demoStudents, assignments: assignments, avoidGroups: [] }]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.rooms) && parsed.rooms.length && Array.isArray(parsed.classes) && parsed.classes.length) {
+              return parsed;
+            }
+          }
+        } catch (err) { /* ignore storage errors */ }
+        return createDefaultState();
+      }
+
+      let state = loadState();
+      let currentMode = "seating";
+      let editLayoutMode = false;
+      let selectedElementId = null;
+      let draggingElement = null;
+      let draggedStudentId = null;
+      let draggedFromKey = null;
+      const pendingAvoidSelection = new Set();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) { /* ignore quota errors */ }
+      }
+
+      function getActiveRoom() {
+        return state.rooms.find(function (r) { return r.id === state.activeRoomId; }) || state.rooms[0];
+      }
+
+      function getActiveClass() {
+        return state.classes.find(function (c) { return c.id === state.activeClassId; }) || state.classes[0];
+      }
+
+      function getStudentById(cls, id) {
+        return (cls.students || []).find(function (s) { return s.id === id; }) || null;
+      }
+
+      function formatStudentShort(student) {
+        if (!student) return "";
+        if (state.showSurname && student.surname) {
+          return (student.firstName ? student.firstName + " " : "") + student.surname;
+        }
+        return student.firstName || student.surname || "Student";
+      }
+
+      function getAllSeatKeys(room) {
+        const keys = [];
+        (room.elements || []).forEach(function (el) {
+          if (isTableType(el.type)) {
+            const count = SEAT_COUNTS[el.type];
+            for (let i = 0; i < count; i++) keys.push(el.id + ":" + i);
+          }
+        });
+        return keys;
+      }
+
+      function getSeatCoordsMap(room) {
+        const map = {};
+        (room.elements || []).forEach(function (el) {
+          if (!isTableType(el.type)) return;
+          const count = SEAT_COUNTS[el.type];
+          const rot = ((el.rotation || 0) % 360 + 360) % 360;
+          const cx = el.x + (TABLE_WIDTHS[el.type] || 210) / 2;
+          const cy = el.y + (TABLE_HEIGHTS[el.type] || 86) / 2;
+
+          for (let i = 0; i < count; i++) {
+            let localX = 0;
+            let localY = 0;
+            if (el.type === "table-x1") {
+              localX = 0; localY = 0;
+            } else if (el.type === "table-x2") {
+              localX = (i === 0 ? -50 : 50); localY = 0;
+            } else if (el.type === "table-x3") {
+              localX = (i - 1) * 100; localY = 0;
+            } else if (el.type === "table-x4") {
+              localX = (i % 2 === 0 ? -50 : 50);
+              localY = (i < 2 ? -34 : 34);
+            }
+            const rad = rot * Math.PI / 180;
+            const rx = localX * Math.cos(rad) - localY * Math.sin(rad);
+            const ry = localX * Math.sin(rad) + localY * Math.cos(rad);
+            map[el.id + ":" + i] = {
+              x: cx + rx,
+              y: cy + ry,
+              tableId: el.id
+            };
+          }
+        });
+        return map;
+      }
+
+      /* =====================================================================
+         STRICT CONSTRUCTIVE CONSTRAINT SOLVER
+         (Locks -> Independent Color Clusters -> Avoid Mode -> Remaining)
+         ===================================================================== */
+      function areSeatsEffectivelyAdjacent(seatA, seatB, seatCoords, arrangement) {
+        if (!seatA || !seatB) return false;
+        if (seatA.tableId && seatB.tableId && seatA.tableId === seatB.tableId) {
+          return true;
+        }
+        const dx = Math.abs(seatA.x - seatB.x);
+        const dy = Math.abs(seatA.y - seatB.y);
+        const seatKeys = Object.keys(seatCoords);
+
+        // Same row across an aisle/gap with no occupied seat strictly between them
+        if (dy <= 55 && dx <= 360) {
+          const minX = Math.min(seatA.x, seatB.x);
+          const maxX = Math.max(seatA.x, seatB.x);
+          const avgY = (seatA.y + seatB.y) / 2;
+          let occupiedBetween = false;
+          for (let i = 0; i < seatKeys.length; i++) {
+            const k = seatKeys[i];
+            if (!arrangement[k]) continue;
+            const c = seatCoords[k];
+            if (Math.abs(c.y - avgY) <= 55 && c.x > minX + 18 && c.x < maxX - 18) {
+              occupiedBetween = true;
+              break;
+            }
+          }
+          if (!occupiedBetween) return true;
+        }
+
+        // Same column (front/back) with no occupied seat strictly between them
+        if (dx <= 65 && dy <= 240) {
+          const minY = Math.min(seatA.y, seatB.y);
+          const maxY = Math.max(seatA.y, seatB.y);
+          const avgX = (seatA.x + seatB.x) / 2;
+          let occupiedBetween = false;
+          for (let i = 0; i < seatKeys.length; i++) {
+            const k = seatKeys[i];
+            if (!arrangement[k]) continue;
+            const c = seatCoords[k];
+            if (Math.abs(c.x - avgX) <= 65 && c.y > minY + 18 && c.y < maxY - 18) {
+              occupiedBetween = true;
+              break;
+            }
+          }
+          if (!occupiedBetween) return true;
+        }
+
+        return false;
+      }
+
+      function countAvoidViolations(arrangement, seatCoords, avoidPairs) {
+        const pos = {};
+        Object.keys(arrangement).forEach(function (key) {
+          const sid = arrangement[key];
+          if (sid && seatCoords[key]) pos[sid] = seatCoords[key];
+        });
+        let violations = 0;
+        for (let i = 0; i < avoidPairs.length; i++) {
+          const a = pos[avoidPairs[i][0]];
+          const b = pos[avoidPairs[i][1]];
+          if (!a || !b) continue;
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < AVOID_MIN_DISTANCE || areSeatsEffectivelyAdjacent(a, b, seatCoords, arrangement)) {
+            violations++;
+          }
+        }
+        return { violations: violations };
+      }
+
+      function evaluateSolution(arrangement, seatCoords, studentMap, avoidPairs) {
+        const pos = {};
+        Object.keys(arrangement).forEach(function (key) {
+          const sid = arrangement[key];
+          if (sid && seatCoords[key]) pos[sid] = seatCoords[key];
+        });
+
+        const avoidStats = countAvoidViolations(arrangement, seatCoords, avoidPairs);
+        let score = -avoidStats.violations * 50000;
+
         const groups = {};
-        Object.keys(pos).forEach(stuId => {
-          const s = studentMap[stuId];
+        Object.keys(pos).forEach(function (sid) {
+          const s = studentMap[sid];
           if (s && s.colorGroup > 0) {
             if (!groups[s.colorGroup]) groups[s.colorGroup] = [];
-            groups[s.colorGroup].push(pos[stuId]);
+            groups[s.colorGroup].push(pos[sid]);
           }
         });
 
-        Object.keys(groups).forEach(gid => {
+        Object.keys(groups).forEach(function (gid) {
           const coords = groups[gid];
           for (let i = 0; i < coords.length; i++) {
             for (let j = i + 1; j < coords.length; j++) {
-              const dx = Math.abs(coords[i].x - coords[j].x);
-              const dy = Math.abs(coords[i].y - coords[j].y);
-              const dist = Math.hypot(dx, dy);
+              const dist = Math.hypot(coords[i].x - coords[j].x, coords[i].y - coords[j].y);
               if (coords[i].tableId === coords[j].tableId) {
-                score += 180;
-              } else if (dist <= 135) {
-                score += 115;
-              } else if (dist <= 230) {
-                score += 70;
+                score += 1200;
+              } else if (dist <= 160) {
+                score += 600 - dist;
+              } else if (dist <= 260) {
+                score += 250 - dist * 0.5;
               } else {
-                score -= (dx + dy) * 0.18;
+                score -= dist * 1.2;
               }
             }
           }
         });
 
-        return score;
+        return { score: score, avoidViolations: avoidStats.violations };
       }
 
       function shuffleArray(arr) {
         const a = arr.slice();
         for (let i = a.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
         }
         return a;
       }
@@ -1715,21 +1786,35 @@
         const seatKeys = getAllSeatKeys(room);
         const seatCoords = getSeatCoordsMap(room);
         const studentMap = {};
-        cls.students.forEach(s => { studentMap[s.id] = s; });
+        cls.students.forEach(function (s) { studentMap[s.id] = s; });
 
         const avoidPairs = [];
-        (cls.avoidGroups || []).forEach(g => {
+        const avoidMap = {};
+        (cls.avoidGroups || []).forEach(function (g) {
           const ids = g.studentIds || [];
           for (let i = 0; i < ids.length; i++) {
+            if (!avoidMap[ids[i]]) avoidMap[ids[i]] = new Set();
             for (let j = i + 1; j < ids.length; j++) {
+              if (!avoidMap[ids[j]]) avoidMap[ids[j]] = new Set();
               avoidPairs.push([ids[i], ids[j]]);
+              avoidMap[ids[i]].add(ids[j]);
+              avoidMap[ids[j]].add(ids[i]);
             }
           }
         });
 
+        const tables = {};
+        seatKeys.forEach(function (k) {
+          const tid = seatCoords[k] ? seatCoords[k].tableId : k;
+          if (!tables[tid]) tables[tid] = [];
+          tables[tid].push(k);
+        });
+        const allTableIds = Object.keys(tables);
+
+        // 1. Keep locked students fixed
         const fixedAssignments = {};
         const lockedIds = new Set();
-        Object.keys(cls.assignments).forEach(key => {
+        Object.keys(cls.assignments).forEach(function (key) {
           const sid = cls.assignments[key];
           const s = studentMap[sid];
           if (s && s.locked && seatCoords[key]) {
@@ -1738,32 +1823,193 @@
           }
         });
 
-        const freeSeats = seatKeys.filter(k => !fixedAssignments[k]);
-        const freeStudents = cls.students.filter(s => !lockedIds.has(s.id)).map(s => s.id);
+        const colorGroups = {};
+        const uncoloredAvoid = [];
+        const uncoloredRest = [];
+        cls.students.forEach(function (s) {
+          if (lockedIds.has(s.id)) return;
+          if (s.colorGroup > 0) {
+            if (!colorGroups[s.colorGroup]) colorGroups[s.colorGroup] = [];
+            colorGroups[s.colorGroup].push(s.id);
+          } else if (avoidMap[s.id] && avoidMap[s.id].size > 0) {
+            uncoloredAvoid.push(s.id);
+          } else {
+            uncoloredRest.push(s.id);
+          }
+        });
 
+        function countSeatAvoidConflicts(stuId, seatKey, currentArrangement) {
+          const avoided = avoidMap[stuId];
+          if (!avoided || avoided.size === 0) return { conflicts: 0 };
+          const seatA = seatCoords[seatKey];
+          if (!seatA) return { conflicts: 0 };
+          let conflicts = 0;
+          Object.keys(currentArrangement).forEach(function (otherKey) {
+            const otherId = currentArrangement[otherKey];
+            if (!avoided.has(otherId)) return;
+            const seatB = seatCoords[otherKey];
+            if (!seatB) return;
+            const d = Math.hypot(seatA.x - seatB.x, seatA.y - seatB.y);
+            if (d < AVOID_MIN_DISTANCE || areSeatsEffectivelyAdjacent(seatA, seatB, seatCoords, currentArrangement)) {
+              conflicts++;
+            }
+          });
+          return { conflicts: conflicts };
+        }
+
+        const restarts = 60;
         let bestLayout = null;
-        let bestScore = -Infinity;
-        const iterations = 1200;
+        let bestEval = { score: -Infinity, avoidViolations: Infinity };
+        const topLayouts = [];
 
-        for (let iter = 0; iter < iterations; iter++) {
-          const candidate = Object.assign({}, fixedAssignments);
-          const shuffledSeats = shuffleArray(freeSeats);
-          const shuffledStudents = shuffleArray(freeStudents);
-          for (let i = 0; i < shuffledSeats.length && i < shuffledStudents.length; i++) {
-            candidate[shuffledSeats[i]] = shuffledStudents[i];
+        for (let attempt = 0; attempt < restarts; attempt++) {
+          const arrangement = Object.assign({}, fixedAssignments);
+          const getFreeSeats = function () {
+            return seatKeys.filter(function (k) { return !arrangement[k]; });
+          };
+
+          // 2. Independent color group clustering
+          const colorIds = shuffleArray(Object.keys(colorGroups));
+          for (let ci = 0; ci < colorIds.length; ci++) {
+            const gid = Number(colorIds[ci]);
+            const members = shuffleArray(colorGroups[gid]);
+            const placedAnchorCoords = [];
+
+            let anchorTableId = null;
+            Object.keys(arrangement).forEach(function (k) {
+              const s = studentMap[arrangement[k]];
+              if (s && s.colorGroup === gid && seatCoords[k]) {
+                placedAnchorCoords.push(seatCoords[k]);
+                if (!anchorTableId) anchorTableId = seatCoords[k].tableId;
+              }
+            });
+
+            if (!anchorTableId) {
+              const shuffledTables = shuffleArray(allTableIds);
+              let chosenTable = null;
+              let bestTableScore = -Infinity;
+              for (let ti = 0; ti < shuffledTables.length; ti++) {
+                const tid = shuffledTables[ti];
+                const freeOnTable = tables[tid].filter(function (k) { return !arrangement[k]; });
+                if (!freeOnTable.length) continue;
+                let tScore = 0;
+                if (freeOnTable.length >= members.length) {
+                  tScore = 10000 - (freeOnTable.length - members.length) * 100;
+                } else {
+                  tScore = freeOnTable.length * 50;
+                }
+                if (tScore > bestTableScore) {
+                  bestTableScore = tScore;
+                  chosenTable = tid;
+                }
+              }
+              anchorTableId = chosenTable;
+            }
+
+            const remaining = members.slice();
+            if (anchorTableId && tables[anchorTableId]) {
+              const freeOnAnchor = shuffleArray(tables[anchorTableId].filter(function (k) { return !arrangement[k]; }));
+              while (remaining.length > 0 && freeOnAnchor.length > 0) {
+                const stuId = remaining.shift();
+                const sk = freeOnAnchor.shift();
+                arrangement[sk] = stuId;
+                if (seatCoords[sk]) placedAnchorCoords.push(seatCoords[sk]);
+              }
+            }
+
+            // Overflow students: place directly adjacent (left/right or front/back) to their groupmates
+            while (remaining.length > 0) {
+              const freeSeats = getFreeSeats();
+              if (!freeSeats.length) break;
+              const stuId = remaining.shift();
+              let bestSeat = freeSeats[0];
+              let bestDistScore = Infinity;
+
+              for (let fi = 0; fi < freeSeats.length; fi++) {
+                const sk = freeSeats[fi];
+                const c = seatCoords[sk];
+                if (!c) continue;
+                let minD = 0;
+                if (placedAnchorCoords.length > 0) {
+                  minD = Infinity;
+                  for (let ai = 0; ai < placedAnchorCoords.length; ai++) {
+                    const a = placedAnchorCoords[ai];
+                    const dx = Math.abs(c.x - a.x);
+                    const dy = Math.abs(c.y - a.y);
+                    const dist = Math.hypot(dx, dy);
+                    const alignBonus = (dy <= 55 || dx <= 65) ? 0.85 : 1.15;
+                    const eff = dist * alignBonus;
+                    if (eff < minD) minD = eff;
+                  }
+                }
+                const avoidPen = countSeatAvoidConflicts(stuId, sk, arrangement).conflicts * 2000;
+                const total = minD + avoidPen;
+                if (total < bestDistScore) {
+                  bestDistScore = total;
+                  bestSeat = sk;
+                }
+              }
+              arrangement[bestSeat] = stuId;
+              if (seatCoords[bestSeat]) placedAnchorCoords.push(seatCoords[bestSeat]);
+            }
           }
-          const sc = scoreLayout(candidate, seatCoords, studentMap, avoidPairs);
-          if (sc > bestScore) {
-            bestScore = sc;
-            bestLayout = candidate;
+
+          // 3. Place uncolored students with Avoid rules (any zero-conflict seat works equally well)
+          const avoidStudents = shuffleArray(uncoloredAvoid);
+          for (let i = 0; i < avoidStudents.length; i++) {
+            const stuId = avoidStudents[i];
+            const freeSeats = shuffleArray(getFreeSeats());
+            if (!freeSeats.length) break;
+            let bestSeat = freeSeats[0];
+            let bestConflicts = Infinity;
+
+            for (let fi = 0; fi < freeSeats.length; fi++) {
+              const sk = freeSeats[fi];
+              const res = countSeatAvoidConflicts(stuId, sk, arrangement);
+              if (res.conflicts === 0) {
+                bestSeat = sk;
+                bestConflicts = 0;
+                break;
+              }
+              if (res.conflicts < bestConflicts) {
+                bestConflicts = res.conflicts;
+                bestSeat = sk;
+              }
+            }
+            arrangement[bestSeat] = stuId;
           }
+
+          // 4. Fill remaining students randomly
+          const restStudents = shuffleArray(uncoloredRest);
+          const remainingSeats = shuffleArray(getFreeSeats());
+          for (let i = 0; i < restStudents.length && i < remainingSeats.length; i++) {
+            arrangement[remainingSeats[i]] = restStudents[i];
+          }
+
+          const ev = evaluateSolution(arrangement, seatCoords, studentMap, avoidPairs);
+          if (ev.score > bestEval.score) {
+            bestEval = ev;
+            bestLayout = arrangement;
+            topLayouts.length = 0;
+            topLayouts.push(arrangement);
+          } else if (ev.score === bestEval.score) {
+            topLayouts.push(arrangement);
+          }
+        }
+
+        if (topLayouts.length > 0) {
+          bestLayout = topLayouts[Math.floor(Math.random() * topLayouts.length)];
         }
 
         if (bestLayout) {
           cls.assignments = bestLayout;
           saveState();
           renderAll();
-          showToast("Seating randomised!");
+          if (bestEval.avoidViolations > 0) {
+            showToast("Avoid group too tight for available seats (" + bestEval.avoidViolations + " conflict" + (bestEval.avoidViolations > 1 ? "s" : "") + ").");
+          } else {
+            showToast("Seating randomised!");
+          }
         }
       }
 
@@ -1832,7 +2078,7 @@
 
         const classSelect = document.getElementById("classSelect");
         classSelect.innerHTML = "";
-        state.classes.forEach(c => {
+        state.classes.forEach(function (c) {
           const opt = document.createElement("option");
           opt.value = c.id;
           opt.textContent = c.name;
@@ -1842,7 +2088,7 @@
 
         const roomSelect = document.getElementById("roomSelect");
         roomSelect.innerHTML = "";
-        state.rooms.forEach(r => {
+        state.rooms.forEach(function (r) {
           const opt = document.createElement("option");
           opt.value = r.id;
           opt.textContent = r.name;
@@ -1883,14 +2129,14 @@
           banner.classList.add("show", "avoid");
           avoidPanel.style.display = "block";
           text.textContent = pendingAvoidSelection.size > 0
-            ? "Avoid Mode: " + pendingAvoidSelection.size + " student(s) selected. Click \"Save Avoid Group\" to keep them far apart."
+            ? "Avoid Mode: " + pendingAvoidSelection.size + " student(s) selected. Click \"Save Avoid Group\" to keep them separated."
             : "Avoid Mode: Click 2 or more students who must NOT sit close to each other.";
           if (pendingAvoidSelection.size >= 2) {
             const btnSave = document.createElement("button");
             btnSave.className = "btn btn-primary btn-sm";
             btnSave.style.background = "var(--accent-rose)";
             btnSave.textContent = "Save Avoid Group";
-            btnSave.addEventListener("click", () => {
+            btnSave.addEventListener("click", function () {
               if (!cls.avoidGroups) cls.avoidGroups = [];
               cls.avoidGroups.push({ id: uid("avoid"), studentIds: Array.from(pendingAvoidSelection) });
               pendingAvoidSelection.clear();
@@ -1904,7 +2150,10 @@
             const btnClr = document.createElement("button");
             btnClr.className = "btn btn-secondary btn-sm";
             btnClr.textContent = "Clear Selection";
-            btnClr.addEventListener("click", () => { pendingAvoidSelection.clear(); renderAll(); });
+            btnClr.addEventListener("click", function () {
+              pendingAvoidSelection.clear();
+              renderAll();
+            });
             actions.appendChild(btnClr);
           }
         } else if (currentMode === "group") {
@@ -1922,16 +2171,18 @@
           return;
         }
         container.innerHTML = "";
-        groups.forEach((grp, idx) => {
+        groups.forEach(function (grp, idx) {
           const item = document.createElement("div");
           item.className = "constraint-item";
-          const names = (grp.studentIds || []).map(id => formatStudentShort(getStudentById(cls, id))).filter(Boolean).join(" ↔ ");
+          const names = (grp.studentIds || []).map(function (id) {
+            return formatStudentShort(getStudentById(cls, id));
+          }).filter(Boolean).join(" ↔ ");
           const span = document.createElement("span");
           span.textContent = names;
           const del = document.createElement("button");
           del.className = "constraint-del";
           del.textContent = "×";
-          del.addEventListener("click", () => {
+          del.addEventListener("click", function () {
             cls.avoidGroups.splice(idx, 1);
             saveState();
             renderAll();
@@ -1944,13 +2195,17 @@
 
       function getAvoidStudentSet(cls) {
         const set = new Set();
-        (cls.avoidGroups || []).forEach(g => (g.studentIds || []).forEach(id => set.add(id)));
+        (cls.avoidGroups || []).forEach(function (g) {
+          (g.studentIds || []).forEach(function (id) { set.add(id); });
+        });
         return set;
       }
 
       function renderFloatingPillOnly(wrap, room, cls, el) {
         const canvas = wrap.closest("#roomCanvas");
-        if (canvas) canvas.querySelectorAll(".el-action-pill").forEach(p => p.remove());
+        if (canvas) {
+          canvas.querySelectorAll(".el-action-pill").forEach(function (p) { p.remove(); });
+        }
         const pill = document.createElement("div");
         pill.className = "el-action-pill";
         if (el.rotation) pill.style.transform = "translateX(-50%) rotate(" + (-el.rotation) + "deg)";
@@ -1958,7 +2213,7 @@
         const rotBtn = document.createElement("button");
         rotBtn.title = "Rotate 90°";
         rotBtn.textContent = "↻";
-        rotBtn.addEventListener("click", (e) => {
+        rotBtn.addEventListener("click", function (e) {
           e.stopPropagation();
           el.rotation = ((el.rotation || 0) + 90) % 360;
           saveState();
@@ -1968,7 +2223,7 @@
         const dupBtn = document.createElement("button");
         dupBtn.title = "Duplicate";
         dupBtn.textContent = "⧉";
-        dupBtn.addEventListener("click", (e) => {
+        dupBtn.addEventListener("click", function (e) {
           e.stopPropagation();
           const copy = Object.assign({}, el, { id: uid("el"), x: el.x + 24, y: el.y + 24 });
           room.elements.push(copy);
@@ -1981,10 +2236,10 @@
         delBtn.className = "del-btn";
         delBtn.title = "Delete";
         delBtn.textContent = "×";
-        delBtn.addEventListener("click", (e) => {
+        delBtn.addEventListener("click", function (e) {
           e.stopPropagation();
-          room.elements = room.elements.filter(item => item.id !== el.id);
-          Object.keys(cls.assignments).forEach(k => {
+          room.elements = room.elements.filter(function (item) { return item.id !== el.id; });
+          Object.keys(cls.assignments).forEach(function (k) {
             if (k.indexOf(el.id + ":") === 0) delete cls.assignments[k];
           });
           selectedElementId = null;
@@ -2004,7 +2259,7 @@
         canvas.classList.toggle("layout-editing", editLayoutMode);
         canvas.classList.toggle("show-grid", room.snapToGrid !== false);
 
-        canvas.onclick = (e) => {
+        canvas.onclick = function (e) {
           if (e.target === canvas && selectedElementId) {
             selectedElementId = null;
             renderRoomCanvas(room, cls);
@@ -2013,7 +2268,7 @@
 
         const avoidSet = getAvoidStudentSet(cls);
 
-        (room.elements || []).forEach(el => {
+        (room.elements || []).forEach(function (el) {
           const wrap = document.createElement("div");
           wrap.className = "room-element " + el.type;
           wrap.style.left = el.x + "px";
@@ -2067,12 +2322,14 @@
                     dot.type = "button";
                     dot.className = "color-dot dot-" + cIdx + (student.colorGroup === cIdx ? " active" : "");
                     dot.title = "Color group " + cIdx;
-                    dot.addEventListener("click", (e) => {
-                      e.stopPropagation();
-                      student.colorGroup = (student.colorGroup === cIdx) ? 0 : cIdx;
-                      saveState();
-                      renderAll();
-                    });
+                    dot.addEventListener("click", (function (colorNum) {
+                      return function (e) {
+                        e.stopPropagation();
+                        student.colorGroup = (student.colorGroup === colorNum) ? 0 : colorNum;
+                        saveState();
+                        renderAll();
+                      };
+                    })(cIdx));
                     paletteRow.appendChild(dot);
                   }
                   card.appendChild(paletteRow);
@@ -2085,7 +2342,7 @@
                 lockBtn.innerHTML = student.locked
                   ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
                   : '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
-                lockBtn.addEventListener("click", (e) => {
+                lockBtn.addEventListener("click", function (e) {
                   e.stopPropagation();
                   student.locked = !student.locked;
                   saveState();
@@ -2100,7 +2357,7 @@
                   card.appendChild(badge);
                 }
 
-                card.addEventListener("click", (e) => {
+                card.addEventListener("click", function (e) {
                   if (currentMode === "avoid" && !editLayoutMode) {
                     e.stopPropagation();
                     if (pendingAvoidSelection.has(student.id)) pendingAvoidSelection.delete(student.id);
@@ -2109,7 +2366,7 @@
                   }
                 });
 
-                card.addEventListener("dragstart", (e) => {
+                card.addEventListener("dragstart", function (e) {
                   if (editLayoutMode || currentMode !== "seating") { e.preventDefault(); return; }
                   draggedStudentId = student.id;
                   draggedFromKey = seatKey;
@@ -2119,13 +2376,15 @@
                 slot.appendChild(card);
               }
 
-              slot.addEventListener("dragover", (e) => {
+              slot.addEventListener("dragover", function (e) {
                 if (editLayoutMode || currentMode !== "seating") return;
                 e.preventDefault();
                 slot.classList.add("drag-over");
               });
-              slot.addEventListener("dragleave", () => slot.classList.remove("drag-over"));
-              slot.addEventListener("drop", (e) => {
+              slot.addEventListener("dragleave", function () {
+                slot.classList.remove("drag-over");
+              });
+              slot.addEventListener("drop", function (e) {
                 if (editLayoutMode || currentMode !== "seating") return;
                 e.preventDefault();
                 slot.classList.remove("drag-over");
@@ -2150,18 +2409,18 @@
           }
 
           if (editLayoutMode) {
-            wrap.addEventListener("pointerdown", (e) => {
+            wrap.addEventListener("pointerdown", function (e) {
               if (e.target.closest(".el-action-pill")) return;
               e.stopPropagation();
               selectedElementId = el.id;
               draggingElement = { el: el, startX: e.clientX, startY: e.clientY, origX: el.x, origY: el.y };
               try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-              canvas.querySelectorAll(".room-element").forEach(n => n.classList.remove("selected"));
+              canvas.querySelectorAll(".room-element").forEach(function (n) { n.classList.remove("selected"); });
               wrap.classList.add("selected");
               renderFloatingPillOnly(wrap, room, cls, el);
             });
 
-            wrap.addEventListener("pointermove", (e) => {
+            wrap.addEventListener("pointermove", function (e) {
               if (!draggingElement || draggingElement.el.id !== el.id) return;
               let nx = draggingElement.origX + (e.clientX - draggingElement.startX);
               let ny = draggingElement.origY + (e.clientY - draggingElement.startY);
@@ -2175,12 +2434,12 @@
               wrap.style.top = ny + "px";
             });
 
-            wrap.addEventListener("pointerup", () => {
+            wrap.addEventListener("pointerup", function () {
               if (!draggingElement) return;
               draggingElement = null;
               saveState();
             });
-            wrap.addEventListener("pointercancel", () => { draggingElement = null; });
+            wrap.addEventListener("pointercancel", function () { draggingElement = null; });
 
             if (selectedElementId === el.id) renderFloatingPillOnly(wrap, room, cls, el);
           }
@@ -2194,22 +2453,22 @@
         tray.innerHTML = "";
         const seatSet = new Set(getAllSeatKeys(room));
         const seatedIds = new Set();
-        Object.keys(cls.assignments).forEach(key => {
+        Object.keys(cls.assignments).forEach(function (key) {
           const sid = cls.assignments[key];
           if (seatSet.has(key) && sid) seatedIds.add(sid);
         });
-        const unseated = cls.students.filter(s => !seatedIds.has(s.id));
+        const unseated = cls.students.filter(function (s) { return !seatedIds.has(s.id); });
         document.getElementById("unseatedCountBadge").textContent = String(unseated.length);
 
         if (!unseated.length) {
           tray.innerHTML = '<span class="hint-text">All students are seated!</span>';
         } else {
-          unseated.forEach(s => {
+          unseated.forEach(function (s) {
             const pill = document.createElement("div");
             pill.className = "unseated-pill grp-" + (s.colorGroup || 0);
             pill.textContent = formatStudentShort(s);
             pill.draggable = true;
-            pill.addEventListener("dragstart", (e) => {
+            pill.addEventListener("dragstart", function (e) {
               draggedStudentId = s.id;
               draggedFromKey = null;
               if (e.dataTransfer) e.dataTransfer.setData("text/plain", s.id);
@@ -2218,8 +2477,8 @@
           });
         }
 
-        tray.ondragover = (e) => e.preventDefault();
-        tray.ondrop = (e) => {
+        tray.ondragover = function (e) { e.preventDefault(); };
+        tray.ondrop = function (e) {
           e.preventDefault();
           if (draggedFromKey) {
             delete cls.assignments[draggedFromKey];
@@ -2234,20 +2493,20 @@
       /* =====================================================================
          EVENT WIRING
          ===================================================================== */
-      document.getElementById("btnOpenImportModal").addEventListener("click", () => openImportModal("paste"));
-      document.getElementById("btnQuickPaste").addEventListener("click", () => openImportModal("paste"));
+      document.getElementById("btnOpenImportModal").addEventListener("click", function () { openImportModal("paste"); });
+      document.getElementById("btnQuickPaste").addEventListener("click", function () { openImportModal("paste"); });
       document.getElementById("btnCloseImportModal").addEventListener("click", closeImportModal);
       document.getElementById("btnCancelImportModal").addEventListener("click", closeImportModal);
-      document.getElementById("tabPasteImport").addEventListener("click", () => switchImportTab("paste"));
-      document.getElementById("tabJsonImport").addEventListener("click", () => switchImportTab("json"));
+      document.getElementById("tabPasteImport").addEventListener("click", function () { switchImportTab("paste"); });
+      document.getElementById("tabJsonImport").addEventListener("click", function () { switchImportTab("json"); });
 
-      document.getElementById("btnConfirmPaste").addEventListener("click", () => {
+      document.getElementById("btnConfirmPaste").addEventListener("click", function () {
         const text = document.getElementById("pasteTextarea").value;
         const replace = document.getElementById("pasteReplaceCheckbox").checked;
-        const lines = text.split(/[\r\n]+/).map(l => l.trim()).filter(Boolean);
+        const lines = text.split(/[\r\n]+/).map(function (l) { return l.trim(); }).filter(Boolean);
         if (!lines.length) return;
         const cls = getActiveClass();
-        const newStudents = lines.map(line => {
+        const newStudents = lines.map(function (line) {
           const parsed = parseStudentLine(line);
           return { id: uid("stu"), firstName: parsed.firstName, surname: parsed.surname, colorGroup: 0, locked: false };
         });
@@ -2256,7 +2515,7 @@
           cls.assignments = {};
           cls.avoidGroups = [];
           const seatKeys = getAllSeatKeys(getActiveRoom());
-          newStudents.forEach((s, i) => { if (seatKeys[i]) cls.assignments[seatKeys[i]] = s.id; });
+          newStudents.forEach(function (s, i) { if (seatKeys[i]) cls.assignments[seatKeys[i]] = s.id; });
         } else {
           cls.students = cls.students.concat(newStudents);
         }
@@ -2267,11 +2526,11 @@
         showToast("Imported " + newStudents.length + " students!");
       });
 
-      document.getElementById("importFileInput").addEventListener("change", (e) => {
+      document.getElementById("importFileInput").addEventListener("change", function (e) {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = function () {
           try {
             const parsed = JSON.parse(String(reader.result));
             if (parsed && Array.isArray(parsed.rooms) && Array.isArray(parsed.classes)) {
@@ -2293,20 +2552,20 @@
 
       document.getElementById("btnCloseNameModal").addEventListener("click", closeNameModal);
       document.getElementById("btnCancelNameModal").addEventListener("click", closeNameModal);
-      document.getElementById("btnConfirmNameModal").addEventListener("click", () => {
+      document.getElementById("btnConfirmNameModal").addEventListener("click", function () {
         const val = document.getElementById("nameModalInput").value.trim();
         if (val && nameModalCallback) nameModalCallback(val);
         closeNameModal();
       });
 
-      document.getElementById("classSelect").addEventListener("change", (e) => {
+      document.getElementById("classSelect").addEventListener("change", function (e) {
         state.activeClassId = e.target.value;
         pendingAvoidSelection.clear();
         saveState();
         renderAll();
       });
-      document.getElementById("btnNewClass").addEventListener("click", () => {
-        openNameModal("New Class", "Biology 11B", (name) => {
+      document.getElementById("btnNewClass").addEventListener("click", function () {
+        openNameModal("New Class", "Biology 11B", function (name) {
           const cls = { id: uid("cls"), name: name, students: [], assignments: {}, avoidGroups: [] };
           state.classes.push(cls);
           state.activeClassId = cls.id;
@@ -2315,43 +2574,43 @@
           showToast("Created class " + name);
         });
       });
-      document.getElementById("btnRenameClass").addEventListener("click", () => {
+      document.getElementById("btnRenameClass").addEventListener("click", function () {
         const cls = getActiveClass();
-        openNameModal("Rename Class", cls.name, (name) => {
+        openNameModal("Rename Class", cls.name, function (name) {
           cls.name = name;
           saveState();
           renderAll();
         });
       });
-      document.getElementById("btnDeleteClass").addEventListener("click", () => {
+      document.getElementById("btnDeleteClass").addEventListener("click", function () {
         if (state.classes.length <= 1) { showToast("Keep at least one class."); return; }
-        state.classes = state.classes.filter(c => c.id !== state.activeClassId);
+        state.classes = state.classes.filter(function (c) { return c.id !== state.activeClassId; });
         state.activeClassId = state.classes[0].id;
         saveState();
         renderAll();
         showToast("Class deleted.");
       });
-      document.getElementById("btnSeatAll").addEventListener("click", () => {
+      document.getElementById("btnSeatAll").addEventListener("click", function () {
         const room = getActiveRoom();
         const cls = getActiveClass();
         const seatKeys = getAllSeatKeys(room);
         const seatedIds = new Set(Object.values(cls.assignments));
-        const unseated = cls.students.filter(s => !seatedIds.has(s.id));
-        const emptyKeys = seatKeys.filter(k => !cls.assignments[k]);
-        unseated.forEach((s, i) => { if (emptyKeys[i]) cls.assignments[emptyKeys[i]] = s.id; });
+        const unseated = cls.students.filter(function (s) { return !seatedIds.has(s.id); });
+        const emptyKeys = seatKeys.filter(function (k) { return !cls.assignments[k]; });
+        unseated.forEach(function (s, i) { if (emptyKeys[i]) cls.assignments[emptyKeys[i]] = s.id; });
         saveState();
         renderAll();
         showToast("Seated unassigned students.");
       });
 
-      document.getElementById("roomSelect").addEventListener("change", (e) => {
+      document.getElementById("roomSelect").addEventListener("change", function (e) {
         state.activeRoomId = e.target.value;
         selectedElementId = null;
         saveState();
         renderAll();
       });
-      document.getElementById("btnNewRoom").addEventListener("click", () => {
-        openNameModal("New Room Layout", "Lab 202", (name) => {
+      document.getElementById("btnNewRoom").addEventListener("click", function () {
+        openNameModal("New Room Layout", "Lab 202", function (name) {
           const room = { id: uid("room"), name: name, snapToGrid: true, elements: buildPresetElements("pairs") };
           state.rooms.push(room);
           state.activeRoomId = room.id;
@@ -2360,35 +2619,35 @@
           showToast("Created room " + name);
         });
       });
-      document.getElementById("btnRenameRoom").addEventListener("click", () => {
+      document.getElementById("btnRenameRoom").addEventListener("click", function () {
         const room = getActiveRoom();
-        openNameModal("Rename Room", room.name, (name) => {
+        openNameModal("Rename Room", room.name, function (name) {
           room.name = name;
           saveState();
           renderAll();
         });
       });
-      document.getElementById("btnDeleteRoom").addEventListener("click", () => {
+      document.getElementById("btnDeleteRoom").addEventListener("click", function () {
         if (state.rooms.length <= 1) { showToast("Keep at least one room."); return; }
-        state.rooms = state.rooms.filter(r => r.id !== state.activeRoomId);
+        state.rooms = state.rooms.filter(function (r) { return r.id !== state.activeRoomId; });
         state.activeRoomId = state.rooms[0].id;
         saveState();
         renderAll();
         showToast("Room deleted.");
       });
-      document.getElementById("toggleEditLayout").addEventListener("change", (e) => {
+      document.getElementById("toggleEditLayout").addEventListener("change", function (e) {
         editLayoutMode = e.target.checked;
         if (!editLayoutMode) selectedElementId = null;
         renderAll();
       });
-      document.getElementById("toggleSnapGrid").addEventListener("change", (e) => {
+      document.getElementById("toggleSnapGrid").addEventListener("change", function (e) {
         getActiveRoom().snapToGrid = e.target.checked;
         saveState();
         renderAll();
       });
 
-      document.querySelectorAll(".tool-chip[data-add]").forEach(btn => {
-        btn.addEventListener("click", () => {
+      document.querySelectorAll(".tool-chip[data-add]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
           const type = btn.getAttribute("data-add");
           const room = getActiveRoom();
           const el = { id: uid("el"), type: type, x: 384, y: 288, rotation: 0 };
@@ -2399,28 +2658,28 @@
         });
       });
 
-      document.getElementById("btnPresetPairs").addEventListener("click", () => {
+      document.getElementById("btnPresetPairs").addEventListener("click", function () {
         getActiveRoom().elements = buildPresetElements("pairs");
         selectedElementId = null;
         saveState();
         renderAll();
         showToast("Loaded 36-seat Pairs preset.");
       });
-      document.getElementById("btnPresetTriples").addEventListener("click", () => {
+      document.getElementById("btnPresetTriples").addEventListener("click", function () {
         getActiveRoom().elements = buildPresetElements("triples");
         selectedElementId = null;
         saveState();
         renderAll();
         showToast("Loaded 36-seat Triples preset.");
       });
-      document.getElementById("btnPresetIlots").addEventListener("click", () => {
+      document.getElementById("btnPresetIlots").addEventListener("click", function () {
         getActiveRoom().elements = buildPresetElements("ilots");
         selectedElementId = null;
         saveState();
         renderAll();
         showToast("Loaded 36-seat Îlots preset.");
       });
-      document.getElementById("btnClearRoom").addEventListener("click", () => {
+      document.getElementById("btnClearRoom").addEventListener("click", function () {
         getActiveRoom().elements = [];
         selectedElementId = null;
         saveState();
@@ -2429,33 +2688,44 @@
       });
       document.getElementById("btnGenerateQuickLayout").addEventListener("click", generateQuickLayout);
 
-      document.getElementById("modeSeating").addEventListener("click", () => { currentMode = "seating"; pendingAvoidSelection.clear(); renderAll(); });
-      document.getElementById("modeAvoid").addEventListener("click", () => { currentMode = "avoid"; renderAll(); });
-      document.getElementById("modeGroup").addEventListener("click", () => { currentMode = "group"; pendingAvoidSelection.clear(); renderAll(); });
-      document.getElementById("toggleShowSurname").addEventListener("change", (e) => {
+      document.getElementById("modeSeating").addEventListener("click", function () {
+        currentMode = "seating";
+        pendingAvoidSelection.clear();
+        renderAll();
+      });
+      document.getElementById("modeAvoid").addEventListener("click", function () {
+        currentMode = "avoid";
+        renderAll();
+      });
+      document.getElementById("modeGroup").addEventListener("click", function () {
+        currentMode = "group";
+        pendingAvoidSelection.clear();
+        renderAll();
+      });
+      document.getElementById("toggleShowSurname").addEventListener("change", function (e) {
         state.showSurname = e.target.checked;
         saveState();
         renderAll();
       });
-      document.getElementById("btnUnlockAll").addEventListener("click", () => {
-        getActiveClass().students.forEach(s => { s.locked = false; });
+      document.getElementById("btnUnlockAll").addEventListener("click", function () {
+        getActiveClass().students.forEach(function (s) { s.locked = false; });
         saveState();
         renderAll();
         showToast("All students unlocked.");
       });
-      document.getElementById("btnClearColors").addEventListener("click", () => {
-        getActiveClass().students.forEach(s => { s.colorGroup = 0; });
+      document.getElementById("btnClearColors").addEventListener("click", function () {
+        getActiveClass().students.forEach(function (s) { s.colorGroup = 0; });
         saveState();
         renderAll();
         showToast("All color groups cleared.");
       });
 
       document.getElementById("btnRandomise").addEventListener("click", randomiseSeating);
-      document.getElementById("btnOutputView").addEventListener("click", () => document.body.classList.add("output-mode"));
-      document.getElementById("btnExitOutput").addEventListener("click", () => document.body.classList.remove("output-mode"));
-      document.getElementById("btnPrintMain").addEventListener("click", () => window.print());
-      document.getElementById("btnPrintFloating").addEventListener("click", () => window.print());
-      document.getElementById("btnExportBackup").addEventListener("click", () => {
+      document.getElementById("btnOutputView").addEventListener("click", function () { document.body.classList.add("output-mode"); });
+      document.getElementById("btnExitOutput").addEventListener("click", function () { document.body.classList.remove("output-mode"); });
+      document.getElementById("btnPrintMain").addEventListener("click", function () { window.print(); });
+      document.getElementById("btnPrintFloating").addEventListener("click", function () { window.print(); });
+      document.getElementById("btnExportBackup").addEventListener("click", function () {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -2465,7 +2735,7 @@
         URL.revokeObjectURL(url);
         showToast("Backup exported!");
       });
-      document.getElementById("btnClearSeats").addEventListener("click", () => {
+      document.getElementById("btnClearSeats").addEventListener("click", function () {
         getActiveClass().assignments = {};
         saveState();
         renderAll();
