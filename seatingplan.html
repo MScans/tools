@@ -660,6 +660,20 @@
       background: #fdecef;
     }
 
+    /* Hide constraint visuals when Show Options is OFF */
+    body:not(.options-visible) .mode-btn.avoid-btn,
+    body:not(.options-visible) .mode-btn.group-btn,
+    body:not(.options-visible) .options-only-control,
+    body:not(.options-visible) .card-lock-btn,
+    body:not(.options-visible) .card-avoid-badge,
+    body:not(.options-visible) .color-palette-row {
+      display: none !important;
+    }
+    body:not(.options-visible) .student-card.avoid-selected {
+      box-shadow: 0 2px 5px rgba(24, 61, 50, 0.08);
+      background: #fff;
+    }
+
     .student-name-main {
       font-size: 0.77rem;
       font-weight: 800;
@@ -875,6 +889,30 @@
       display: none !important;
     }
 
+    body.output-mode .card-avoid-badge,
+    body.output-mode .mode-btn.avoid-btn,
+    body.output-mode .mode-btn.group-btn,
+    body.output-mode .options-only-control {
+      display: none !important;
+    }
+
+    body.output-mode .student-card,
+    body.output-mode .student-card.grp-1,
+    body.output-mode .student-card.grp-2,
+    body.output-mode .student-card.grp-3,
+    body.output-mode .student-card.grp-4,
+    body.output-mode .student-card.grp-5 {
+      background: #fff !important;
+      border-color: rgba(24, 61, 50, 0.25) !important;
+      box-shadow: none !important;
+      cursor: default !important;
+    }
+
+    body.output-mode .student-card.avoid-selected {
+      background: #fff !important;
+      box-shadow: none !important;
+    }
+
     body.output-mode .canvas-stage {
       border: none;
       box-shadow: none;
@@ -889,8 +927,20 @@
     @media print {
       .topbar, .top-panels-grid, .inline-display-bar, .status-banner,
       .canvas-footer-bar, .output-floating-bar, .card-lock-btn,
-      .color-palette-row, .el-action-pill, .bio-bg-layer {
+      .color-palette-row, .card-avoid-badge, .options-only-control,
+      .el-action-pill, .bio-bg-layer {
         display: none !important;
+      }
+      .student-card,
+      .student-card.grp-1,
+      .student-card.grp-2,
+      .student-card.grp-3,
+      .student-card.grp-4,
+      .student-card.grp-5,
+      .student-card.avoid-selected {
+        background: #fff !important;
+        border-color: rgba(24, 61, 50, 0.25) !important;
+        box-shadow: none !important;
       }
       body {
         background: #fff !important;
@@ -1212,11 +1262,15 @@
         </div>
         <div class="inline-controls-group">
           <label class="switch-label">
+            <span>Show Options</span>
+            <input type="checkbox" class="switch-input" id="toggleShowOptions" />
+          </label>
+          <label class="switch-label">
             <span>Show Surname</span>
             <input type="checkbox" class="switch-input" id="toggleShowSurname" />
           </label>
-          <button class="btn btn-secondary btn-sm" id="btnUnlockAll">Unlock All</button>
-          <button class="btn btn-secondary btn-sm" id="btnClearColors">Clear Colors</button>
+          <button class="btn btn-secondary btn-sm options-only-control" id="btnUnlockAll">Unlock All</button>
+          <button class="btn btn-secondary btn-sm options-only-control" id="btnClearColors">Clear Colors</button>
         </div>
       </div>
 
@@ -1578,6 +1632,7 @@
       }
 
       let state = loadState();
+      let showOptions = false;
       let currentMode = "seating";
       let editLayoutMode = false;
       let selectedElementId = null;
@@ -2102,13 +2157,15 @@
         document.getElementById("seatCountBadge").textContent = getAllSeatKeys(room).length + " seats";
 
         document.getElementById("toggleShowSurname").checked = Boolean(state.showSurname);
+        document.getElementById("toggleShowOptions").checked = Boolean(showOptions);
+        document.body.classList.toggle("options-visible", Boolean(showOptions));
         document.getElementById("toggleEditLayout").checked = editLayoutMode;
         document.getElementById("toggleSnapGrid").checked = room.snapToGrid !== false;
         document.getElementById("layoutEditorSection").classList.toggle("open", editLayoutMode);
 
         document.getElementById("modeSeating").classList.toggle("active", currentMode === "seating");
-        document.getElementById("modeAvoid").classList.toggle("active", currentMode === "avoid");
-        document.getElementById("modeGroup").classList.toggle("active", currentMode === "group");
+        document.getElementById("modeAvoid").classList.toggle("active", showOptions && currentMode === "avoid");
+        document.getElementById("modeGroup").classList.toggle("active", showOptions && currentMode === "group");
 
         renderStatusBanner(cls);
         renderAvoidList(cls);
@@ -2124,6 +2181,8 @@
         banner.className = "status-banner";
         actions.innerHTML = "";
         avoidPanel.style.display = "none";
+
+        if (!showOptions) return;
 
         if (currentMode === "avoid") {
           banner.classList.add("show", "avoid");
@@ -2295,9 +2354,10 @@
 
               if (student) {
                 const card = document.createElement("div");
-                card.className = "student-card grp-" + (student.colorGroup || 0) +
-                  (student.locked ? " locked" : "") +
-                  (pendingAvoidSelection.has(student.id) ? " avoid-selected" : "");
+                const effectiveGroup = showOptions ? (student.colorGroup || 0) : 0;
+                card.className = "student-card grp-" + effectiveGroup +
+                  (showOptions && student.locked ? " locked" : "") +
+                  (showOptions && pendingAvoidSelection.has(student.id) ? " avoid-selected" : "");
                 if (el.rotation) card.style.transform = "rotate(" + (-el.rotation) + "deg)";
                 card.draggable = !editLayoutMode && currentMode === "seating";
 
@@ -2314,7 +2374,7 @@
                 }
 
                 // 5-Color Circular Mini-Palette in Next To Each Other Mode
-                if (currentMode === "group") {
+                if (showOptions && currentMode === "group") {
                   const paletteRow = document.createElement("div");
                   paletteRow.className = "color-palette-row";
                   for (let cIdx = 1; cIdx <= GROUP_COLOR_COUNT; cIdx++) {
@@ -2350,7 +2410,7 @@
                 });
                 card.appendChild(lockBtn);
 
-                if (avoidSet.has(student.id)) {
+                if (showOptions && avoidSet.has(student.id)) {
                   const badge = document.createElement("div");
                   badge.className = "card-avoid-badge";
                   badge.textContent = "!";
@@ -2358,7 +2418,7 @@
                 }
 
                 card.addEventListener("click", function (e) {
-                  if (currentMode === "avoid" && !editLayoutMode) {
+                  if (showOptions && currentMode === "avoid" && !editLayoutMode) {
                     e.stopPropagation();
                     if (pendingAvoidSelection.has(student.id)) pendingAvoidSelection.delete(student.id);
                     else pendingAvoidSelection.add(student.id);
@@ -2705,6 +2765,14 @@
       document.getElementById("toggleShowSurname").addEventListener("change", function (e) {
         state.showSurname = e.target.checked;
         saveState();
+        renderAll();
+      });
+      document.getElementById("toggleShowOptions").addEventListener("change", function (e) {
+        showOptions = e.target.checked;
+        if (!showOptions) {
+          currentMode = "seating";
+          pendingAvoidSelection.clear();
+        }
         renderAll();
       });
       document.getElementById("btnUnlockAll").addEventListener("click", function () {
